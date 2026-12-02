@@ -936,6 +936,22 @@ html[data-theme='dark'] .signature-for-light { display: none; }
   padding-left: 2.5rem;
 }
 
+/* --- form-elemek egységes sarka (2026.12.02., Marci döntése) ---
+   A Bootstrap alapértéke (6px, a -sm/-lg méretnél 4px/8px) helyett minden
+   mező (input, select, textarea, a .form-select kinézetű multiselect-trigger
+   is) a design rendszer `--radius-sm` (8px) tokenjét kapja, méretfüggetlenül.
+   A gombok pirula alakúak, a dobozok 16px-esek maradnak. Kivétel a hírlevél
+   és a gyorsítósáv regisztrációs mezője (`.newsletter-fyb .form-control`),
+   ami szándékosan pirula alakú — az a szabály specifikusabb, felülírja ezt. */
+.form-control,
+.form-control-sm,
+.form-control-lg,
+.form-select,
+.form-select-sm,
+.form-select-lg {
+  border-radius: var(--radius-sm);
+}
+
 /* --- form-elemek márkaszínezése (Bootstrap alapértelmezett kék helyett) --- */
 .form-control:focus {
   border-color: var(--color-primary);
