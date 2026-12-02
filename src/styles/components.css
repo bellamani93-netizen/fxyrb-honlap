@@ -875,12 +875,16 @@ html[data-theme='dark'] .signature-for-light { display: none; }
    pontosítására (2026.09.23.: "legyen azonos az eredménylap doboz
    rádiuszával, és az 'együttműködés lezárva' doboz rádiuszával") a
    `--radius-sm` helyett a `--radius-card` (ugyanaz, mint a `.card-fyb` és
-   a `.select-client-notice`) — korábban a 3 doboz/sáv nem volt egységes. */
+   a `.select-client-notice`) — korábban a 3 doboz/sáv nem volt egységes.
+   A benne ülő gombok koncentrikus sarkot kapnak (2026.12.02., Marci
+   jóváhagyásával): a doboz 0.25rem-es belső margója miatt a gomb sarka
+   16 − 4 = 12px, így a két ív párhuzamosan fut (azonos 16px-nél a gomb
+   sarka kerekebbnek látszott a dobozénál). */
 .auth-tabs--wrapped {
   border-radius: var(--radius-card);
 }
 .auth-tabs--wrapped .auth-tab {
-  border-radius: var(--radius-card);
+  border-radius: calc(var(--radius-card) - 0.25rem);
 }
 
 /* a dokumentáció-oldal alkalom-pirulái mobilon 2, EGYENLŐ szélességű

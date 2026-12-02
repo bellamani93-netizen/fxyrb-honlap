@@ -2350,3 +2350,15 @@ A honlapon:
 A még hátralévő teendők (Calendly-jelölőnégyzet, ListaMester double opt-in, ranglista opt-in, éles backend, Mux-mérés) a teendőlista D pontjában vannak.
 
 **Tesztelve:** ezeket a szakaszokat 2026.12.02-án utólag, a commitokból rögzítettük. Az akkori böngészős ellenőrzések részleteit a napló nem őrizte meg. A jelenlegi állapotra az `npm run build` (tsc -b + vite build) 2026.12.02-án hibamentesen lefut.
+
+## 2026.12.02. — 768px-es nézet: dobozok és gombok sarkainak átvizsgálása, alkalom-fülsor koncentrikus sarka
+
+Marci kérte a 768px-es nézet újraellenőrzését, különös tekintettel arra, hogy a dobozok és a bennük lévő gombok sarkai vizuálisan illeszkedjenek egymáshoz. A sötét témát rendben lévőnek jelezte.
+
+**Átvizsgálás:** 768×1024-es nézetben, minden szerepkörrel (látogató, ÜF, GYT kiválasztott ügyféllel, SALES, admin) végignéztem az összes oldalt. Ehhez egy mérőszkriptet használtam, amely a beágyazott dobozok, illetve a dobozban és egy sorban álló vezérlők sarkait hasonlítja össze, és a fontosabb oldalakról képernyőképeket is készítettem. Két eltérés volt:
+1. **GYT dokumentáció, tördelt alkalom-fülsor:** a 16px-es dobozban 4px-re ült a szintén 16px-es aktív gomb, ezért a gomb sarka kerekebb volt a dobozénál. **Javítva:** a `.auth-tabs--wrapped .auth-tab` sarka `calc(var(--radius-card) - 0.25rem)`, azaz 12px. A doboz 16px maradt, így a két ív párhuzamosan fut.
+2. **Űrlapmezők:** a mezők sarka a Bootstrap alapértéke, 6px (`-sm` méretnél 4px), a gombok pirula alakúak, a dobozok sarka 16px. Sok helyen egy mező és egy pirulagomb áll közvetlenül egymás mellett (sales hozzárendelés, GYT utánkövetés, admin anyagok, dokumentáció beállításai), a hírlevél és a gyorsítósáv mezői viszont már pirula alakúak. Marci három változatról (8px, pirula, maradjon így) példaképet kért, és az alapján dönt. Ezt még nem módosítottuk.
+
+A többi doboz–gomb párosítás rendben van: pirulagombok 16px-es dobozokban bőséges belső margóval, a sávok tetején koncentrikus fejlécek, a grafikonok 8px-es belső dobozai.
+
+**Tesztelve böngészőben:** a dokumentáció alkalom-fülsorában élő méréssel 16px-es dobozt és 12px-es gombot kaptam. 768px-en és mobilon (375×812) is tördelt állapotban jelenik meg, világos és sötét módban is rendben. `npm run build` hibamentes.
