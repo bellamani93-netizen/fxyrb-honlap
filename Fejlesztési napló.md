@@ -2255,3 +2255,98 @@ Marci négy további finomítást kért: a "Milyen napod volt?" alcím törölve
 Marci kérte a checklist beviteli doboz teljes átvizsgálását, hogy ne maradjanak benne rögzítetlen/fölösleges/értelmetlen részletek, majd a fázis lezárását. Funkcionális hibát nem találtam, de a sok, gyors egymást követő kör miatt 2 kód-jegyzet lemaradt a tényleges implementációtól: a fejléc "⋯" menüjének jobbra igazítását tévesen `margin-left: auto`-nak írta le egy komment (valójában `justify-content-between`), a `.checklist-field-divider--tight` CSS-jegyzet pedig egy már megszűnt, harmadik csík-helyet (a törölt "Mai tünetek" alcím helyén) írt le. Mindkettő javítva.
 
 Ezzel a checklist beviteli doboz fejlesztési fázisa (179–191. pont) lezárul.
+
+## 2026.09.29. — Állapotfelmérő: szabad szöveges mezők helyett legördülők, legördülő-javítások
+
+*(Ezt és a következő szakaszokat 2026.12.02-án pótoltuk utólag, a commitok alapján. Az akkori munkamenetekben a napló nem frissült.)*
+
+Marci kérte, hogy az állapotfelmérő szabad szöveges mezői helyett válaszlehetőségek legyenek. A 3. lap „Tünet: mit érzel MOST?” mezője, valamint az 5. lap „mi esik jól”, „mikor érzed leginkább” és „szerinted mi lehet az oka” mezője többválasztós legördülővé alakult. Mindegyik alján van egy „inkább leírom” opció, ez szabad szöveges mezőt nyit. A 3. lap „Előzmények” mezője megszűnt, a helyére az 5. lapon egy új „hogyan kezdődött?” legördülő került. Az Eredménylap ennek megfelelően frissült.
+
+Korrekciós körök ugyanaznap:
+- A legördülő panel a trigger gomb alatt, vele egybefüggő dobozban nyílik, faltól falig érő vékony elválasztókkal. Javítva lett az is, hogy egy elavult CSS-osztály miatt nem jelent meg a kijelölés pipája.
+- Táblagépen és asztalin a Tünet (3.) és a Történet (5.) lapon a középre igazított tartalom egy nagy panel nyitásakor a görgethető terület fölé csúszott, és nem lehetett felgörgetni hozzá. A két lapon a tartalom mostantól felülről indul, ugyanúgy, mint korábban a kalkulátor lapján.
+- A 3. lap „időtartam” legördülője a checklisttel közös `DURATION_OPTIONS` listát használja. Erre épül a checklist alapértelmezett időtartama és az Eredménylap Időtartam-mutatója is.
+- A „hogyan kezdődött?” egyválaszos legördülő lett. A többi többválasztós legördülő kívülre kattintva bezárul, a checklist `LevelMenu`-jének mousedown-mintáját követve.
+- Ha az ÜF-nek már van beküldött állapotfelmérése, az üdvözlő lap gombja „kezdjük” helyett „újabb állapotfelmérő kitöltése” feliratot mutat.
+
+## 2026.10.14. — Időpontfoglalás feloldása, vélemény-carouselek, „mini-kurzus” → „gyorsítósáv”
+
+Marci kérésére az időpontfoglalás feltétel nélkül elérhetővé vált. Kikerült a mini-kurzushoz kötött elhomályosítás és zárolt üzenet (a már nem használt `.locked-page-*`/`.locked-overlay*` CSS-sel együtt), a fejléc lakat-ikonja, valamint a Mini-kurzus oldal „a 4 videó után nyílik meg” utalása.
+
+További változások:
+- **Főoldal:** új címek és szövegek a „hogyan segítünk” kártyákon. A „nem csak mi mondjuk” blokk neve „akik már végigcsinálták” lett, a Google-értékelések görgethető carouselbe kerültek, a közös `src/data/reviews.ts` adatfájlból. Bekerült 4 új, valódi Google-vélemény, szó szerint az adatlapról.
+- **Elnevezés:** a „mini-kurzus” mindenhol „gyorsítósáv” lett (fejléc, lábléc, popup, oldalcímke, útvonal: `/gyorsitosav`).
+- **Carousel:** a következő kártya kissé belóg (mobilon kb. 1,15, asztalon kb. 2,4 kártya látszik). A nyilak a sáv két oldalán, függőlegesen középen állnak, a kezdő és záró pozícióban a fölösleges nyíl rejtve marad. A videós carouselbe bekerült 11 YouTube-értékelés.
+- **Időpontfoglalás új elrendezése:** felül a leírás (45 perces ingyenes telefonhívás), alatta a „bemutatkozás, avagy kivel fogsz beszélni?” blokk a főoldali hero fotójával és aláírásával. Ezt követi a videós értékelések carousel (a „visszajelzések” kisfelirattal), majd a Google-értékelések carousel, legalul pedig a Calendly-helyőrző.
+
+## 2026.10.15. — Lábléc: szlogen, kapcsolati és jogi linkek
+
+A lábléc új szlogent és kapcsolati linkeket kapott (e-mail, Instagram, Facebook, edukációs csoport). Az alsó sáv jobb oldalára került az ÁSZF, az Adatvédelmi tájékoztató és a cookie link. A végleges szövegekig mindhárom egy „hamarosan elérhető” helyőrző oldalra mutatott (`/aszf`, `/adatvedelem`, `/cookie`).
+
+## 2026.10.15. — Gyorsítósáv: regisztrációs videós folyam, admin szerkesztő, gratuláló oldal
+
+Marci kérésére a gyorsítósáv működő folyamat lett:
+- **Látogatói folyam (`/gyorsitosav`):** e-mailes regisztráció után a videók sorban nyílnak. Mindig csak az aktuális videó látszik, a többinek még a címe sem. A tudáscheck és a kommentszekció a videó végignézése után jelenik meg a videó alatt. A válaszok kommentként látszanak, a többi résztvevőé rövidített névvel. A tudáscheck gombja „válasz küldése”. Komment után a „tovább a következő videóra” gomb az oldal tetejére ugrik.
+- **Visszaszámláló és ajándék:** a határidő a regisztrációtól indul (alapból 3 nap, az admin állítja). Aki határidőn belül végez, ajándékot kap. Kikapcsolt ajándéknál az erről szóló mondat elmarad.
+- **Videótárolás:** YouTube-linkek helyett az admin videónként fájlt tölt fel (cserélhető, törölhető, előnézettel). A tárolás a `src/lib/videoStore.ts`-ben van: a prototípusban böngészős IndexedDB, élesben például Mux. A saját lejátszóban nem lehet előretekerni, a „végignézte” a videó végén számít.
+- **Admin (`/admin/gyorsitosav`):** videók (cím, fájl, sorrend, tudáscheck-kérdések), határidő, ajándék neve, leírása és letöltési linkje, kommentmoderáció és teszt-visszaállítás. Az állapot localStorage-ban van.
+- **Befejezés:** az automatikus átirányítás helyett előbb egy „tovább az időpontfoglalóra” gomb került be, végül önálló gratuláló oldal lett (`/gyorsitosav/kesz`). Ez konfettis, sötét hátterű oldal statisztikákkal (videók, válaszok, eltelt idő), az ajándék letöltési linkjével és az időpontfoglaló gombjával. Befejezés nélkül az oldal visszairányít.
+- **Nyitóoldal:** új hero kiemelt címmel, lead szöveggel és lime ajándék-pirulával, sötét regisztrációs panel, alatta „lépésről lépésre” útvonal-grafika és 3 jellemzőkártya. Az elnevezés mindenhol „N lépéses gyorsítósáv”. A nyitóoldal nem sorolja fel a videók címeit. Marci kérésére a lépéssáv és a kártyák már nem utalnak a konzultációra vagy az időpontfoglalásra.
+- **Mobilon:** a regisztrációs gomb már nem lóg ki, és az időzítő balra igazodik.
+
+## 2026.10.15. — Kérdések (ÜF ↔ GYT) és heti csoportos utánkövetés
+
+**Kérdések:**
+- **ÜF „kérdéseim”:** szabad szöveges kérdés, az eddigi kérdések listája és a GYT válaszai „új” jelzéssel. Egyszerre legfeljebb 2 megválaszolatlan kérdés lehet: ezen felül a mező és a gomb tiltott, magyarázó szöveggel. A korlátot a context is kikényszeríti.
+- **GYT „kérdések”:** a saját ügyfelek kérdései közös beérkezőben vannak, a megválaszolatlanok elöl. Megnyitás után hozzászólásban lehet válaszolni.
+- Mindkét menüponton pötty jelzi az újdonságot. A GYT menüben a „kérdések” az „ügyfeleim” alá került, hogy kisebb képernyőn is látszódjon.
+
+**Utánkövetés (14 hetes, heti csoportos Google Meet míting):**
+- **GYT oldal:** míting kiírása (időpont, férőhelyszám, alapból 6), új heti míting, a jelentkezők kezelése (törölhetők) és az utánkövetésben lévő ügyfelek kezelése. Az ügyfél a 10 hét lezárása után kerül utánkövetésbe.
+- **ÜF oldal:** csak az utánkövetésben lévőknek nyílik meg. Mutatja az időpontot, a linket és a 6 fős keretet. A jelentkezéshez legfeljebb 2 mondatos leírás kell. A jelentkezéseket mindenki látja, betelt létszámnál nem lehet jelentkezni.
+- **Automatikus Meet-link:** a linket a rendszer hozza létre (a naptár meglévő linkgenerálásával), ezért a link mező kikerült az űrlapról.
+- **Naptár:** a míting sötétkék „utankovetes” bejegyzésként bekerül a GYT naptárába. Időpont-módosításkor a régi hely felszabadul. Ütköző, illetve 6 és 21 óra közötti sávon kívüli időpontot nem enged. A ma esedékes míting a „mai konzultációk” közé is bekerül, csoportos jelöléssel.
+- Az állapot localStorage-ban van, a fülek között szinkronban.
+
+## 2026.10.15. — Menüsorok átrendezése, ÜF kezdő útvonal, GYT oktatóanyag
+
+- **GYT menüsor**, Marci által diktált sorrendben: ügyfeleim, dokumentáció, videókiosztás, munkafüzet, checklist, kérdések, naptár, utánkövetés, dokumentáció beállításai, utána a többi. Egy közbenső változatban volt elválasztó vonal is, ez kikerült, mert Marci nem kérte.
+- **ÜF menüsor:** checklist, oktatóanyag, munkafüzet, konzultációk, gyakorlatok, állapotfelmérő, kérdéseim, utánkövetés, a végén pedig eredményeim. Aki már kitöltötte az állapotfelmérőt, belépéskor a checklistre érkezik, aki nem, az állapotfelmérőre. A beküldések a böngészőben maradnak, új regisztrációnál törlődnek. Ha megnyílt az utánkövetés, a kérdéseim oldalon már nem lehet új kérdést feltenni, de a korábbiak olvashatók.
+- **ÜF kezdő útvonal:** az állapotfelmérő után az oktatóanyag menüpont sárga kiemelést és pulzáló pöttyöt kap, az eredménylap tetején pedig sárga sáv gombbal vezet oda. Az oktatóanyag tudáscheckjei után a jelölés a munkafüzetre lép, a munkafüzet mentése után eltűnik.
+- **GYT oktatóanyag:** új, csak olvasható oldal két füllel. Az egyik az oktatóanyag leckéi és fejezetei, a másik az összes szint videója (S01–S13, A01–A07), külön listában az egyedi videókkal. A korábbi zárolt helyőrző menüpont megszűnt.
+- **Új dokumentum:** `Fiókok és hozzáférések.md` (fiókok, menüpontok, hozzáférések, kapcsolatok, kizárások).
+
+## 2026.10.15–16. — Végső QA és telefonos tesztkör
+
+**Végső QA (345ce68):**
+- Szín-tokenek: a halványabb szövegek, valamint a link-, csillag- és lime-kontraszt AA szintre javítva világos és sötét témában. Az intenzitás-számok és a munkafüzet-fejlécek is olvasható színt kaptak.
+- `aria-label` és label-társítás került az állapotfelmérő, a checklist, a GYT és az admin űrlapmezőire.
+- A hosszú címek és szavak tördelődnek (mélyedukációs cikkek), az oldalcímek nem csonkulnak. Az admin munkatársak, a sales hozzárendelés, a checklist fejléc és az időpont-modal 320 px-en is kifér.
+- Szerepkör-védett útvonalak: `RoleGate`, `MunkafuzetGate`, `UtankovetesGate`.
+- Hírlevél-űrlap visszajelzéssel, jelzés az elfelejtett jelszóhoz, GDPR-link az adatvédelmi oldalra.
+
+**Telefonos teszt javításai (cb1aa89, 8fb6d58):**
+- A hosszú nevek és címek tördelődnek (admin blog). A címsorok kiemelt kulcsszava nem választódik el, inkább új sorba kerül.
+- A sales hozzárendelésben múltbeli időpontra nem lehet ügyfelet foglalni.
+- Az új `src/utils/revealMenu.ts` gondoskodik arról, hogy a nyíló menük (gyakorlatok, videókiosztás, sales) látótérbe gördüljenek. Az állapotfelmérő többválasztós listáinál nyitáskor a trigger a képernyő tetejére gördül, a fix fejléc alá nem csúszik be.
+- Az állapotfelmérőben a születési év és a hónap választója keskeny kijelzőn tördelődik. Javítva lett a placeholder színe is.
+- Egyedi `aria-label`-ek kerültek a törlés- és befizetve-gombokra, ügyfél- vagy elemnévvel (sales, admin gyorsítósáv).
+
+## 2026.11.25. — ÁSZF és Adatkezelési tájékoztató, sütisáv, hozzájárulási mezők
+
+Marci kérésére elkészült az új ÁSZF és Adatkezelési tájékoztató (FixYourBack Kft., hatályos 2026.11.25.) az `ÁSZF/` mappában, .md és .docx formátumban. A nyitott jogi és szolgáltatói teendők az `ÁSZF/Teendok_es_nyitott_kerdesek.md` fájlban vannak.
+
+A honlapon:
+- **Jogi oldalak:** a `/aszf`, `/adatvedelem` és `/cookie` oldal közvetlenül a .md fájlokat jeleníti meg (`src/lib/legal.ts`, `LegalMarkdown`). Szövegváltozáskor csak a .md-t kell átírni, új változatnál a `LEGAL_VERSION`-t is.
+- **Sütisáv** (`CookieConsentBanner`) három gombbal: „csak a szükségesek”, „elfogadom mindet”, „beállítások”. A láblécben „sütibeállítások” link van. A YouTube- és a Calendly-beágyazás csak hozzájárulás után töltődik be.
+- **Hozzájárulások:**
+  - regisztráció: kötelező ÁSZF-elfogadás, az időpont és a változat mentésével;
+  - hírlevél: kötelező jelölőnégyzet;
+  - gyorsítósáv: önkéntes hírlevél-jelölőnégyzet, és figyelmeztetés, hogy a komment mások számára is látható;
+  - utánkövetés: kötelező hozzájárulás és figyelmeztetés a láthatóságra;
+  - időpontfoglalás: adatkezelési tájékoztatás a foglaló felett.
+- **Lábléc:** „FixYourBack Kft. · impresszum”.
+
+A még hátralévő teendők (Calendly-jelölőnégyzet, ListaMester double opt-in, ranglista opt-in, éles backend, Mux-mérés) a teendőlista D pontjában vannak.
+
+**Tesztelve:** ezeket a szakaszokat 2026.12.02-án utólag, a commitokból rögzítettük. Az akkori böngészős ellenőrzések részleteit a napló nem őrizte meg. A jelenlegi állapotra az `npm run build` (tsc -b + vite build) 2026.12.02-án hibamentesen lefut.
