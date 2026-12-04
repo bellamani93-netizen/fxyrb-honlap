@@ -1,14 +1,22 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useJatek } from '../../context/JatekContext'
+import { jelvenyErtek, type Jelveny } from '../../lib/jatek'
 import JelvenyPajzs from './JelvenyPajzs'
 
 // Új jelvény ünneplése (2026.12.04., Marci kérésére): "az épp elért jelvény
 // jelenjen meg a képernyő közepén, és 1mp után húzódjon vissza az
 // eredményeim menübe". Lépések: felugrik (be) → 1 mp-ig áll (all) →
 // összezsugorodva a menüpont felé repül (repul). Telefonon, ahol az
-// oldalmenü rejtve van, a menü-gomb felé repül. Több új jelvény egymás után
-// jön. Kattintásra azonnal továbbrepül. Csökkentett mozgás beállításnál
-// nincs repülés, csak elhalványul.
+// oldalmenü rejtve van, a menü-gomb felé repül. Kattintásra azonnal
+// továbbrepül. Csökkentett mozgás beállításnál nincs repülés, csak elhalványul.
+//
+// Több jelvény egyszerre (2026.12.04., Marci kérésére): "ha egy nap több
+// jelvényt is szerez, akkor egyszerre jelenjenek meg a képernyőn egymás
+// mellett, középen és kicsit nagyobb méretben az értékesebb". Az egy
+// mentéssel szerzett jelvények egy csoportban jönnek; a legértékesebb
+// (ld. jelvenyErtek: koronás > teljesítmény > tünet, azon belül a nehezebb)
+// középen, nagyobban, a többi csökkenő sorrendben felváltva jobbra-balra.
+// Ilyenkor csak a címek látszanak, a leírás a jelvényeim fülön olvasható.
 
 const BE_MS = 350
 const ALL_MS = 1000
@@ -21,23 +29,53 @@ function celElem(): HTMLElement | null {
   return jeloltek.find((el) => el.getClientRects().length > 0 && el.getBoundingClientRect().width > 0) ?? null
 }
 
+/** érték szerint csökkenő sorrend, a legértékesebb középre, a többi felváltva jobbra-balra */
+function elrendez(csoport: Jelveny[]): { jelveny: Jelveny; fo: boolean }[] {
+  const sorban = [...csoport].sort((a, b) => jelvenyErtek(b) - jelvenyErtek(a))
+  const sor: { jelveny: Jelveny; fo: boolean }[] = []
+  sorban.forEach((jelveny, i) => {
+    if (i === 0) sor.push({ jelveny, fo: true })
+    else if (i % 2 === 1) sor.push({ jelveny, fo: false })
+    else sor.unshift({ jelveny, fo: false })
+  })
+  return sor
+}
+
+/** pajzs-méretek: a fő kb. másfélszer akkora, mint a többi; keskeny
+ * képernyőn (pl. telefonon sok jelvénnyel) arányosan kisebbek és sűrűbbek,
+ * hogy egy sorban elférjenek */
+function meretek(db: number) {
+  const hely = Math.min(window.innerWidth - 32, 960)
+  if (db === 1) return { fo: 150, mellek: 0, slot: 0, keskeny: false }
+  const szamol = (foArany: number, res: number) => {
+    const fo = Math.min(150, Math.round(hely * foArany))
+    const slot = Math.min(fo * 0.8, Math.floor((hely - fo - res * (db - 1)) / (db - 1)))
+    return { fo, slot, mellek: Math.min(Math.round(fo * 0.68), Math.round(slot * 0.9)) }
+  }
+  const tag = szamol(0.3, 12)
+  if (tag.slot >= 84) return { ...tag, keskeny: false }
+  return { ...szamol(0.26, 6), keskeny: true }
+}
+
 export default function JelvenyUnneples() {
   const { unnepelendo, unnepelve } = useJatek()
-  const jelveny = unnepelendo[0]
+  const csoport = unnepelendo[0]
+  const kulcs = csoport?.map((j) => j.id).join('|') ?? ''
+  const elemek = useMemo(() => (csoport ? elrendez(csoport) : []), [kulcs]) // eslint-disable-line react-hooks/exhaustive-deps
   const [fazis, setFazis] = useState<Fazis>('be')
-  const [repulStilus, setRepulStilus] = useState<CSSProperties>({})
-  const pajzsRef = useRef<HTMLDivElement>(null)
+  const [repulStilus, setRepulStilus] = useState<CSSProperties[]>([])
+  const pajzsRefek = useRef<(HTMLDivElement | null)[]>([])
   const csokkentett = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-  // új jelvénynél előröl
+  // új csoportnál előről
   useLayoutEffect(() => {
-    if (!jelveny) return
+    if (!csoport) return
     setFazis('be')
-    setRepulStilus({})
-  }, [jelveny?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+    setRepulStilus([])
+  }, [kulcs]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!jelveny) return
+    if (!csoport) return
     if (fazis === 'be') {
       const t = window.setTimeout(() => setFazis('all'), BE_MS)
       return () => window.clearTimeout(t)
@@ -48,44 +86,69 @@ export default function JelvenyUnneples() {
     }
     const t = window.setTimeout(() => unnepelve(), REPUL_MS)
     return () => window.clearTimeout(t)
-  }, [fazis, jelveny?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fazis, kulcs]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function indulj() {
     const cel = celElem()
-    const pajzs = pajzsRef.current
-    if (cel && pajzs && !csokkentett) {
-      const a = pajzs.getBoundingClientRect()
-      const b = cel.getBoundingClientRect()
-      const dx = b.left + b.width / 2 - (a.left + a.width / 2)
-      const dy = b.top + b.height / 2 - (a.top + a.height / 2)
-      setRepulStilus({ transform: `translate(${dx}px, ${dy}px) scale(0.18)`, opacity: 0.35 })
-    } else {
-      setRepulStilus({ opacity: 0 })
-    }
+    const b = cel?.getBoundingClientRect()
+    setRepulStilus(
+      elemek.map((_, i) => {
+        const pajzs = pajzsRefek.current[i]
+        if (!b || !pajzs || csokkentett) return { opacity: 0 }
+        const a = pajzs.getBoundingClientRect()
+        const dx = b.left + b.width / 2 - (a.left + a.width / 2)
+        const dy = b.top + b.height / 2 - (a.top + a.height / 2)
+        return { transform: `translate(${dx}px, ${dy}px) scale(${Math.min(0.18, 27 / a.width)})`, opacity: 0.35 }
+      }),
+    )
     setFazis('repul')
   }
 
-  if (!jelveny) return null
+  if (!csoport) return null
+
+  const egy = elemek.length === 1
+  const m = meretek(elemek.length)
 
   return (
     <div
       className={`jelveny-unneples jelveny-unneples--${fazis}`}
       role="alertdialog"
       aria-live="assertive"
-      aria-label={`új jelvény: ${jelveny.cim}`}
+      aria-label={egy ? `új jelvény: ${elemek[0].jelveny.cim}` : `új jelvények: ${elemek.map((e) => e.jelveny.cim).join(', ')}`}
       onClick={() => fazis !== 'repul' && indulj()}
     >
-      {/* jelvényenként új elem — különben a következő jelvény az előző repülés
-         végpontjáról "visszarepülne" középre */}
-      <div key={jelveny.id} className="jelveny-unneples-tartalom">
-        <div ref={pajzsRef} className="jelveny-unneples-pajzs" style={repulStilus}>
-          <JelvenyPajzs jelveny={jelveny} megvan size={150} />
-        </div>
-        <div className="jelveny-unneples-szoveg">
-          <div className="jelveny-unneples-gratula">gratulálunk!</div>
-          <div className="jelveny-unneples-cim">{jelveny.cim}</div>
-          <div className="jelveny-unneples-leiras">{jelveny.leiras}</div>
-        </div>
+      {/* csoportonként új elem — különben a következő csoport az előző
+         repülés végpontjáról "visszarepülne" középre */}
+      <div key={kulcs} className="jelveny-unneples-tartalom">
+        {egy ? (
+          <>
+            <div ref={(el) => void (pajzsRefek.current[0] = el)} className="jelveny-unneples-pajzs" style={repulStilus[0]}>
+              <JelvenyPajzs jelveny={elemek[0].jelveny} megvan size={m.fo} />
+            </div>
+            <div className="jelveny-unneples-szoveg">
+              <div className="jelveny-unneples-gratula">gratulálunk!</div>
+              <div className="jelveny-unneples-cim">{elemek[0].jelveny.cim}</div>
+              <div className="jelveny-unneples-leiras">{elemek[0].jelveny.leiras}</div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="jelveny-unneples-szoveg jelveny-unneples-fejlec">
+              <div className="jelveny-unneples-gratula">gratulálunk!</div>
+              <div className="jelveny-unneples-cim">{elemek.length} új jelvény</div>
+            </div>
+            <ul className={`jelveny-unneples-sor ${m.keskeny ? 'is-keskeny' : ''}`}>
+              {elemek.map((e, i) => (
+                <li key={e.jelveny.id} className={`jelveny-unneples-elem ${e.fo ? 'is-fo' : ''}`} style={{ width: e.fo ? m.fo : m.slot }}>
+                  <div ref={(el) => void (pajzsRefek.current[i] = el)} className="jelveny-unneples-pajzs" style={repulStilus[i]}>
+                    <JelvenyPajzs jelveny={e.jelveny} megvan size={e.fo ? m.fo : m.mellek} />
+                  </div>
+                  <span className="jelveny-unneples-elem-cim">{e.jelveny.cim}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </div>
   )

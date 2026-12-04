@@ -31,8 +31,10 @@ function loadVerseny(): VersenyBeallitas {
 
 type JatekContextValue = {
   allapot: JatekAllapot
-  /** ünneplésre váró új jelvények (az első látszik épp) */
-  unnepelendo: Jelveny[]
+  /** ünneplésre váró új jelvények csoportjai — egy csoport az egyszerre
+   * (egy mentéssel) szerzett jelvények, ezek együtt jelennek meg; az első
+   * csoport látszik épp */
+  unnepelendo: Jelveny[][]
   unnepelve: () => void
   /** a még meg nem nézett új jelvények száma (menü-pötty) */
   nemLatott: number
@@ -59,7 +61,7 @@ export function JatekProvider({ children }: { children: ReactNode }) {
   const megszerzett = useMemo(() => allapot.jelvenyek.filter((j) => j.datum), [allapot])
 
   const latott = useRef<Set<string> | null>(null)
-  const [unnepelendo, setUnnepelendo] = useState<Jelveny[]>([])
+  const [unnepelendo, setUnnepelendo] = useState<Jelveny[][]>([])
   const [ujJelvenyek, setUjJelvenyek] = useState<Set<string>>(new Set())
   const [potty, setPotty] = useState(0)
 
@@ -71,7 +73,7 @@ export function JatekProvider({ children }: { children: ReactNode }) {
     const ujak = megszerzett.filter((j) => !latott.current!.has(j.id))
     if (ujak.length === 0) return
     ujak.forEach((j) => latott.current!.add(j.id))
-    setUnnepelendo((q) => [...q, ...ujak])
+    setUnnepelendo((q) => [...q, ujak])
     setUjJelvenyek((s) => new Set([...s, ...ujak.map((j) => j.id)]))
     setPotty((p) => p + ujak.length)
   }, [megszerzett])

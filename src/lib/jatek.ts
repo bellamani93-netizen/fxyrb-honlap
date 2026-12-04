@@ -349,3 +349,26 @@ export const REKORD_NEVEK: { kulcs: keyof Rekordok; cim: string; egyseg: string 
   { kulcs: 'leghosszabbHeroSorozat', cim: 'leghosszabb hero-sorozat', egyseg: 'nap' },
   { kulcs: 'osszesPont', cim: 'összes gyűjtött pont', egyseg: 'pont' },
 ]
+
+/** a jelvény "értéke" az egyszerre szerzett jelvények sorrendjéhez (2026.12.04.,
+ * Marci kérésére: a legértékesebb középen, nagyobban). Sorrend: koronás >
+ * teljesítmény > tünet; egy csoporton belül a nehezebben elérhető előbb. */
+export function jelvenyErtek(j: Pick<Jelveny, 'id' | 'track' | 'koronas'>): number {
+  const m = /^(.*?)-(\d+)$/.exec(j.id)
+  const sor = m ? m[1] : j.id
+  const n = m ? Number(m[2]) : 0
+  const nehezseg: Record<string, number> = {
+    'elso-edzes': 1,
+    tiszta: n, // 2× / 3× egy nap
+    king: n === 1 ? 8 : 30,
+    hero: n === 1 ? 10 : 50,
+    sorozat: n, // 3, 7, 14 … 365 nap
+    'tokeletes-het': 20,
+    szint: 25,
+    'elso-javulas': 1,
+    int: n / 5, // −25% → 5 … −75% → 15
+    ido: n / 5,
+    tm: n === 1 ? 2 : n, // 1., 3, 7, 14 … 90 tünetmentes nap
+  }
+  return (j.koronas ? 1_000_000 : 0) + (j.track === 'teljesitmeny' ? 10_000 : 0) + (nehezseg[sor] ?? 0)
+}

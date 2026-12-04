@@ -2760,3 +2760,27 @@ Marci kérése: „versenynél az álnév placeholder legyen: SziaUram!”
 - A verseny fül álnév-mezőjének helyőrzője „pl. Gerincőr” helyett „SziaUram!”. Ugyanez látszik az álnév módosításakor is, ha a mezőt kiürítik.
 
 **Tesztelve böngészőben:** Péterként az eredményeim → verseny fülön az üres álnév-mezőben „SziaUram!” látszik. `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.04. — Játék: egyszerre szerzett jelvények együtt jelennek meg
+
+Marci kérése: „ha egy nap több jelvényt is szerez, akkor egyszerre jelenjenek meg a képernyőn egymás mellett, középen és kicsit nagyobb méretben az értékesebb.” A pontosító kérdésekre adott válaszai: a teljesítmény-jelvény értékesebb, mint a tünet-jelvény; több jelvénynél csak a címek látszanak.
+
+- Az egy mentéssel szerzett jelvények egy csoportban jönnek, és egyszerre jelennek meg egymás mellett. Fent „gratulálunk! N új jelvény”, minden pajzs alatt a jelvény címe.
+- A legértékesebb középen áll, kb. másfélszer akkora, mint a többi. A többi értékesség szerint csökkenő sorrendben, felváltva jobbra-balra.
+  - Értékesség: koronás > teljesítmény > tünet, egy csoporton belül a nehezebben elérhető előbb.
+- 1 mp után mind együtt repülnek az eredményeim menüpontba (telefonon a menü-gombba), és kattintásra is azonnal indulnak.
+- Egyetlen jelvénynél a korábbi nézet marad, leírással.
+- Keskeny képernyőn sok jelvénynél a pajzsok és a címek kisebbek, és sűrűbben állnak, így egy sorban elférnek.
+- Dokumentáció: `Játék – logika.md` (7.1, új jelvény).
+
+**Tesztelve böngészőben:**
+- **Asztali nézet, világos mód:**
+  - Péterként 3 tünet nélküli edzéssel és 97% nem hajolással mentve az 5 új jelvény egyszerre jelent meg.
+  - Sorrend: 2× egy nap · 7 napos sorozat · **első hero nap** (középen, 150 px) · első king nap · 3× egy nap (102 px).
+  - Repülés végén mind az öt pajzs az eredményeim menüpont közepén állt meg (130, 575). A rejtett böngészőpanel miatt az átmenetet a végére léptetve mértem.
+- **Telefonon (375×812), sötét mód:**
+  - Első változatban a szűk címkében a „sorozat” szó kettétört. Javítva: keskeny elrendezés, szón belüli törés nélkül.
+  - Utána a középső pajzs 89 px, a többi 57 px helyen áll, egyik cím sem lóg ki, a sor 341 px széles.
+  - Mind az öt pajzs a menü-gombba repült (328, 39).
+- **Egyetlen jelvény** (szintlépés, „2. szint”): a korábbi nézet jelent meg, leírással.
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

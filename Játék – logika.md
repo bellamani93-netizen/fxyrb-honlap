@@ -150,7 +150,8 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 - **Új jelvény:**
   - a checklist mentése után a képernyő közepén ugrik fel, **1 mp** után összezsugorodva „berepül” az eredményeim menüpontba;
   - a menüponton egy kis jelzőpötty marad, amíg az ügyfél meg nem nézi;
-  - ha egyszerre több jelvény jön, egymás után jelennek meg.
+  - ha egy mentéssel több jelvény jön, **egyszerre, egymás mellett** jelennek meg (2026.12.04., Marci): a legértékesebb középen, kicsit nagyobban, a többi értékesség szerint csökkenő sorrendben, felváltva jobbra-balra. Ilyenkor csak a címek látszanak, a leírás a jelvényeim fülön olvasható. Mind együtt repülnek a menübe.
+  - Értékesség: koronás jelvény > teljesítmény-jelvény > tünet-jelvény; egy csoporton belül a nehezebben elérhető előbb (pl. hero > king > 7 napos sorozat > 3× egy nap > 2× egy nap; tünetmentes 14 nap > intenzitás −50% > 1. tünetmentes nap).
 
 - Telefonon, ahol az oldalmenü rejtve van, az új jelvény a menü-gombba repül, és azon marad a pötty.
 
