@@ -127,11 +127,6 @@ export default function GytUgyfelek() {
 
         {view === 'kapacitas' && (
           <div className="card-fyb">
-            <div className="cap-gyt-stats mb-3">
-              <span><span className="cap-stat-num">{capacityRows.filter((r) => r.status === 'aktiv').length}</span>aktív</span>
-              <span><span className="cap-stat-num">{capacityRows.filter((r) => r.status === 'utankovetes').length}</span>utánkövetésben</span>
-              <span><span className="cap-stat-num">{capacityRows.filter((r) => r.status === 'lezart').length}</span>lezárt</span>
-            </div>
             <CapacityTimeline rows={capacityRows} today={today} ariaLabel="ügyfeleim idővonala" emptyText="még nincs befizetett ügyfeled." />
           </div>
         )}

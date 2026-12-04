@@ -3,20 +3,23 @@ import { addDays, getMondayOf } from '../data/calendarData'
 import { formatShortDate, type CapacityRow } from '../lib/capacity'
 
 // Párhuzamos kapacitás idővonal (2026.12.04., Marci kérésére) — ügyfelenként
-// egy kétszakaszos sáv: aktív rész (türkiz) + utánkövetés (lime); a lezárt
-// ügyfelek sávja szürke. A sávon az 1–6. alkalom: teli karika = megtörtént
-// vagy lefoglalt, üres karika = a 2 hetes ritmusból vetített. Függőleges
-// piros vonal: a mai nap.
+// egy kétszakaszos sáv: aktív együttműködés (lime) + utánkövetés (türkiz); a
+// lezárt ügyfelek sávja szürke. A sávon kis pöttyök jelölik a megtörtént
+// vagy lefoglalt alkalmakat. Függőleges piros vonal: a mai nap.
+//
+// Marci 2. köre (ugyanaznap): kevesebb látható adat (a név alatti dátumok,
+// a csúszás-jelölés, az alkalom-számok és a vetített alkalmak eltűntek — a
+// részletek a sávra/névre mutatva, buboréksúgóban láthatók), szorosabb
+// sorok, és felül a legfrissebb (legkésőbb kezdett) ügyfelek.
 //
 // A doboz magassága pontosan annyi, hogy az aktív ügyfelek görgetés nélkül
-// elférjenek; az utánkövetettek és a lezártak a dobozon belül, lefelé
-// görgetve érhetők el (ezt az alsó, félig látszó sor és egy halvány
-// átmenet jelzi). Vízszintesen az idővonal görgethető, nyitáskor a mai
-// nap köré áll.
+// elférjenek; a többi sor a dobozon belül lefelé görgetve érhető el (ezt az
+// alsó, félig látszó sor jelzi). Vízszintesen az idővonal görgethető,
+// nyitáskor a mai nap köré áll.
 
 const DAY_PX = 4 // 28 px / hét
-const ROW_H = 44
-const HEAD_H = 40
+const ROW_H = 28
+const HEAD_H = 36
 const SCROLLBAR_ALLOWANCE = 14
 const MONTH_ABBR = ['jan', 'febr', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec']
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -31,6 +34,19 @@ type Props = {
   /** a tájékoztató szöveg, ha nincs egyetlen ügyfél sem */
   emptyText?: string
   ariaLabel: string
+}
+
+function tooltip(r: CapacityRow) {
+  const status = r.status === 'aktiv' ? 'aktív' : r.status === 'utankovetes' ? 'utánkövetésben' : 'lezárva'
+  return [
+    `${r.client.name} (${status})`,
+    `1. alkalom: ${formatShortDate(r.start)}`,
+    `aktív szakasz vége: ${formatShortDate(r.activeEnd)}`,
+    `utánkövetés vége: ${formatShortDate(r.followUpEnd)}`,
+    r.delayDays > 0 ? `csúszás: +${r.delayDays} nap` : null,
+  ]
+    .filter(Boolean)
+    .join('\n')
 }
 
 export default function CapacityTimeline({ rows, today, emptyText = 'még nincs ügyfél az idővonalon.', ariaLabel }: Props) {
@@ -66,14 +82,6 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
     return out
   }, [range])
 
-  const activeCount = rows.filter((r) => r.status === 'aktiv').length
-  const hasMore = rows.length > activeCount
-  // pontosan az aktívak férnek el; ha vannak további sorok, egy fél sor
-  // "kikandikál", hogy látsszon: lefelé görgetve folytatódik a lista
-  const visibleRows = Math.max(activeCount, Math.min(rows.length, 2))
-  const maxHeight = HEAD_H + visibleRows * ROW_H + (hasMore && rows.length > visibleRows ? ROW_H / 2 : 0) + SCROLLBAR_ALLOWANCE
-  const trackWidth = range.totalDays * DAY_PX
-
   // nyitáskor a mai nap a látható idősáv első harmadánál álljon
   useLayoutEffect(() => {
     const el = scrollRef.current
@@ -87,21 +95,24 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
     return <p className="mb-0" style={{ color: 'var(--color-text-muted)' }}>{emptyText}</p>
   }
 
+  // a legfrissebbek vannak felül, ezért az aktívak jellemzően az első sorok;
+  // a doboz az utolsó aktív sorig mindent görgetés nélkül mutat (legalább 2 sort)
+  let lastActive = -1
+  rows.forEach((r, i) => {
+    if (r.status === 'aktiv') lastActive = i
+  })
+  const visibleRows = Math.min(rows.length, Math.max(lastActive + 1, 2))
+  const hasMore = rows.length > visibleRows
+  const maxHeight = HEAD_H + visibleRows * ROW_H + (hasMore ? ROW_H / 2 : 0) + SCROLLBAR_ALLOWANCE
+  const trackWidth = range.totalDays * DAY_PX
   const todayLeft = range.todayOffset * DAY_PX
 
   return (
     <div className="cap-timeline">
-      <div
-        ref={scrollRef}
-        className={`cap-scroll ${hasMore ? 'cap-scroll--more' : ''}`}
-        style={{ maxHeight }}
-        role="region"
-        aria-label={ariaLabel}
-        tabIndex={0}
-      >
+      <div ref={scrollRef} className="cap-scroll" style={{ maxHeight }} role="region" aria-label={ariaLabel} tabIndex={0}>
         <div className="cap-canvas" style={{ width: `calc(var(--cap-name-w) + ${trackWidth}px)` }}>
           <div className="cap-row cap-head" style={{ height: HEAD_H }}>
-            <div className="cap-name-cell cap-corner">ügyfél</div>
+            <div className="cap-name-cell cap-corner" />
             <div className="cap-track cap-axis" style={{ width: trackWidth }}>
               {months.map((m) => (
                 <span key={m.left} className="cap-month" style={{ left: m.left }}>
@@ -114,49 +125,24 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
             </div>
           </div>
 
-          {rows.map((r, i) => {
-            const groupStart = i > 0 && rows[i - 1].status !== r.status
+          {rows.map((r) => {
             const left = days(range.start, r.start) * DAY_PX
             const activeW = days(r.start, r.activeEnd) * DAY_PX
             const followW = days(r.activeEnd, r.followUpEnd) * DAY_PX
-            const endText =
-              r.status === 'aktiv'
-                ? `aktív · ${formatShortDate(r.activeEnd)}-ig`
-                : r.status === 'utankovetes'
-                  ? `utánkövetés · ${formatShortDate(r.followUpEnd)}-ig`
-                  : `lezárva · ${formatShortDate(r.followUpEnd)}`
-            const title = [
-              r.client.name,
-              `1. alkalom: ${formatShortDate(r.start)}`,
-              `aktív szakasz vége: ${formatShortDate(r.activeEnd)}`,
-              `utánkövetés vége: ${formatShortDate(r.followUpEnd)}`,
-              r.delayDays > 0 ? `csúszás: +${r.delayDays} nap` : null,
-            ]
-              .filter(Boolean)
-              .join('\n')
+            const title = tooltip(r)
             return (
-              <div key={r.client.id} className={`cap-row cap-row--${r.status} ${groupStart ? 'cap-row--group-start' : ''}`} style={{ height: ROW_H }}>
+              <div key={r.client.id} className={`cap-row cap-row--${r.status}`} style={{ height: ROW_H }}>
                 <div className="cap-name-cell" title={title}>
-                  <span className="cap-name-line">
-                    <span className="cap-name">{r.client.name}</span>
-                    {r.delayDays > 0 && <span className="cap-delay">+{r.delayDays} nap</span>}
-                  </span>
-                  <span className="cap-sub">{endText}</span>
+                  <span className="cap-name">{r.client.name}</span>
                 </div>
-                <div className="cap-track" style={{ width: trackWidth }}>
-                  <div className="cap-bar cap-bar--active" style={{ left, width: activeW }} title={title} />
-                  <div className="cap-bar cap-bar--follow" style={{ left: left + activeW, width: followW }} title={title} />
-                  {r.sessions.map((s) => (
-                    <span
-                      key={s.num}
-                      className={`cap-session ${s.booked ? 'cap-session--booked' : 'cap-session--planned'}`}
-                      style={{ left: days(range.start, s.date) * DAY_PX }}
-                      title={`${s.num}. alkalom: ${formatShortDate(s.date)}${s.booked ? '' : ' (tervezett, még nincs foglalás)'}`}
-                      aria-hidden="true"
-                    >
-                      {s.num}
-                    </span>
-                  ))}
+                <div className="cap-track" style={{ width: trackWidth }} title={title}>
+                  <div className="cap-bar cap-bar--active" style={{ left, width: activeW }} />
+                  <div className="cap-bar cap-bar--follow" style={{ left: left + activeW, width: followW }} />
+                  {r.sessions
+                    .filter((s) => s.booked)
+                    .map((s) => (
+                      <span key={s.num} className="cap-session" style={{ left: days(range.start, s.date) * DAY_PX }} aria-hidden="true" />
+                    ))}
                   <span className="cap-today-line" style={{ left: todayLeft }} aria-hidden="true" />
                 </div>
               </div>
@@ -166,11 +152,10 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
       </div>
 
       <ul className="cap-legend" aria-label="jelmagyarázat">
-        <li><span className="cap-legend-swatch cap-legend-swatch--active" />aktív (10 hét)</li>
-        <li><span className="cap-legend-swatch cap-legend-swatch--follow" />utánkövetés (14 hét)</li>
+        <li><span className="cap-legend-swatch cap-legend-swatch--active" />aktív</li>
+        <li><span className="cap-legend-swatch cap-legend-swatch--follow" />utánkövetés</li>
         <li><span className="cap-legend-swatch cap-legend-swatch--closed" />lezárt</li>
-        <li><span className="cap-legend-chip"><span className="cap-session cap-session--booked cap-session--legend">1</span></span>megtörtént / lefoglalt alkalom</li>
-        <li><span className="cap-legend-chip"><span className="cap-session cap-session--planned cap-session--legend">2</span></span>tervezett alkalom (még nincs foglalás)</li>
+        <li><span className="cap-legend-chip"><span className="cap-session cap-session--legend" /></span>alkalom</li>
         <li><span className="cap-legend-today" />ma</li>
       </ul>
     </div>

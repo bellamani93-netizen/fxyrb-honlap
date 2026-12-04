@@ -83,15 +83,9 @@ export function computeCapacityRow(client: Client, bookedDates: string[], today:
   return { client, start, activeEnd, followUpEnd, delayDays, sessions, status }
 }
 
-const STATUS_ORDER: Record<CapacityStatus, number> = { aktiv: 0, utankovetes: 1, lezart: 2 }
-
-/** sorrend: aktívak, utánkövetettek, lezártak; csoporton belül a kezdés szerint */
+/** sorrend (Marci kérésére, 2026.12.04.): felül a legfrissebb ügyfelek, azaz a legkésőbbi kezdési dátum elöl */
 export function sortCapacityRows(rows: CapacityRow[]): CapacityRow[] {
-  return [...rows].sort((a, b) => {
-    const s = STATUS_ORDER[a.status] - STATUS_ORDER[b.status]
-    if (s !== 0) return s
-    return a.start.getTime() - b.start.getTime()
-  })
+  return [...rows].sort((a, b) => b.start.getTime() - a.start.getTime())
 }
 
 /** Csak a befizetett és az adott GYT-hez rendelt ügyfelek kerülnek az idővonalra (Marci döntése: a még nem fizetettek sehol nem jelennek meg). */
@@ -109,8 +103,6 @@ export function formatShortDate(d: Date) {
 const CAPACITY_KEY = 'fyb-gyt-kapacitas'
 export const DEFAULT_GYT_CAPACITY = 8
 export const MAX_GYT_CAPACITY = 30
-/** demó-kezdőértékek, hogy a betelt állapot is látsszon (Nagy Rékánál minden hely foglalt) */
-const DEMO_START_CAPACITY: Record<string, number> = { nagyreka: 6 }
 
 function loadCapacities(): Record<string, number> {
   try {
@@ -132,10 +124,7 @@ export function useGytCapacities() {
     return () => window.removeEventListener('storage', onStorage)
   }, [])
 
-  const capacityOf = useCallback(
-    (gytId: string) => capacities[gytId] ?? DEMO_START_CAPACITY[gytId] ?? DEFAULT_GYT_CAPACITY,
-    [capacities],
-  )
+  const capacityOf = useCallback((gytId: string) => capacities[gytId] ?? DEFAULT_GYT_CAPACITY, [capacities])
 
   const setCapacity = useCallback((gytId: string, value: number) => {
     const v = Math.max(0, Math.min(MAX_GYT_CAPACITY, Math.round(value)))

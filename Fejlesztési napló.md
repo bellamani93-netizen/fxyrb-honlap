@@ -2409,3 +2409,21 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
 - Mobilon nincs vízszintes oldalgörgetés.
 - Egy új demóügyféllel (Szabó Ádám) kiválasztva végigkattintottam a GYT ügyfélhez kötött oldalait: konzolhiba nincs.
 - `npm run build` hibamentes.
+
+**2. kör (ugyanaznap), Marci kérésére:** „demóügyfél nem kell. Lime legyen az aktív együttműködés színe, a másik pedig az utánkövetésé. Túl sok adat látszódik, ezeket vedd ki vagy rejtsd el. Közelebb legyenek a sorok egymáshoz. Felül legyenek a legfrissebb ügyfelek (legkésőbbi kezdési dátum).”
+- **Demóügyfelek:** a 23 kapacitás-demóügyfél és a Nagy Rékánál beállított demó-kapacitás (6) kikerült, minden GYT alapértéke 8. Az idővonalon most csak a meglévő befizetett ügyfelek látszanak (Kollé Gábornál Péter és Kovács Gábor). Kettejük korábbi alkalomdátumai (`demoConsultationDates`) megmaradtak, mert ezek nem új demóügyfelek, csak a meglévők előzményei.
+- **Színek:** az aktív együttműködés lime, az utánkövetés türkiz (`--cap-active` / `--cap-follow` változók), a lezárt szürke maradt.
+- **Kevesebb adat:**
+  - Eltűnt a név alatti dátumsor, a „+N nap” csúszás-jelölés, az alkalmak száma és a vetített (még le nem foglalt) alkalmak jele, valamint a fejléc „ügyfél” felirata. Egy sorban csak a név és a sáv látszik, a megtörtént vagy lefoglalt alkalmakat kis navy pötty jelzi.
+  - A részletek (1. alkalom, a szakaszok vége, csúszás) a névre vagy a sávra mutatva buboréksúgóban jelennek meg.
+  - A GYT-nézetből kikerült a darabszám-sor.
+  - A SALES-dobozban csak „aktív”, „szabad hely” és a kapacitás-mező maradt. A következő felszabaduló hely dátuma csak betelt állapotban jelenik meg („betelt · ….-tól szabadul hely”).
+  - A jelmagyarázat és a bevezető szöveg rövidebb lett.
+- **Szorosabb sorok:** 44 helyett 28 px-es sorok, 12 px-es sávok, keskenyebb név-oszlop.
+- **Sorrend:** felül a legfrissebb, azaz a legkésőbb kezdett ügyfél. A doboz az utolsó aktív sorig mindent görgetés nélkül mutat, legalább 2 sort, alatta fél sor jelzi, hogy van még.
+
+**Tesztelve böngészőben:**
+- A SALES-űrlapon felvettem egy befizetett tesztügyfelet (csak a böngésző memóriájában, frissítéskor eltűnt) a jövő hétfői időponttal.
+- A kapacitás-fülön ő került felülre lime aktív sávval, alatta Kovács Gábor és Péter türkiz utánkövetéssel. Kollé Gábornál „aktív: 1, szabad hely: 7” jelent meg, Nagy Rékánál és Tóth Bencénél „még nincs befizetett ügyfele.”
+- 768px-en világos és sötét módban, valamint mobilon (375×812) is rendben; a „ma” címke már nem fedi a hónap feliratát.
+- Konzolhiba nincs, `npm run build` hibamentes.

@@ -123,7 +123,7 @@ Az állapotfelmérő után az eredménylap tetején sárga sáv, a menüben sár
 
 | Menüpont | Mit lát / mit tehet | Hatókör |
 |---|---|---|
-| **ügyfeleim** | A saját (hozzárendelt) ügyfelek listája, keresés, szűrés (mai / összes / 14 hetes utánkövetés / archivált), ügyfél kiválasztása. Felül váltókapcsoló: **ügyfeleim / párhuzamos kapacitás** — az utóbbi a befizetett ügyfelek idővonala (10 hét aktív + 14 hét utánkövetés, alkalmak, mai nap). | Csak a saját ügyfelek. |
+| **ügyfeleim** | A saját (hozzárendelt) ügyfelek listája, keresés, szűrés (mai / összes / 14 hetes utánkövetés / archivált), ügyfél kiválasztása. Felül váltókapcsoló: **ügyfeleim / párhuzamos kapacitás** — az utóbbi a befizetett ügyfelek idővonala (10 hét aktív – lime, 14 hét utánkövetés – türkiz, alkalmak, mai nap; felül a legfrissebb ügyfél). | Csak a saját ügyfelek. |
 | **dokumentáció** | Alkalmankénti szöveges dokumentáció a kiválasztott ügyfélhez (gyorsgombok, időkorlátos szerkeszthetőség, az 1. alkalomnál az állapotfelmérés folytatása és az eredménylap). | A kiválasztott saját ügyfél. |
 | **videókiosztás** | Szintenként videót oszt ki a kiválasztott ügyfélnek (automata javaslat az állapotfelmérő limitációiból, felülbírálható), limitációk (fájdalom helye, hason fekvés, váll, térd, vérnyomás). | A kiválasztott saját ügyfél. |
 | **munkafüzet** | Az ügyfél munkafüzet-válaszai — **csak olvasható**. | A kiválasztott saját ügyfél. |
@@ -159,7 +159,7 @@ Az állapotfelmérő után az eredménylap tetején sárga sáv, a menüben sár
 | Menüpont | Mit lát / mit tehet |
 |---|---|
 | **hívásaim** | A Calendly-ből érkező hívások naptára és listája; kimenetel jelölése, hívás szerkesztése/elutasítása. |
-| **hozzárendelések** | Ügyfél felvétele (név, e-mail, telefon), **ügyfél–GYT hozzárendelés**, az 1. konzultáció időpontjának lefoglalása a GYT naptárában, **befizetve** jelölés; az összes GYT naptárának áttekintése; **párhuzamos kapacitás** fül: GYT-nként idővonal, a kapacitás (párhuzamos aktív ügyfelek száma) beállítása, szabad helyek és a következő felszabaduló hely. |
+| **hozzárendelések** | Ügyfél felvétele (név, e-mail, telefon), **ügyfél–GYT hozzárendelés**, az 1. konzultáció időpontjának lefoglalása a GYT naptárában, **befizetve** jelölés; az összes GYT naptárának áttekintése; **párhuzamos kapacitás** fül: GYT-nként idővonal, a kapacitás (párhuzamos aktív ügyfelek száma) beállítása, a szabad helyek száma, betelt állapotban a következő felszabaduló hely. |
 | **üzenetek** | Az elutasító üzenet-sablonok szerkesztése (a hívás elutasításakor az ügyfélnek menő automata üzenet). |
 
 ### 5.3 Kapcsolatok
