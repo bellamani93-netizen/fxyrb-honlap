@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
+import { createContext, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import type { Client } from '../data/initialClients'
 import { buildInitialSalesCalls, type SalesCall, type TimeSlot } from '../data/calendarData'
 import { useAdminEditGuard } from '../hooks/useAdminEditGuard'
@@ -76,6 +76,23 @@ type SalesDataContextValue = {
 
 const SalesDataContext = createContext<SalesDataContextValue | null>(null)
 
+// A saját időpontfoglalón (BookingWidget.tsx) beküldött foglalások
+// (2026.12.04., Marci jelzésére: "nem láttam, hogy a beküldött foglalásom
+// bekerült volna a sales új időpontjai közé") — ezek localStorage-be is
+// mentődnek, hogy újratöltés vagy másik fülön történő SALES-belépés után is
+// megmaradjanak. A többi (demó-)hívás továbbra is csak memóriában él.
+const BOOKED_CALLS_KEY = 'fyb-foglalo-hivasok'
+export const BOOKED_CALL_PREFIX = 'call-foglalo-'
+
+function loadBookedCalls(): SalesCall[] {
+  try {
+    const raw = localStorage.getItem(BOOKED_CALLS_KEY)
+    return raw ? (JSON.parse(raw) as SalesCall[]) : []
+  } catch {
+    return []
+  }
+}
+
 // A "hívásaim" és a "hozzárendelések" mostantól KÜLÖN oldal (külön route),
 // de a mögöttük álló adat (ügyfelek, sales-hívások, naptár-foglalások, admin-
 // jelölések) egy közös, egyetlen forrás — ez a context ezt a megosztást
@@ -98,7 +115,27 @@ export function SalesDataProvider({ children }: { children: ReactNode }) {
   // GYT szerepkör EGY listát olvas/ír (2026.09.01., Marci kérésére: "vonjuk
   // össze a két ügyfél nyilvántartó rendszert", ld. Design jegyzet 49. pont).
   const { clients, setClients } = useClients()
-  const [salesCalls, setSalesCalls] = useState<SalesCall[]>(() => buildInitialSalesCalls(today))
+  const [salesCalls, setSalesCalls] = useState<SalesCall[]>(() => [...buildInitialSalesCalls(today), ...loadBookedCalls()])
+
+  // a foglalón érkezett hívások mentése (a SALES-oldali módosítás/törlés is)
+  useEffect(() => {
+    try {
+      localStorage.setItem(BOOKED_CALLS_KEY, JSON.stringify(salesCalls.filter((c) => c.id.startsWith(BOOKED_CALL_PREFIX))))
+    } catch {
+      // memóriában tovább működik
+    }
+  }, [salesCalls])
+
+  // ha egy másik fülön érkezik foglalás, itt is megjelenik
+  useEffect(() => {
+    function onStorage(e: StorageEvent) {
+      if (e.key !== BOOKED_CALLS_KEY) return
+      const stored = loadBookedCalls()
+      setSalesCalls((prev) => [...prev.filter((c) => !c.id.startsWith(BOOKED_CALL_PREFIX)), ...stored])
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
   const [adminAddedIds, setAdminAddedIds] = useState<Set<string>>(new Set())
   const [messageTemplates, setMessageTemplates] = useState<[MessageTemplate, MessageTemplate]>(DEFAULT_MESSAGE_TEMPLATES)
   const [positiveTemplate, setPositiveTemplate] = useState<MessageTemplate>(DEFAULT_POSITIVE_TEMPLATE)

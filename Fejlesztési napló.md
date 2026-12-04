@@ -2582,3 +2582,17 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
 - 100 órás legrövidebb foglalható idővel (péntek 13:46-kor) a hétfő és a kedd kiesett, visszaállítva újra megjelentek.
 - Telefonon (375×812), sötét módban: az oszlopok egymás alatt, a „tovább” gomb és az űrlap rendben, nincs vízszintes túlcsordulás; a SALES-oldal is rendben.
 - `npm run build` hibamentes. A tesztbeállításokat a böngészőből töröltem.
+
+**Javítás (ugyanaznap), Marci jelzésére:** „nem láttam, hogy a beküldött foglalásom bekerült volna a sales új időpontjai közé. Ha nem fontos nem erőltetjük”
+- **Ok:**
+  - A beküldött foglalás csak a memóriában élt, így újratöltés vagy másik fülön történő SALES-belépés után elveszett.
+  - A „hívásaim” a „mai hívások” nézettel nyílik, ez pedig csak a mai napra szóló hívásokat listázza. A jövőbeli foglalás csak a naptárnézet adott hetén és az „új” számlálóban látszik.
+- **Javítás:**
+  - A foglalón érkezett hívások (`call-foglalo-…` azonosító) localStorage-be is mentődnek (`fyb-foglalo-hivasok`), így újratöltés után is megmaradnak.
+  - A SALES-oldali módosítás (pl. pozitív elbírálás) és törlés is mentődik.
+  - Ha a foglalás egy másik fülön érkezik, a már nyitott SALES-fülön is azonnal megjelenik.
+
+**Tesztelve böngészőben:**
+- Kitalált tesztadatokkal foglalás december 15-re, majd teljes újratöltés és SALES-belépés.
+- A „hívásaim” „új” számlálója 3 lett (2 demó + az új), a naptárnézetben a 15-i héten megjelent Próba Pál.
+- A tesztadatokat a böngészőből töröltem; `npm run build` hibamentes.

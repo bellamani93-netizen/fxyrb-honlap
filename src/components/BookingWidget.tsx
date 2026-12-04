@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useBooking } from '../context/BookingContext'
-import { useSalesData } from '../context/SalesDataContext'
+import { BOOKED_CALL_PREFIX, useSalesData } from '../context/SalesDataContext'
 import { formatISODate, parseISODateLocal, type SalesCall } from '../data/calendarData'
 import {
   CALL_MINUTES,
@@ -205,7 +205,7 @@ export default function BookingWidget() {
       return
     }
     const call: SalesCall = {
-      id: `call-foglalo-${Date.now().toString(36)}`,
+      id: `${BOOKED_CALL_PREFIX}${Date.now().toString(36)}`,
       name: `${form.lastName.trim()} ${form.firstName.trim()}`,
       email: form.email.trim(),
       phone: form.phone.trim(),
