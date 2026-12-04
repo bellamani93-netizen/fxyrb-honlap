@@ -103,7 +103,9 @@ function HetiPontok({ napok, ma }: { napok: NapiPont[]; ma: string }) {
           <span className="jatek-napok-reszlet">
             {n.kitoltes !== 0 && <span>kitöltés {elojel(n.kitoltes)}</span>}
             <span className={n.edzes < 0 ? 'is-minusz' : ''}>edzés {elojel(n.edzes)}</span>
-            <span className={n.nemHajolas < 0 ? 'is-minusz' : ''}>nem hajolás {elojel(n.nemHajolas)}</span>
+            <span className={n.nemHajolas < 0 ? 'is-minusz' : ''}>nem hajolás {elojel(n.nemHajolas)}
+              {n.kiemelt && ` (${n.kiemelt})`}
+            </span>
             {n.bonusz !== 0 && <span className="is-bonusz">bónusz {elojel(n.bonusz)}</span>}
           </span>
           <span className={`jatek-napok-osszes ${n.osszes < 0 ? 'is-minusz' : ''}`}>{elojel(n.osszes)}</span>

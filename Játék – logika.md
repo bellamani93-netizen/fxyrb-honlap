@@ -60,8 +60,11 @@ A cél, hogy minél közelebb legyen a 100%-hoz.
 | 50–69% | rossz | 0 |
 | 70–79% | közepes | +2 |
 | 80–89% | jó | +4 |
-| 90% | nagyon jó | +6 |
-| 91–100% | **king** | +10 |
+| 90%, vagy 90% fölött, ha aznap nem volt tünet nélküli edzés | nagyon jó | +6 |
+| 91–100% **és** aznap legalább 1 tünet nélküli edzés | **king** | +10 |
+| 96–100% **és** aznap legalább 3 tünet nélküli edzés | **hero** | +20 |
+
+King és hero nap (2026.12.04., Marci): a king naphoz aznap legalább 1 edzés kell, a hero naphoz legalább 3; mindkettőbe csak a tünet nélküli edzés számít. A hero nap egyben king nap is (a king-sorozatba is beleszámít), de pontot csak egyszer kap: +20.
 
 ### 4.3 Kitöltés
 
@@ -83,6 +86,7 @@ A checklist kitöltése +2 pontot ér.
 - **Edzés:** első edzés; első nap 2× tünet nélkül; első nap 3× tünet nélkül.
 - **Sorozat:** 3 / 7 / 14 / 21 / 30 / 60 / 90 / 180 / 365 nap.
 - **King:** első king nap; 7 king nap egymás után.
+- **Hero:** első hero nap; 7 hero nap egymás után.
 - **Tökéletes hét:** a hét mind a 7 napján volt tünet nélküli edzés, és mind a 7 nap legalább 80% a nem hajolás.
 - **Szintlépés:** minden új tornaszint.
 - **Rekordok:** a 6.2 pont rekord-kategóriái; nem jelvényként, hanem a jelvényeim fülön és az örök ranglistán jelennek meg (ld. 7.1).
@@ -115,6 +119,7 @@ A javulást mindig az utolsó 7 nap átlagával mérjük az első checklist-naph
 - legjobb heti pontszám;
 - legtöbb tünet nélküli edzés egy napon;
 - leghosszabb king-sorozat (nap);
+- leghosszabb hero-sorozat (nap);
 - összes gyűjtött pont.
 
 A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.

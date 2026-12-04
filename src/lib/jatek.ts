@@ -11,7 +11,7 @@ import type { ChecklistEntry } from '../context/ChecklistContext'
 
 export type Track = 'teljesitmeny' | 'tunet'
 
-export type JatekIkon = 'lang' | 'korona' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora'
+export type JatekIkon = 'lang' | 'korona' | 'csillag' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora'
 
 export type Jelveny = {
   id: string
@@ -37,6 +37,8 @@ export type NapiPont = {
   kitoltes: number
   edzes: number
   nemHajolas: number
+  /** king vagy hero nap volt-e (a tételes heti listában látszik) */
+  kiemelt?: 'king' | 'hero'
   bonusz: number
   osszes: number
 }
@@ -46,6 +48,7 @@ export type Rekordok = {
   legjobbHet: number
   legtobbTisztaEdzesEgyNap: number
   leghosszabbKingSorozat: number
+  leghosszabbHeroSorozat: number
   osszesPont: number
 }
 
@@ -74,27 +77,48 @@ export const SOROZAT_LEPCSOK = [3, 7, 14, 21, 30, 60, 90, 180, 365]
 export const TUNETMENTES_LEPCSOK = [3, 7, 14, 30, 60, 90]
 export const TUNET_ELMULT_NAP = 30
 
-/** nem hajolás: 50% alatt kifejezetten rossz … 90% fölött "king" */
-export function nemHajolasPont(szazalek: number): number {
-  if (szazalek > 90) return 10
-  if (szazalek === 90) return 6
+export function isTisztaEdzes(w: string) {
+  return w === 'nem'
+}
+
+function tisztaEdzesek(e: ChecklistEntry) {
+  return e.workouts.filter(isTisztaEdzes).length
+}
+
+/** king nap (2026.12.04., Marci): 90% fölötti nem hajolás ÉS aznap legalább
+ * 1 tünet nélküli edzés */
+export function isKingNap(e: ChecklistEntry) {
+  return e.loadOptimization > 90 && tisztaEdzesek(e) >= 1
+}
+
+/** hero nap (2026.12.04., Marci): 95% fölötti nem hajolás ÉS aznap legalább
+ * 3 tünet nélküli edzés — a hero nap egyben king nap is */
+export function isHeroNap(e: ChecklistEntry) {
+  return e.loadOptimization > 95 && tisztaEdzesek(e) >= 3
+}
+
+/** nem hajolás: 50% alatt kifejezetten rossz … 90% nagyon jó; 90% fölött
+ * edzés nélkül szintén "nagyon jó" (+6), king napon +10, hero napon +20 */
+export function nemHajolasPont(e: ChecklistEntry): number {
+  if (isHeroNap(e)) return 20
+  if (isKingNap(e)) return 10
+  const szazalek = e.loadOptimization
+  if (szazalek >= 90) return 6
   if (szazalek >= 80) return 4
   if (szazalek >= 70) return 2
   if (szazalek >= 50) return 0
   return -3
 }
 
-export function nemHajolasMinosites(szazalek: number): string {
-  if (szazalek > 90) return 'king'
-  if (szazalek === 90) return 'nagyon jó'
+export function nemHajolasMinosites(e: ChecklistEntry): string {
+  if (isHeroNap(e)) return 'hero'
+  if (isKingNap(e)) return 'king'
+  const szazalek = e.loadOptimization
+  if (szazalek >= 90) return 'nagyon jó'
   if (szazalek >= 80) return 'jó'
   if (szazalek >= 70) return 'közepes'
   if (szazalek >= 50) return 'rossz'
   return 'kifejezetten rossz'
-}
-
-export function isTisztaEdzes(w: string) {
-  return w === 'nem'
 }
 
 export function isTunetmentesNap(e: ChecklistEntry) {
@@ -118,10 +142,11 @@ export function hetKezdete(iso: string) {
 }
 
 function napiAlap(e: ChecklistEntry): Omit<NapiPont, 'bonusz' | 'osszes'> {
+  const kiemelt = isHeroNap(e) ? 'hero' : isKingNap(e) ? 'king' : undefined
   const tiszta = e.workouts.filter(isTisztaEdzes).length
   const tunetes = e.workouts.length - tiszta
   const edzes = (tiszta > 0 ? PONT.elsoTisztaEdzes + (tiszta - 1) * PONT.tovabbiTisztaEdzes : 0) + tunetes * PONT.tunetesEdzes
-  return { date: e.date, kitoltes: PONT.kitoltes, edzes, nemHajolas: nemHajolasPont(e.loadOptimization) }
+  return { date: e.date, kitoltes: PONT.kitoltes, edzes, nemHajolas: nemHajolasPont(e), kiemelt }
 }
 
 /** egymást követő napok sorozata: minden naphoz a sorozat hossza azon a napon (a feltétel teljesülésekor) */
@@ -220,13 +245,18 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDates: Record
     }),
   )
 
-  // --- king ---
-  const kingSor = sorozatok(entries, (e) => e.loadOptimization > 90)
-  const elsoKing = entries.find((e) => e.loadOptimization > 90)
+  // --- king és hero ---
+  const kingSor = sorozatok(entries, isKingNap)
+  const elsoKing = entries.find(isKingNap)
   const king7 = entries.find((e) => (kingSor.get(e.date) ?? 0) >= 7)
+  const heroSor = sorozatok(entries, isHeroNap)
+  const elsoHero = entries.find(isHeroNap)
+  const hero7 = entries.find((e) => (heroSor.get(e.date) ?? 0) >= 7)
   jelvenyek.push(
-    { id: 'king-1', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: 'king', cim: 'első king nap', leiras: 'Egy napon 90% fölé vitted a nem hajolást.', datum: elsoKing?.date ?? null },
-    { id: 'king-7', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: '×7', cim: '7 king nap egymás után', leiras: '7 egymást követő napon 90% fölött volt a nem hajolás.', datum: king7?.date ?? null, halad: king7 ? undefined : { most: elo(kingSor, entries, ma), cel: 7 } },
+    { id: 'king-1', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: 'king', cim: 'első king nap', leiras: 'Egy napon 90% fölé vitted a nem hajolást, és tünet nélkül tornáztál.', datum: elsoKing?.date ?? null },
+    { id: 'king-7', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: '×7', cim: '7 king nap egymás után', leiras: '7 egymást követő napon 90% fölött volt a nem hajolás, és mindegyik nap tünet nélkül tornáztál.', datum: king7?.date ?? null, halad: king7 ? undefined : { most: elo(kingSor, entries, ma), cel: 7 } },
+    { id: 'hero-1', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: 'hero', cim: 'első hero nap', leiras: 'Egy napon 95% fölé vitted a nem hajolást, és legalább 3-szor tornáztál tünet nélkül.', datum: elsoHero?.date ?? null },
+    { id: 'hero-7', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: '×7', cim: '7 hero nap egymás után', leiras: '7 egymást követő napon 95% fölött volt a nem hajolás, és mindegyik nap legalább 3-szor tornáztál tünet nélkül.', datum: hero7?.date ?? null, halad: hero7 ? undefined : { most: elo(heroSor, entries, ma), cel: 7 } },
   )
 
   // --- tökéletes hét: mind a 7 nap tünet nélküli edzés és legalább 80% nem hajolás ---
@@ -304,6 +334,7 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDates: Record
     legjobbHet: Math.max(0, ...hetek.values()),
     legtobbTisztaEdzesEgyNap: Math.max(0, ...entries.map((e) => e.workouts.filter(isTisztaEdzes).length)),
     leghosszabbKingSorozat: Math.max(0, ...kingSor.values()),
+    leghosszabbHeroSorozat: Math.max(0, ...heroSor.values()),
     osszesPont,
   }
 
@@ -315,5 +346,6 @@ export const REKORD_NEVEK: { kulcs: keyof Rekordok; cim: string; egyseg: string 
   { kulcs: 'legjobbHet', cim: 'legjobb heti pontszám', egyseg: 'pont' },
   { kulcs: 'legtobbTisztaEdzesEgyNap', cim: 'legtöbb tünet nélküli edzés egy napon', egyseg: 'edzés' },
   { kulcs: 'leghosszabbKingSorozat', cim: 'leghosszabb king-sorozat', egyseg: 'nap' },
+  { kulcs: 'leghosszabbHeroSorozat', cim: 'leghosszabb hero-sorozat', egyseg: 'nap' },
   { kulcs: 'osszesPont', cim: 'összes gyűjtött pont', egyseg: 'pont' },
 ]

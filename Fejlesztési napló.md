@@ -2724,3 +2724,31 @@ Kód nem változott, csak tervezési dokumentum készült.
   - a jelvény a menü-gombba repül (188,349 → 315,67), és azon megjelenik a pötty.
 - **GYT → checklist:** Péternél a jelvények és pontok harmadik személyű részletekkel látszanak, Tóth Eszternél az üres állapot jelenik meg.
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.04. — Játék: king nap edzéshez kötve, új hero nap
+
+Marci kérése: „a king nap: kell hozzá, hogy aznap 1 edzés is legyen legalább. hero nap: legalább 3 edzés/nap, és 95% fölötti nem hajolás”. A pontosító kérdésekre adott válaszai: csak a tünet nélküli edzés számít; 90% fölött edzés nélkül +6 jár (mint 90%-nál); a hero nap plusz pontot, jelvényeket és örök ranglista-rekordot kap; a hero nap +20 pontot ér.
+
+- **King nap:** 90% fölötti nem hajolás és aznap legalább 1 tünet nélküli edzés, +10 pont.
+- **Hero nap:** 95% fölötti nem hajolás és aznap legalább 3 tünet nélküli edzés, +20 pont. A hero nap egyben king nap is, de a pont nem adódik össze.
+- **90% fölött, tünet nélküli edzés nélkül:** „nagyon jó”, +6 pont.
+- **Új jelvények:** „első hero nap” és „7 hero nap egymás után”, csillag ikonnal. A king-jelvények leírása is említi az edzést.
+- **Új rekord:** „leghosszabb hero-sorozat” a jelvényeim fülön és az örök ranglistán (a demó-versenyzőknek is kitalált értékkel).
+- A heti pontok tételes listájában a nem hajolás mellett zárójelben látszik, ha king vagy hero nap volt.
+- Dokumentáció: `Játék – logika.md` (4.2 táblázat, 5.1 jelvények, 6.2 rekordok).
+
+**Tesztelve böngészőben:**
+- **Számítás (közvetlenül a logikán):**
+  - 95% edzés nélkül +6;
+  - 92% 1 tünet nélküli edzéssel king (+10);
+  - 97% 2 tünet nélküli és 1 izomlázas edzéssel csak king (+10);
+  - pontosan 95% 3 tünet nélküli edzéssel csak king (+10);
+  - 96% 3 tünet nélküli edzéssel hero (+20);
+  - 99% csak tünetes edzéssel +6.
+- **Péterként a checklistben** (3 tünet nélküli edzés, 97% nem hajolás) mentés után sorban felugrott: 2× egy nap, 3× egy nap, 7 napos sorozat, első king nap, első hero nap.
+- **Jelvényeim fül:**
+  - a heti pontoknál „nem hajolás +20 (hero)”;
+  - a rekordok között a hero-sorozat 1 nap;
+  - a hero pajzs világos és sötét módban is jól olvasható.
+- **Verseny telefonon (375×812):** a „leghosszabb hero-sorozat” lista megjelenik, a saját sor kiemelve, nincs vízszintes túlcsordulás.
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
