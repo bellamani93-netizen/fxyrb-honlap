@@ -23,23 +23,26 @@ function GytCapacityCard({ gytId, name, capacity, onCapacityChange }: { gytId: s
   return (
     <div className="card-fyb mb-3">
       <div className="cap-gyt-head">
-        <h2 className="h6 mb-0 d-flex align-items-center gap-2">
-          <span className="auth-tab-color-dot" style={{ backgroundColor: gytColorVar(gytId) }} aria-hidden="true" />
-          {name}
-        </h2>
+        {/* Marci 5. köre: a név mellett elsőként a szabad hely, a többi adat jobbra rendezve */}
+        <div className="d-flex align-items-center flex-wrap gap-2 gap-sm-3">
+          <h2 className="h6 mb-0 d-flex align-items-center gap-2">
+            <span className="auth-tab-color-dot" style={{ backgroundColor: gytColorVar(gytId) }} aria-hidden="true" />
+            {name}
+          </h2>
+          {free > 0 ? (
+            <span className="small">
+              szabad hely: <strong>{free}</strong>
+            </span>
+          ) : (
+            <span className="small cap-free--zero">
+              betelt{nextRelease ? ` · ${formatShortDate(nextRelease.activeEnd)}-tól szabadul hely` : ''}
+            </span>
+          )}
+        </div>
         <div className="d-flex align-items-center gap-3 small">
           <span>
             aktív: <strong>{active.length}</strong>
           </span>
-          {free > 0 ? (
-            <span>
-              szabad hely: <strong>{free}</strong>
-            </span>
-          ) : (
-            <span className="cap-free--zero">
-              betelt{nextRelease ? ` · ${formatShortDate(nextRelease.activeEnd)}-tól szabadul hely` : ''}
-            </span>
-          )}
           <span className="d-flex align-items-center gap-2">
             <label htmlFor={inputId} className="mb-0">
               kapacitás

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { addDays, getMondayOf } from '../data/calendarData'
+import { addDays } from '../data/calendarData'
 import { formatShortDate, type CapacityRow } from '../lib/capacity'
 
 // Párhuzamos kapacitás idővonal (2026.12.04., Marci kérésére) — ügyfelenként
@@ -8,6 +8,8 @@ import { formatShortDate, type CapacityRow } from '../lib/capacity'
 // lezárt ügyfelek sávja szürke. A sávon kis pöttyök jelölik a megtörtént
 // vagy lefoglalt alkalmakat. Függőleges piros vonal: a mai nap.
 //
+// Marci 5. köre: a "ma" mindig a mező közepén; az alkalmak metrómegálló-
+// szerű jelölők (fehér kör, sötét kerettel, a sávnál nagyobbak).
 // Marci 4. köre: az idővonal a doboz szélességéhez igazodik (a napok
 // szélessége ebből számolódik), így asztali nézetben nem kell vízszintesen
 // görgetni — csak ha a doboz túl keskeny (mobil), akkor marad görgethető.
@@ -74,14 +76,13 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
   const range = useMemo(() => {
     const t0 = new Date(todayTime)
     t0.setHours(0, 0, 0, 0)
-    // a tartomány az ügyfelek sávjaihoz igazodik (a mai nap mindig benne van)
-    let min = addDays(t0, -14)
-    let max = addDays(t0, 28)
-    if (Number.isFinite(minTime) && minTime < min.getTime()) min = new Date(minTime)
-    if (Number.isFinite(maxTime) && maxTime > max.getTime()) max = new Date(maxTime)
-    const start = addDays(getMondayOf(min), -7)
-    const end = addDays(getMondayOf(max), 14)
-    return { start, totalDays: days(start, end), todayOffset: days(start, t0) }
+    // Marci 5. köre: a mai nap MINDIG az idővonal közepén áll — a tartomány
+    // a mai naptól mindkét irányba ugyanannyi, a távolabbi sávvég + 1 hét
+    // ráhagyás (legalább 4 hét); a sávok és a hónapok ehhez igazodnak
+    let half = 28
+    if (Number.isFinite(minTime)) half = Math.max(half, days(new Date(minTime), t0) + 7)
+    if (Number.isFinite(maxTime)) half = Math.max(half, days(t0, new Date(maxTime)) + 7)
+    return { start: addDays(t0, -half), totalDays: 2 * half, todayOffset: half }
   }, [minTime, maxTime, todayTime])
 
   // a rendelkezésre álló sávszélesség (a doboz − név-oszlop) követése
@@ -119,11 +120,11 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
     return out
   }, [range, dayPx])
 
-  // görgethető (keskeny) nézetben nyitáskor a mai nap a látható idősáv első harmadánál álljon
+  // görgethető (keskeny, mobil) nézetben is a mai nap a látható idősáv közepén álljon
   useLayoutEffect(() => {
     const el = scrollRef.current
     if (!el) return
-    el.scrollLeft = Math.max(0, todayLeft - availW * 0.3)
+    el.scrollLeft = Math.max(0, todayLeft - availW / 2)
     // csak a tartomány vagy a doboz szélességének változásakor igazítunk
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [range, availW])

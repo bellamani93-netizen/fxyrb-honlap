@@ -4515,17 +4515,21 @@ input::placeholder {
 html[data-theme='dark'] .cap-row--lezart .cap-bar--follow { background-color: #4A5D72; }
 
 /* megtörtént/lefoglalt alkalom: kis navy pötty a sávon */
+/* alkalom-jelölő (Marci 5. köre): a budapesti metrótérkép megállóihoz
+   hasonlóan a sávnál nagyobb fehér kör, vastag sötét kerettel — a sáv
+   "átfut" rajta */
 .cap-session {
   position: absolute;
   top: 50%;
-  width: 6px;
-  height: 6px;
+  width: 14px;
+  height: 14px;
   transform: translate(-50%, -50%);
+  border: 3px solid var(--navy);
   border-radius: 50%;
-  background-color: var(--navy);
+  background-color: #fff;
   z-index: 1;
 }
-.cap-row--lezart .cap-session { background-color: var(--color-surface); }
+.cap-row--lezart .cap-session { border-color: var(--sagegray); }
 
 .cap-legend {
   display: flex;
@@ -4570,6 +4574,9 @@ html[data-theme='dark'] .cap-legend-swatch--closed { background-color: #4A5D72; 
 }
 .cap-session.cap-session--legend {
   position: static;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
   transform: none;
 }
 

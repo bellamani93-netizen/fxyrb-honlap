@@ -2463,3 +2463,21 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
 - Mobilon (375×812) az idővonal görgethető, a mai nap a látható rész 30%-ánál áll. Sötét módban a popup Molnár Katánál a helyes dátumokat mutatta (2027.01.08. / 2027.04.16.).
 - SALES → párhuzamos kapacitás, 1024 px: mindhárom GYT doboza görgetés nélkül elfér. A popup Lukács Gergőnél és Oláh Krisztinánál a lap görgetése után is a név alatt maradt, és Esc-re, illetve máshová kattintva bezárult.
 - `npm run build` hibamentes.
+
+**5. kör (ugyanaznap), Marci kérésére:** „A "ma" minden esetben a mező közepén legyen, ehhez alkalmazkodnak a sávok és a hónapok. sales fióknál a gyt neve mellett: "Szabad hely: x " ez legyen az első, a másik ké adat maradhat jobbra rendezve. Az "alkalom" pöttyök ne vékonyabbak legyenek a sávnál, hanem olyanok, mint a budapesti metrómegálló jelölések.”
+- **„ma” középen:**
+  - Az idővonal tartománya a mai naptól mindkét irányba ugyanannyi: a távolabbi sávvég + 1 hét ráhagyás, legalább 4 hét. Így a mai nap mindig a mező közepén áll, a sávok és a hónapok ehhez igazodnak.
+  - Mobilon, ahol az idővonal görgethető, nyitáskor a látható rész közepére áll a mai nap (eddig az első harmadára).
+- **SALES-doboz fejléce:** a GYT neve mellett elsőként a „szabad hely: x” látszik (betelt állapotban a „betelt · ….-tól szabadul hely”). Az „aktív” és a „kapacitás” jobbra rendezve maradt.
+  - A felirat a projekt kisbetűs UI-szabálya szerint kisbetűs.
+- **Alkalom-jelölők:**
+  - A budapesti metrótérkép megállóihoz hasonló fehér kör vastag (3 px) sötét kerettel, 14 px átmérővel, így nagyobb a 12 px-es sávnál, és a sáv „átfut” rajta. Lezárt ügyfélnél a keret szürkészöld.
+  - A jelmagyarázat jelölője is ilyen lett.
+  - 16 px-es változatot is kipróbáltam, de 1024 px-en (oldalsávval) a kéthetente követő megállók egymásba értek.
+
+**Tesztelve böngészőben:**
+- SALES → párhuzamos kapacitás, 1024 px, világos mód: mindhárom dobozban a „ma” a mező 49,9%-ánál áll, nincs vízszintes görgetés, és a hónapcímkék nem érnek egymásba.
+  - A név mellett Kollé Gábornál „szabad hely: 2”, Nagy Rékánál a piros „betelt · 2026.12.08.-tól szabadul hely” látszik. Jobbra az „aktív: 6” és a kapacitás-mező.
+- GYT ügyfeleim → párhuzamos kapacitás, 1440 px, sötét mód: a „ma” középen, a fehér megálló-jelölők navy kerete jól elválik a lime és a menta sávtól.
+- Mobilon (375×812) az idővonal görgethető, nyitáskor a „ma” a látható rész közepén (50%) áll.
+- `npm run build` hibamentes.
