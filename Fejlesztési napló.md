@@ -2366,3 +2366,46 @@ A többi doboz–gomb párosítás rendben van: pirulagombok 16px-es dobozokban 
 **Mezősarkok egységesítése (Marci döntése: 8px):** a `components.css`-ben új szabály került be: `.form-control`, `.form-select` és a `-sm`/`-lg` méretek egységesen `var(--radius-sm)`, azaz 8px sarkot kapnak, a Bootstrap 6px-es (kis méretnél 4px-es) alapértéke helyett. Ezt a sima `<select>`-ek is megkapják, mert mindegyikük `.form-select` vagy `.form-control` osztályú. A változás kiterjed az állapotfelmérő `.form-select` kinézetű többválasztós triggerére is, amelynek nyitott paneljét eddig is 8px-es alsó sarok zárta, így a trigger és a panel sarka is összhangba került. A gombok pirula alakúak, a dobozok 16px-esek maradtak. A hírlevél és a gyorsítósáv regisztrációs mezője szándékosan pirula alakú maradt (a `.newsletter-fyb .form-control` specifikusabb szabálya).
 
 **Tesztelve böngészőben:** élő méréssel 16 oldalon (látogató, admin, SALES, GYT) minden mező 8px-es lett, a hírlevél és a gyorsítósáv mezője 999px (pirula) maradt. A nyitott multiselect-trigger felső sarka 8px, az alsó 0. Képernyőképen megnéztem a sales hozzárendelés oldalt 768px-en világos módban, a GYT utánkövetés oldalt 768px-en sötét módban és az admin blog oldalt mobilon (375×812). Konzolhiba nincs, `npm run build` hibamentes.
+
+## 2026.12.04. — Párhuzamos kapacitás (GYT és SALES)
+
+Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávokkal ábrázoló „párhuzamos kapacitás” nézetet a GYT és a SALES fiókba. A korábbi, ügyfélkezelő programban készült változatot csak ötletként használtuk, a design a honlap meglévő rendszerét követi.
+
+**Tisztázó kérdések és Marci válaszai:**
+- **Mihez viszonyul a kapacitás?** Csak az aktív (10 hetes) ügyfelekhez, az utánkövetés nem foglal helyet.
+- **Sávhossz:** a sávok már az 1. konzultációtól „készen vannak”: 10 hét aktív, majd 14 hét utánkövetés. A sáv csak akkor hosszabbodik, ha egy lefoglalt alkalom az előzőhöz képest a szokásos 2 hétnél később van; a korábbra hozott alkalom nem rövidít. Az utolsó módosítás a 6. (záró) alkalom.
+- **Megjelenés:** kétszakaszos sáv (aktív és utánkövetés), a lezárt ügyfelek szürkén.
+- **Fizetetlen, de már hozzárendelt ügyfelek:** sehol nem jelennek meg.
+
+**Elkészült:**
+- **`src/lib/capacity.ts`:**
+  - A sávok számítása: 1. alkalom = a kezdő időpont; a csúszás a 2 hetesnél hosszabb szünetek többletnapjainak összege. Az aktív szakasz vége az 1. alkalom + 70 nap + a csúszás, az utánkövetés vége ehhez képest + 98 nap.
+  - Az állapot (aktív / utánkövetés / lezárt) a dátumokból jön, de a `programPhase` (`utankovetes`, `archivalt`) felülírja.
+  - Itt tárolódik a SALES által beállított kapacitás is (localStorage `fyb-gyt-kapacitas`, fülek között szinkronban, alapérték 8, a demóban Nagy Rékánál 6).
+- **`src/hooks/useCapacityRows.ts`:** az alkalmak dátumai a naptár tényleges konzultációiból (`getClientConsultations`) és a demó-előzményekből (`Client.demoConsultationDates`) jönnek. Az idővonalon csak a befizetett, az adott GYT-hez rendelt ügyfelek jelennek meg.
+- **`src/components/CapacityTimeline.tsx`:**
+  - Sorrend: aktív, utánkövetés, lezárt; a csoportok között vastagabb elválasztó van.
+  - Az alkalmak karikái: teli = megtörtént vagy lefoglalt, halvány = a 2 hetes ritmusból vetített.
+  - Piros vonal és „ma” címke jelzi a mai napot, a név alatt a szakasz vége, csúszásnál „+N nap” jelölés.
+  - A doboz magassága pontosan az aktív sorokhoz igazodik. Az utánkövetettek és a lezártak a dobozon belül lefelé görgetve érhetők el, ezt az alsó, félig látszó sor jelzi.
+  - Az idővonal vízszintesen görgethető, a név-oszlop és a fejléc tapad, nyitáskor a mai nap a látható sáv első harmadára kerül.
+- **GYT „ügyfeleim”:** felül „ügyfeleim / párhuzamos kapacitás” váltókapcsoló. A kapacitás-nézetben az aktív, utánkövetésben lévő és lezárt ügyfelek száma, alatta az idővonal; a GYT csak a saját ügyfeleit látja.
+- **SALES „hozzárendelések”:** új, harmadik fül: „párhuzamos kapacitás”. Benne GYT-nként külön doboz egymás alatt: a GYT színpöttye és neve, a kapacitás beállítása (0–30), az aktív ügyfelek és a szabad helyek száma („betelt” / „N fővel túllépve” jelzéssel), az utánkövetésben lévők száma és a következő felszabaduló hely dátuma, alatta az idővonal.
+- **Demóadatok (`initialClients.ts`):**
+  - 23 új, befizetett demóügyfél a mai naphoz relatív dátumokkal:
+    - Kollé Gábor: 6 aktív (egy jövőben induló is);
+    - Nagy Réka: 6 aktív, a kapacitása betelt;
+    - Tóth Bence: 3 aktív;
+    - mindenkinél utánkövetésben lévő és lezárt ügyfelek is, néhány alkalom csúszással.
+  - Péter és Kovács Gábor is kapott korábbi alkalomdátumokat; Kovács Gábornál a 3. alkalom 3 hét után volt, így +7 nap csúszással.
+  - Az új ügyfelek a tömb elején állnak, így a SALES (fordított sorrendű) ügyféllistájában a korábbi demóügyfelek maradnak felül.
+- **Dokumentáció:** a `Fiókok és hozzáférések.md` GYT- és SALES-menüpontjai kiegészültek.
+
+**Tesztelve böngészőben:**
+- GYT és SALES nézet 768×1024-en, 1280×800-on és mobilon (375×812), világos és sötét módban.
+- A doboz pontosan a 6 aktív sort mutatja, alatta félig látszik a következő. Lefelé görgetve megjelennek az utánkövetettek (Péter, Kovács Gábor +7 nap, Balázs Ildikó) és a lezártak (Lakatos Márk, Takács Éva).
+- A számított dátumok egyeznek a kézi számítással: Molnár Kata aktív szakasza +7 nap csúszással a 35. napon ér véget.
+- A SALES-nél a kapacitás átírása (8 → 5) azonnal frissítette a szabad helyeket („betelt, 1 fővel túllépve”), localStorage-ba mentődött, és az idővonal vízszintes görgetése nem ugrott vissza.
+- Mobilon nincs vízszintes oldalgörgetés.
+- Egy új demóügyféllel (Szabó Ádám) kiválasztva végigkattintottam a GYT ügyfélhez kötött oldalait: konzolhiba nincs.
+- `npm run build` hibamentes.

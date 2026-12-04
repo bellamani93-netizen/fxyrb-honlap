@@ -6,6 +6,8 @@ import { getSelectedClientId, setSelectedClientId, type Client } from '../data/i
 import { LOGGED_IN_GYT_ID } from '../data/colleagues'
 import { useCalendar } from '../context/CalendarContext'
 import { formatISODate } from '../data/calendarData'
+import CapacityTimeline from '../components/CapacityTimeline'
+import { useCapacityRows } from '../hooks/useCapacityRows'
 
 const WEEKDAY_NAMES = ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat']
 
@@ -44,6 +46,10 @@ export default function GytUgyfelek() {
   // initialClients.ts jegyzete) — ez a 2 kategória emiatt most mindig
   // üres listát ad, ez szándékos, nem hiba.
   const [phaseFilter, setPhaseFilter] = useState<PhaseFilter>('mai')
+  // felső váltókapcsoló (2026.12.04., Marci kérésére): "ügyfeleim" lista vagy
+  // "párhuzamos kapacitás" idővonal — a GYT csak a saját ügyfeleit látja
+  const [view, setView] = useState<'lista' | 'kapacitas'>('lista')
+  const capacityRows = useCapacityRows(LOGGED_IN_GYT_ID)
   // csak a saját (hozzá rendelt) ügyfelek — az összevont nyilvántartásban
   // MINDEN gyt ugyanazt a listát olvassa, ezért itt szűrünk (2026.09.01.,
   // ügyfél-nyilvántartások összevonása, ld. Design jegyzet 49. pont)
@@ -98,6 +104,15 @@ export default function GytUgyfelek() {
           <div className="app-page-header mb-3">
             <h1 className="app-page-title mb-0">ügyfeleim</h1>
           </div>
+          <div className="auth-tabs mb-3">
+            <button type="button" className={`auth-tab ${view === 'lista' ? 'active' : ''}`} onClick={() => setView('lista')}>
+              ügyfeleim
+            </button>
+            <button type="button" className={`auth-tab ${view === 'kapacitas' ? 'active' : ''}`} onClick={() => setView('kapacitas')}>
+              párhuzamos kapacitás
+            </button>
+          </div>
+          {view === 'lista' && (
           <input
             type="search"
             aria-label="keresés név szerint"
@@ -107,8 +122,22 @@ export default function GytUgyfelek() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
+          )}
         </div>
 
+        {view === 'kapacitas' && (
+          <div className="card-fyb">
+            <div className="cap-gyt-stats mb-3">
+              <span><span className="cap-stat-num">{capacityRows.filter((r) => r.status === 'aktiv').length}</span>aktív</span>
+              <span><span className="cap-stat-num">{capacityRows.filter((r) => r.status === 'utankovetes').length}</span>utánkövetésben</span>
+              <span><span className="cap-stat-num">{capacityRows.filter((r) => r.status === 'lezart').length}</span>lezárt</span>
+            </div>
+            <CapacityTimeline rows={capacityRows} today={today} ariaLabel="ügyfeleim idővonala" emptyText="még nincs befizetett ügyfeled." />
+          </div>
+        )}
+
+        {view === 'lista' && (
+        <>
         {noSelection && (
           <div className="select-client-notice mb-3">
             <Icon src="/icons/ikon_csengo.svg" style={{ width: '1.4rem', height: '1.4rem', flexShrink: 0 }} />
@@ -166,6 +195,8 @@ export default function GytUgyfelek() {
             ))
           )}
         </div>
+        </>
+        )}
       </div>
     </section>
   )

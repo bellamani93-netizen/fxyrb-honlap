@@ -51,6 +51,12 @@ export type Client = {
    * sincs beállítva — a rá épülő 2 szűrő-kategória emiatt egyelőre mindig
    * üres listát ad. */
   programPhase?: 'utankovetes' | 'archivalt'
+  /** DEMÓ-előzmény a párhuzamos kapacitás idővonalához (2026.12.04.): a 2–6.
+   * alkalom már megtörtént vagy lefoglalt dátumai ("yyyy-mm-dd"). Élesben ez a
+   * naptárból jön (a kapacitás-nézet a `getClientConsultations` tényleges
+   * foglalásait is hozzáveszi); a prototípusban a demó-ügyfelek korábbi
+   * alkalmai sosem lettek a naptárban rögzítve, ezért itt adjuk meg őket. */
+  demoConsultationDates?: string[]
 }
 
 export const DEFAULT_VARIABLES: ClientVariables = {
@@ -61,7 +67,75 @@ export const DEFAULT_VARIABLES: ClientVariables = {
   highBloodPressure: false,
 }
 
+// --- demó-ügyfelek a párhuzamos kapacitás idővonalához (2026.12.04.) ---
+// A mai naphoz képest relatív dátumokkal, hogy a demó mindig élethű legyen:
+// minden GYT-nél vannak aktív, utánkövetésben lévő és lezárt ügyfelek, néhány
+// alkalom 2 hétnél később (csúszással), egy-egy ügyfél pedig a jövőben indul.
+const DEMO_TODAY = new Date()
+function rel(days: number): string {
+  const d = new Date(DEMO_TODAY)
+  d.setHours(0, 0, 0, 0)
+  d.setDate(d.getDate() + days)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+function capacityDemoClient(
+  id: string,
+  name: string,
+  gytId: string,
+  startDays: number,
+  laterDays: number[],
+  programPhase?: Client['programPhase'],
+): Client {
+  const slug = id.replace(/-/g, '.')
+  return {
+    id,
+    name,
+    email: `${slug}@pelda.hu`,
+    phone: `+36 30 ${String(100 + (id.length * 37) % 900)} ${String(1000 + (name.length * 613) % 9000)}`,
+    paid: true,
+    startTime: `${rel(startDays)}T10:00`,
+    assignedGytId: gytId,
+    variables: DEFAULT_VARIABLES,
+    demoConsultationDates: laterDays.map(rel),
+    programPhase,
+  }
+}
+const every2Weeks = (startDays: number, count: number) => Array.from({ length: count }, (_, i) => startDays + 14 * (i + 1))
+
+const capacityDemoClients: Client[] = [
+  // Kollé Gábor — 6 aktív (egy jövőben induló is), mellettük Péter és Kovács Gábor utánkövetésben
+  capacityDemoClient('szabo-adam', 'Szabó Ádám', 'kollegabor', -63, every2Weeks(-63, 4)),
+  capacityDemoClient('horvath-levente', 'Horváth Levente', 'kollegabor', -56, every2Weeks(-56, 3)),
+  capacityDemoClient('molnar-kata', 'Molnár Kata', 'kollegabor', -42, [-28, -7, 7]),
+  capacityDemoClient('nemeth-zsofia', 'Németh Zsófia', 'kollegabor', -21, [-7]),
+  capacityDemoClient('kiss-tamas', 'Kiss Tamás', 'kollegabor', -7, []),
+  capacityDemoClient('farkas-peter', 'Farkas Péter', 'kollegabor', 5, []),
+  capacityDemoClient('balazs-ildiko', 'Balázs Ildikó', 'kollegabor', -98, every2Weeks(-98, 5)),
+  capacityDemoClient('takacs-eva', 'Takács Éva', 'kollegabor', -182, every2Weeks(-182, 5)),
+  capacityDemoClient('lakatos-mark', 'Lakatos Márk', 'kollegabor', -210, every2Weeks(-210, 5), 'archivalt'),
+  // Nagy Réka — 6 aktív, a kapacitása (6) betelt
+  capacityDemoClient('pap-dora', 'Pap Dóra', 'nagyreka', -66, every2Weeks(-66, 4)),
+  capacityDemoClient('juhasz-balint', 'Juhász Bálint', 'nagyreka', -49, every2Weeks(-49, 3)),
+  capacityDemoClient('varga-lili', 'Varga Lili', 'nagyreka', -35, every2Weeks(-35, 2)),
+  capacityDemoClient('meszaros-akos', 'Mészáros Ákos', 'nagyreka', -28, [-14, 3]),
+  capacityDemoClient('simon-eszter', 'Simon Eszter', 'nagyreka', -14, [0]),
+  capacityDemoClient('lukacs-gergo', 'Lukács Gergő', 'nagyreka', 9, []),
+  capacityDemoClient('olah-krisztina', 'Oláh Krisztina', 'nagyreka', -112, every2Weeks(-112, 5)),
+  capacityDemoClient('fodor-zoltan', 'Fodor Zoltán', 'nagyreka', -175, every2Weeks(-175, 5)),
+  // Tóth Bence — 3 aktív, 2 utánkövetésben (egyiküknél csúszással), 1 lezárt
+  capacityDemoClient('biro-marton', 'Bíró Márton', 'tothbence', -56, every2Weeks(-56, 3)),
+  capacityDemoClient('szucs-anna', 'Szűcs Anna', 'tothbence', -28, [-14]),
+  capacityDemoClient('hegedus-nora', 'Hegedűs Nóra', 'tothbence', -3, []),
+  capacityDemoClient('vincze-gabor', 'Vincze Gábor', 'tothbence', -84, [-70, -56, -35, -21, -7]),
+  capacityDemoClient('kozma-reka', 'Kozma Réka', 'tothbence', -126, every2Weeks(-126, 5)),
+  capacityDemoClient('sipos-erno', 'Sipos Ernő', 'tothbence', -200, every2Weeks(-200, 5)),
+]
+
 export const initialClients: Client[] = [
+  // a kapacitás-demó ügyfelei a tömb ELEJÉN: a SALES ügyféllistája fordított
+  // (hozzáadási) sorrendben mutat, így a korábbi demó-ügyfelek maradnak felül
+  ...capacityDemoClients,
   {
     id: 'peter',
     name: 'Péter',
@@ -70,6 +144,7 @@ export const initialClients: Client[] = [
     paid: true,
     startTime: '2026-06-30T09:00',
     assignedGytId: 'kollegabor',
+    demoConsultationDates: ['2026-07-14', '2026-07-28', '2026-08-11', '2026-08-25', '2026-09-08'],
     mode: 'utana',
     variables: { painLocation: 'also', proneOk: true, shoulderOk: true, kneePain: false, highBloodPressure: false },
     history: [
@@ -98,6 +173,8 @@ export const initialClients: Client[] = [
     paid: true,
     startTime: '2026-08-04T14:00',
     assignedGytId: 'kollegabor',
+    // a 3. alkalom 3 héttel a 2. után volt — a sáv 1 héttel kitolódik
+    demoConsultationDates: ['2026-08-18', '2026-09-01', '2026-09-22', '2026-10-06', '2026-10-20'],
     mode: 'kozben',
     variables: { painLocation: 'felso', proneOk: true, shoulderOk: false, kneePain: false, highBloodPressure: false },
     levels: [

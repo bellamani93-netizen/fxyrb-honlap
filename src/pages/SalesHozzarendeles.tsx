@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import SalesKapacitas from '../components/SalesKapacitas'
 import Icon from '../components/Icon'
 import { DEFAULT_VARIABLES, type Client } from '../data/initialClients'
 import { AdminModifiedBadge } from '../hooks/useAdminEditGuard'
@@ -198,7 +199,7 @@ const emptyForm: FormState = { name: '', email: '', phone: '', gytId: null, star
 
 type PendingAction = { type: 'unpay' | 'delete'; client: Client }
 
-type Tab = 'hozzarendeles' | 'gyt'
+type Tab = 'hozzarendeles' | 'gyt' | 'kapacitas'
 // ha van clientId, egy MEGLÉVŐ (valódi) foglalás szerkesztése folyik, egyébként
 // egy teljesen új időpont létrehozása (2026.08.28., 6. kör)
 type BookingEditorTarget = { initial: AppointmentEditorInitial; clientId?: string }
@@ -275,6 +276,13 @@ export default function SalesHozzarendeles() {
   function goToUgyfelek() {
     setPickingMode(false)
     setTab('hozzarendeles')
+  }
+
+  // párhuzamos kapacitás fül (2026.12.04., Marci kérésére) — egy esetleg
+  // folyamatban lévő időpont-választást megszakít, mint az "ügyfelek" fül
+  function goToKapacitas() {
+    setPickingMode(false)
+    setTab('kapacitas')
   }
 
   function handleFreeSlotClick(gytId: string, _gytName: string, dateISO: string, hour: number) {
@@ -522,7 +530,7 @@ export default function SalesHozzarendeles() {
          használjuk (2026.08.28., 7. kör, Marci kérésére — csak minimális
          szélső margóval), az "ügyfelek" fül megtartja az olvasható
          max-szélességet (form + lista) */}
-      <div className="container-fluid" style={{ maxWidth: tab === 'gyt' ? undefined : 900 }}>
+      <div className="container-fluid" style={{ maxWidth: tab === 'hozzarendeles' ? 900 : undefined }}>
         {/* mobilon a cím+fülváltó(+"+" gomb) fixen a tetején marad, csak
            alatta (a form/lista/naptár) görget (2026.09.02., Marci kérésére,
            minden fiókra kiterjesztve). */}
@@ -538,6 +546,9 @@ export default function SalesHozzarendeles() {
               </button>
               <button type="button" className={`auth-tab ${tab === 'gyt' ? 'active' : ''}`} onClick={() => setTab('gyt')}>
                 gyt naptárak
+              </button>
+              <button type="button" className={`auth-tab ${tab === 'kapacitas' ? 'active' : ''}`} onClick={goToKapacitas}>
+                párhuzamos kapacitás
               </button>
             </div>
             {/* a korábbi "+" gomb (2026.08.28., 7. kör) törölve (2026.09.17.,
@@ -726,6 +737,8 @@ export default function SalesHozzarendeles() {
         </div>
         </>
         )}
+
+        {tab === 'kapacitas' && <SalesKapacitas />}
 
         {tab === 'gyt' && (
           <div className="card-fyb gyt-cal-card-mobile">
