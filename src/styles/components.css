@@ -4326,6 +4326,23 @@ input::placeholder {
   height: 100%;
 }
 
+/* a videó-keret (.video-embed-fyb) mindkét témában fekete — itt a doboz
+   felirata és gombja világos szöveget kap, különben világos módban a navy
+   gomb-felirat a feketén szinte láthatatlan (kontraszt-ellenőrzés, 2026.12.04.) */
+.video-embed-fyb .consent-placeholder-fyb {
+  color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.video-embed-fyb .consent-placeholder-fyb a { color: var(--mint); }
+.video-embed-fyb .consent-placeholder-fyb .btn-fyb-ghost {
+  color: var(--offwhite);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.video-embed-fyb .consent-placeholder-fyb .btn-fyb-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--offwhite);
+}
+
 .consent-check-fyb .form-check-label { color: inherit; }
 .newsletter-fyb .consent-check-fyb .form-check-label { color: rgba(255, 255, 255, 0.7); }
 .newsletter-fyb .consent-check-fyb a { color: var(--mint); }
@@ -4780,15 +4797,16 @@ html[data-theme='dark'] .booking-widget { border: 2px solid var(--color-border);
   border-radius: 50%;
   background: none;
   font-size: 0.9rem;
+  /* a nem foglalható nap is olvasható maradjon (kontraszt-ellenőrzés,
+     2026.12.04.): áttetszőség nélkül, csak a halvány szövegszín és a kör
+     hiánya különbözteti meg a foglalhatótól */
   color: var(--color-text-muted);
-  opacity: 0.6;
 }
 .booking-day:disabled { cursor: default; }
 .booking-day.is-available {
   background-color: rgba(var(--color-primary-rgb), 0.12);
   color: var(--color-primary);
   font-weight: 700;
-  opacity: 1;
   cursor: pointer;
 }
 .booking-day.is-available:hover { background-color: rgba(var(--color-primary-rgb), 0.22); }
@@ -5022,3 +5040,14 @@ html[data-theme='dark'] .booking-widget { border: 2px solid var(--color-border);
   border: 2px solid var(--color-border);
   border-radius: 50%;
 }
+
+/* sötét módban a --color-danger világos korall, ezért a piros HÁTTERŰ
+   elemeken navy a szöveg, hogy olvasható maradjon (kontraszt-ellenőrzés,
+   2026.12.04.) */
+html[data-theme='dark'] .btn-fyb-danger:hover,
+html[data-theme='dark'] .admin-modified-badge,
+html[data-theme='dark'] .cap-today-label { color: var(--navy); }
+/* a Bootstrap .form-text (mező alatti segédszöveg) alapszíne nem követi a
+   projekt sötét témáját (sötét módban ~1,2:1 volt) — a projekt halvány
+   szövegszínét kapja mindkét témában (kontraszt-ellenőrzés, 2026.12.04.) */
+.form-text { color: var(--color-text-muted); }

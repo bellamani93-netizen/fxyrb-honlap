@@ -2596,3 +2596,39 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
 - Kitalált tesztadatokkal foglalás december 15-re, majd teljes újratöltés és SALES-belépés.
 - A „hívásaim” „új” számlálója 3 lett (2 demó + az új), a naptárnézetben a 15-i héten megjelent Próba Pál.
 - A tesztadatokat a böngészőből töröltem; `npm run build` hibamentes.
+
+**Kontraszt-ellenőrzés sötét módban (ugyanaznap), Marci kérésére:** „ellenőrizd sötét módban is, hogy a feliratok mindenhol kontrasztosak maradjanak”
+
+Minden oldalon mértem a szöveg és a mögötte ténylegesen látszó háttér kontrasztját (WCAG AA: 4,5:1, nagy szövegnél 3:1). A letiltott gombok ez alól kivételek.
+
+Az érintett oldalak:
+- a nyilvános oldalak;
+- az ÜF-, GYT-, SALES- és admin-fiók minden menüpontja;
+- a GYT ügyfélhez kötött oldalai, a párhuzamos kapacitás és a név-popupja;
+- a hívás-popup és az új időpontfoglaló mindhárom lépése, a hibás űrlapállapottal együtt.
+
+**Javítva:**
+- **Hibaszövegek sötét módban:** a piros (#C15B4A) a navy felületen ~2,4:1 volt. Sötét módban világosabb lazacszínt kap (#F2907E), a Bootstrap „kötelező mező” felirata és kerete is ezt használja. A piros hátterű elemeken (törlés-gomb hover, „módosítva” jelvény, a kapacitás „ma” címkéje) a szöveg sötét módban navy lett.
+- **Űrlap-segédszövegek (`.form-text`):** a Bootstrap alapszürkéje helyett a téma halvány szövegszínét kapják (sötét módban 1,24:1 volt).
+- **Időpontfoglaló naptár:** a nem foglalható napok 60%-os áttetszősége miatt a napszámok sötét módban beleolvadtak a háttérbe. Az áttetszőség megszűnt, a különbséget a foglalható napok színezett háttere adja.
+- **SALES → hívásaim → naptár:** a sávfeliratok sötét módban 1,7–2,0:1-esek voltak.
+  - A „nem jelent meg” sárga sávon navy szöveg jelenik meg.
+  - A múltbeli és a jövőbeli sávon világos módban fehér, sötét módban navy a szöveg.
+- **Belépés → „elfelejtett jelszó”:** a Bootstrap alapkékje maradt rajta (sötét módban 2,6:1). Mindkét témában a márka linkszíne lett (`--bs-link-color`).
+- **Világos módban is:** a „visszajelzések” videódobozainak YouTube-hozzájárulás feliratát a fekete videókereten szinte nem lehetett olvasni (az „engedélyezem és betöltöm” gomb 1,4:1 volt). A dobozban most világos a szöveg, menta a link, és a gombnak látható kerete van.
+
+**Nem javítva (tudatosan):**
+- Világos módban a SALES-naptár múltbeli sávjában a fehér szöveg 4,3:1-es (a határ 4,5:1). Ez a GYT-színpaletta színe, amelyet több helyen is használunk, ezért a módosítása külön design-döntés.
+- Az Eredménylap „túlsúly” címkéjét a mérés gyengének jelezte, de a valóságban rendben van: a mérő nem számol a `brightness(1.25)` szűrővel, amellyel a tényleges arány ~4,7:1.
+
+**Tesztelve böngészőben:**
+- Sötét módban, asztali nézetben a javítások után minden oldal hibátlan lett:
+  - a nyilvános oldalak;
+  - az ÜF-oldalak (9);
+  - a GYT-oldalak (11, a kapacitással és a popuppal együtt);
+  - a SALES-oldalak (4, minden füllel és a hívás-popuppal);
+  - az admin-oldalak (4).
+- A foglaló hibás űrlapállapotában a „kötelező mező” feliratok jól olvashatóak.
+- Telefonon (375×812), sötét módban a foglaló, a SALES-oldalak és a belépés is rendben van.
+- Világos módban visszaellenőriztem a módosított oldalakat: nincs romlás, a videódobozok olvashatók.
+- `npm run build` hibamentes. A tesztadatokat a böngészőből töröltem.

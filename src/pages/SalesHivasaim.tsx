@@ -101,15 +101,18 @@ export default function SalesHivasaim() {
     }
     if (match.outcome === 'nem_jelent_meg') {
       const yellow = 'var(--macos-yellow)'
-      return { solid: yellow, tint: yellow, textSolid: 'var(--offwhite)', textTint: 'var(--offwhite)' }
+      // sárga háttéren navy szöveg (kontraszt-ellenőrzés, 2026.12.04.: a fehér ~1,6:1 volt)
+      return { solid: yellow, tint: yellow, textSolid: 'var(--navy)', textTint: 'var(--navy)' }
     }
     const slotStart = new Date(`${dateISO}T${String(hour).padStart(2, '0')}:00`)
     if (slotStart.getTime() < today.getTime()) {
       const past = gytColorVar(OWN_ID)
-      return { solid: past, tint: past, textSolid: 'var(--offwhite)', textTint: 'var(--offwhite)' }
+      // világos módban fehér, sötét módban navy szöveg (a sötét módú világos szürkészöldön a fehér olvashatatlan volt)
+      return { solid: past, tint: past, textSolid: 'var(--color-primary-contrast)', textTint: 'var(--color-primary-contrast)' }
     }
     const future = 'var(--color-primary)'
-    return { solid: future, tint: future, textSolid: 'var(--offwhite)', textTint: 'var(--offwhite)' }
+    // világos módban teal + fehér, sötét módban menta + navy (kontraszt-ellenőrzés, 2026.12.04.)
+    return { solid: future, tint: future, textSolid: 'var(--color-primary-contrast)', textTint: 'var(--color-primary-contrast)' }
   }
 
   function handleCreateCall(data: AppointmentEditorResult) {

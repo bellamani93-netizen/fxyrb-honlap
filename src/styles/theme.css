@@ -46,6 +46,8 @@
   /* a Bootstrap alap kék linkszíne helyett a márka színe (kontraszt + egységesség) */
   --bs-link-color-rgb: 0, 115, 115;
   --bs-link-hover-color-rgb: 0, 86, 86;
+  --bs-link-color: #007373; /* a .btn-link ezt olvassa, nem az rgb-változatot */
+  --bs-link-hover-color: #005656;
   --color-primary-contrast: #FFFFFF;
   --color-secondary: var(--sagegray);
   --color-border: #E1E5E7;
@@ -177,12 +179,23 @@ html[data-theme='dark'] {
   --color-primary-rgb: 95, 211, 188; /* var(--mint) rgb-változata, tint-számításhoz */
   --bs-link-color-rgb: 95, 211, 188;
   --bs-link-hover-color-rgb: 150, 232, 214;
+  --bs-link-color: var(--mint);
+  --bs-link-hover-color: #96E8D6;
   --color-primary-contrast: var(--navy);
   --color-secondary: var(--sagegray);
   --lime-text: var(--lime);
   --color-border: #5A7592;
   --color-highlight-bg: transparent;
   --color-highlight-text: var(--lime);
+  /* sötét módban világosabb korall (kontraszt-ellenőrzés, 2026.12.04.): a
+     #C15B4A csak ~2,5:1 kontrasztot adott a sötét felületeken (hibaüzenetek,
+     "betelt", "ma" vonal) — ez min. 4,5:1 a surface-en és a bg-alt-on is.
+     Ahol piros a HÁTTÉR (pl. "admin által módosítva" címke, "ma" címke),
+     ott sötét módban navy a szöveg (ld. components.css). */
+  --color-danger: #F2907E;
+  /* a Bootstrap űrlap-hibajelzése (piros keret + üzenet) is ezt kövesse */
+  --bs-form-invalid-color: var(--color-danger);
+  --bs-form-invalid-border-color: var(--color-danger);
 
   /* sötét módban is élénk (nem csak "világosított") árnyalatok, hogy a
      navy háttéren jól látszódjanak, ÉS a szabad/foglalt megkülönböztetés
