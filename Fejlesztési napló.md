@@ -2481,3 +2481,14 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
 - GYT ügyfeleim → párhuzamos kapacitás, 1440 px, sötét mód: a „ma” középen, a fehér megálló-jelölők navy kerete jól elválik a lime és a menta sávtól.
 - Mobilon (375×812) az idővonal görgethető, nyitáskor a „ma” a látható rész közepén (50%) áll.
 - `npm run build` hibamentes.
+
+**6. kör (ugyanaznap), Marci kérésére:** „a jelölők legyenek kisebbek telefonon, ne érjenek össze, és sötét módban türkiz színű legyen”
+- **Telefonon kisebb jelölők:** 575 px alatt az alkalom-jelölők 10 px-esek, 2 px-es kerettel (asztali nézetben maradt a 14 px és a 3 px). A görgethető mobil-idővonalon a kéthetente követő alkalmak között így legalább 6 px hely marad. A jelmagyarázat jelölője is ugyanekkora.
+- **Sötét mód:** a jelölők kerete türkiz (`--teal`, #008080), mert a navy keret beleolvadt a sötét háttérbe. Lezárt ügyfélnél a keret marad szürkészöld. Világos módban a keret navy maradt.
+
+**Tesztelve böngészőben:**
+- Mobilon (375×812), sötét módban, a GYT ügyfeleim → párhuzamos kapacitás nézetben:
+  - a jelölők 10 px-esek, türkiz keretesek;
+  - a legkisebb távolság két szomszédos jelölő között 6,1 px, egyik sem ér össze.
+- 1280 px-en a jelölők 14 px-esek, sötét módban türkiz, világos módban navy kerettel; a legkisebb távolság itt 10,7 px.
+- `npm run build` hibamentes.

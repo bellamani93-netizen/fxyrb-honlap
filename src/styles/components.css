@@ -4530,6 +4530,15 @@ html[data-theme='dark'] .cap-row--lezart .cap-bar--follow { background-color: #4
   z-index: 1;
 }
 .cap-row--lezart .cap-session { border-color: var(--sagegray); }
+/* Marci 6. köre: sötét módban türkiz keret (a navy keret beleolvadt a háttérbe) */
+html[data-theme='dark'] .cap-session { border-color: var(--teal); }
+html[data-theme='dark'] .cap-row--lezart .cap-session { border-color: var(--sagegray); }
+/* telefonon kisebb jelölők, hogy a kéthetente követő alkalmak ne érjenek össze
+   (a görgethető mobil-idővonalon 2 hét ≈ 16 px) */
+@media (max-width: 575.98px) {
+  .cap-session { width: 10px; height: 10px; border-width: 2px; }
+  .cap-session.cap-session--legend { width: 10px; height: 10px; }
+}
 
 .cap-legend {
   display: flex;
