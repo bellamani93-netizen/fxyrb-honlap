@@ -2632,3 +2632,29 @@ Az érintett oldalak:
 - Telefonon (375×812), sötét módban a foglaló, a SALES-oldalak és a belépés is rendben van.
 - Világos módban visszaellenőriztem a módosított oldalakat: nincs romlás, a videódobozok olvashatók.
 - `npm run build` hibamentes. A tesztadatokat a böngészőből töröltem.
+
+## 2026.12.04. — Játék: jutalmazási logika (tervezés, még nincs UI)
+
+**Marci kérése:** „A fejezet munkaneve: játék. Cél: ügyfelek jutalmazása minden elért mérföldkő után. Először még ne építs semmit, hanem gondolkozzunk a logikáján. Szeretném, ha olyan lenne, mint a Strava, ami bármilyen kis előrelépésre is ad valami jutalmat, jelvényt.”
+
+**Egyeztetett döntések** (a teljes szabálykönyv: `Játék – logika.md`):
+- **Két pálya:**
+  - a tünetek javulása csak jelvényt ér, pontot nem, és nincs benne verseny;
+  - a teljesítmény (torna, nem hajolás, kitöltés) pontot és jelvényt ér.
+- **Edzés:** tünet nélkül minél több, annál jobb. A tünetes edzés mínuszpont, és az izomláz is tünet.
+- **Nincs pihenőnap.** A sorozatba minden edzésnap beszámít, a tünetes is.
+- **Tünetmentes nap:** intenzitás 0 és időtartam „nincs”.
+- **Kiindulópont:** az első checklistben rögzített nap.
+- **Nem hajolás:** 50% alatt kifejezetten rossz, 70% közepes, 80% jó, 90% nagyon jó, 90% fölött „king”.
+- **Mínusz:** a napi és a heti pontszám is lehet negatív („nem stagnálunk, hanem romlunk”).
+- **Verseny:**
+  - önkéntes, álnévvel;
+  - heti pontszám, amelyből az első 3 látszik;
+  - örök ranglista rekordonként külön listákkal;
+  - a pont csak dicsőség, nem váltható be.
+- **Megjelenés:**
+  - az eredményeim oldal része;
+  - az új jelvény a képernyő közepén jelenik meg, és 1 mp után „berepül” az eredményeim menüpontba.
+- **GYT:** nem kap értesítést, de rálát az ügyfele mérföldköveire.
+
+Kód nem változott, csak tervezési dokumentum készült.
