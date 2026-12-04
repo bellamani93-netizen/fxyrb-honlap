@@ -11,7 +11,7 @@ import type { ChecklistEntry } from '../context/ChecklistContext'
 
 export type Track = 'teljesitmeny' | 'tunet'
 
-export type JatekIkon = 'lang' | 'korona' | 'csillag' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora'
+export type JatekIkon = 'lang' | 'korona' | 'csillag' | 'trofea' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora'
 
 export type Jelveny = {
   id: string
@@ -341,13 +341,14 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDates: Record
   return { napok, hetiPont, osszesPont, sorozat, rekordok, jelvenyek }
 }
 
-export const REKORD_NEVEK: { kulcs: keyof Rekordok; cim: string; egyseg: string }[] = [
-  { kulcs: 'leghosszabbSorozat', cim: 'leghosszabb edzés-sorozat', egyseg: 'nap' },
-  { kulcs: 'legjobbHet', cim: 'legjobb heti pontszám', egyseg: 'pont' },
-  { kulcs: 'legtobbTisztaEdzesEgyNap', cim: 'legtöbb tünet nélküli edzés egy napon', egyseg: 'edzés' },
-  { kulcs: 'leghosszabbKingSorozat', cim: 'leghosszabb king-sorozat', egyseg: 'nap' },
-  { kulcs: 'leghosszabbHeroSorozat', cim: 'leghosszabb hero-sorozat', egyseg: 'nap' },
-  { kulcs: 'osszesPont', cim: 'összes gyűjtött pont', egyseg: 'pont' },
+/** a rekord-kategóriák; az ikon a verseny fül kategória-dobozainak pajzsán látszik */
+export const REKORD_NEVEK: { kulcs: keyof Rekordok; cim: string; egyseg: string; ikon: JatekIkon }[] = [
+  { kulcs: 'leghosszabbSorozat', cim: 'leghosszabb edzés-sorozat', egyseg: 'nap', ikon: 'lang' },
+  { kulcs: 'legjobbHet', cim: 'legjobb heti pontszám', egyseg: 'pont', ikon: 'het' },
+  { kulcs: 'legtobbTisztaEdzesEgyNap', cim: 'legtöbb tünet nélküli edzés egy napon', egyseg: 'edzés', ikon: 'sulyzo' },
+  { kulcs: 'leghosszabbKingSorozat', cim: 'leghosszabb king-sorozat', egyseg: 'nap', ikon: 'korona' },
+  { kulcs: 'leghosszabbHeroSorozat', cim: 'leghosszabb hero-sorozat', egyseg: 'nap', ikon: 'csillag' },
+  { kulcs: 'osszesPont', cim: 'összes gyűjtött pont', egyseg: 'pont', ikon: 'trofea' },
 ]
 
 /** a jelvény "értéke" az egyszerre szerzett jelvények sorrendjéhez (2026.12.04.,

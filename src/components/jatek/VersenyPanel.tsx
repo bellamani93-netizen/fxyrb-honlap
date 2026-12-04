@@ -1,11 +1,16 @@
 import { useState } from 'react'
 import { useJatek } from '../../context/JatekContext'
 import { REKORD_NEVEK, type Rekordok } from '../../lib/jatek'
+import JelvenyPajzs from './JelvenyPajzs'
 
 // "verseny" fül (2026.12.04., Marci kérésére): önkéntes részvétel saját
 // álnévvel; heti pontszám (hétfőnként nullázódik), ahol az első 3 látszik
 // (+ a saját helyezés); örök ranglista rekordonként külön listákkal, amin
 // minden résztvevő szerepel. Csak teljesítmény látszik, tünetadat soha.
+// Átrendezve (2026.12.04., Marci kérésére): minden rekord-kategória külön
+// dobozban, a dobozon a kategória jelvényével; az első 5 név látszik, és ha
+// az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és
+// helyezése. A többi név nem látszik, nincs görgetés. A heti dobogó marad.
 // A pontok csak dicsőséget érnek. Backend nincs: a többi résztvevő demó.
 
 type Resztvevo = { alnev: string; heti: number; rekordok: Rekordok; sajat?: boolean }
@@ -42,7 +47,7 @@ function Sor({ hely, r, ertek, egyseg }: { hely: number; r: Resztvevo; ertek: nu
   )
 }
 
-/** az első N, és ha a saját sor nincs köztük, alatta (kihagyás-jellel) a saját is */
+/** az első N, és ha a saját sor nincs köztük, alatta (kihagyás-jellel) a saját is, a helyezésével */
 function Lista({ sorrend, ertek, egyseg, n }: { sorrend: Resztvevo[]; ertek: (r: Resztvevo) => number; egyseg: string; n: number }) {
   const sajatIdx = sorrend.findIndex((r) => r.sajat)
   return (
@@ -187,16 +192,21 @@ export default function VersenyPanel() {
         </p>
       </div>
 
-      <div className="card-fyb">
-        <h2 className="h6 mb-3">örök ranglista</h2>
-        <div className="row g-3">
-          {REKORD_NEVEK.map((rn) => (
-            <div key={rn.kulcs} className="col-md-6">
-              <h3 className="verseny-rekord-cim">{rn.cim}</h3>
-              <Lista sorrend={rangsor(mind, (r) => r.rekordok[rn.kulcs])} ertek={(r) => r.rekordok[rn.kulcs]} egyseg={rn.egyseg} n={mind.length} />
-            </div>
-          ))}
-        </div>
+      <h2 className="h6 mb-3">örök ranglista</h2>
+      <div className="row g-3">
+        {REKORD_NEVEK.map((rn) => (
+          <div key={rn.kulcs} className="col-md-6 col-xl-4">
+            <section className="card-fyb verseny-kategoria h-100" aria-labelledby={`verseny-kat-${rn.kulcs}`}>
+              <div className="verseny-kategoria-fej">
+                <JelvenyPajzs jelveny={{ track: 'teljesitmeny', ikon: rn.ikon, ertek: '', cim: rn.cim }} megvan size={40} />
+                <h3 id={`verseny-kat-${rn.kulcs}`} className="verseny-kategoria-cim">
+                  {rn.cim}
+                </h3>
+              </div>
+              <Lista sorrend={rangsor(mind, (r) => r.rekordok[rn.kulcs])} ertek={(r) => r.rekordok[rn.kulcs]} egyseg={rn.egyseg} n={5} />
+            </section>
+          </div>
+        ))}
       </div>
     </div>
   )

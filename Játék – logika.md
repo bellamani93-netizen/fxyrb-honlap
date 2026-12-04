@@ -145,7 +145,7 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
     - lépcsős sorozatból alapból csak a megszerzettek és a következő látszik, a többi a „további jelvények mutatása” gombbal nyitható ki;
     - egy jelvényre kattintva megjelenik a leírása;
     - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.
-  - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), heti dobogó a saját helyezéssel, örök ranglisták a rekordokra. Az álnév módosítható, a versenyből ki lehet lépni.
+  - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), heti dobogó a saját helyezéssel, örök ranglisták a rekordokra. Az örök ranglistán minden kategória külön dobozban van, a dobozon a kategória jelvényével (2026.12.04., Marci). Mindegyik az első 5 nevet mutatja; ha az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és helyezése. A többi név nem látszik, nincs görgetés. Az álnév módosítható, a versenyből ki lehet lépni.
   - A **rekordokért nincs külön jelvény**: a rekordok a jelvényeim fülön és az örök ranglistán látszanak, így nem ugrik fel minden új csúcsnál újabb jelvény.
 - **Új jelvény:**
   - a checklist mentése után a képernyő közepén ugrik fel, **1 mp** után összezsugorodva „berepül” az eredményeim menüpontba;

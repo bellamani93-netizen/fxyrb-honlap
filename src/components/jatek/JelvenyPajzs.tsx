@@ -14,6 +14,7 @@ import type { JatekIkon, Jelveny } from '../../lib/jatek'
 const IKON_PATH: Record<JatekIkon, string> = {
   lang: 'M12 2.8c.9 3.4 5.2 5.4 5.2 10.4a5.2 5.2 0 0 1-10.4 0c0-2.3 1.2-3.8 2.5-5 .3 1.7 1.1 2.7 2.1 3C10.9 8.7 11.1 5.8 12 2.8z',
   korona: 'M4.2 17.5 3 7.8l5.2 4.3L12 4.6l3.8 7.5L21 7.8l-1.2 9.7z M5 20.6h14',
+  trofea: 'M8 4h8v5.2a4 4 0 0 1-8 0z M8 6.2H5.2a3 3 0 0 0 2.9 3.6 M16 6.2h2.8a3 3 0 0 1-2.9 3.6 M12 13.2v3.8 M8.6 20.4h6.8 M9.8 17h4.4v3.4H9.8z',
   csillag: 'M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z',
   level: 'M5 19.4C4.8 11 9.6 5.6 19.4 4.6 19 13.8 13.6 19.2 5 19.4z M5 19.4l7.4-7.4',
   sulyzo: 'M2.8 10v4 M6 7.6v8.8 M18 7.6v8.8 M21.2 10v4 M6 12h12',
@@ -39,7 +40,8 @@ const PAJZS_KORONAS_KERET = 'M5 5H13V11H25V5H39V11H51V5H59V34C59 51 46 63 32 70C
 
 export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: Pick<Jelveny, 'track' | 'ikon' | 'ertek' | 'koronas' | 'cim'>; size?: number; megvan: boolean }) {
   const cls = `jelveny-pajzs jelveny-pajzs--${megvan ? jelveny.track : 'zarolt'}`
-  const iy = jelveny.koronas ? 15 : 12
+  // felirat nélkül (pl. a verseny kategória-dobozain) az ikon a pajzs közepén áll
+  const iy = jelveny.ertek ? (jelveny.koronas ? 15 : 12) : 21
   const ty = jelveny.koronas ? 53 : 50
   const fs = jelveny.ertek.length <= 2 ? 15 : jelveny.ertek.length <= 3 ? 13 : 11
   return (

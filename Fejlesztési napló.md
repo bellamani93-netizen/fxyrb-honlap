@@ -2784,3 +2784,21 @@ Marci kérése: „ha egy nap több jelvényt is szerez, akkor egyszerre jelenje
   - Mind az öt pajzs a menü-gombba repült (328, 39).
 - **Egyetlen jelvény** (szintlépés, „2. szint”): a korábbi nézet jelent meg, leírással.
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.04. — Verseny: kategória-dobozok az örök ranglistán
+
+Marci kérése: „a verseny kategóriáit rendezd át másképp, mindegyik dobozban legyen, a dobozon legyen az adott kategória jelvénye, és mindegyik egyszerre az első 5 nevet mutassa + még egy sorba az adott ügyfél értékét, és azt, hogy ő hányadik a sorban. (a többi nevet nem mutatjuk, nincs görgetés)”. A pontosító kérdésekre adott válaszai: a heti dobogó marad; a saját sor csak akkor jelenik meg külön, ha az ügyfél nincs az első 5-ben.
+
+- Az örök ranglista 6 kategóriája külön dobozokban áll: telefonon egymás alatt, tableten 2, széles képernyőn 3 oszlopban.
+- A doboz fején a kategória jelvénye (pajzs, felirat nélkül, középre tett ikonnal) és a kategória neve.
+  - Ikonok: edzés-sorozat → láng, legjobb hét → naptár, tünet nélküli edzés egy napon → súlyzó, king-sorozat → korona, hero-sorozat → csillag, összes pont → új serleg ikon.
+- Mindegyik doboz az első 5 nevet mutatja. Ha az ügyfél nincs köztük, „⋯” után egy kiemelt sorban a saját helyezése és értéke. Ha köztük van, csak a listában van kiemelve.
+- A többi név nem látszik, nincs görgetés. A heti dobogó változatlan.
+- Dokumentáció: `Játék – logika.md` (7.1, verseny).
+
+**Tesztelve böngészőben:**
+- **Asztali nézet, világos mód:**
+  - Péterként („SziaUram!” álnévvel) mind a 6 doboz megjelent jelvénnyel, 2 oszlopban.
+  - Mindegyikben 5 név, alattuk a saját sor (pl. edzés-sorozat: 10. hely, 6 nap; legjobb heti pontszám: 11. hely, 20 pont).
+- **Telefonon (375×812), sötét mód:** a dobozok egymás alatt, teljes szélességben, a pajzsok és a kiemelt saját sor jól olvasható, nincs vízszintes túlcsordulás.
+- **Összesítés:** `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
