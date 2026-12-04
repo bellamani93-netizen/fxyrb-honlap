@@ -4396,6 +4396,15 @@ input::placeholder {
   text-overflow: ellipsis;
 }
 .cap-row--lezart .cap-name { color: var(--color-text-muted); font-weight: 500; }
+/* Marci 7. köre: egérrel a sorra mutatva (és nyitott név-popupnál) az egész
+   sor halvány kiemelést kap, hogy a név és a sáv egyben olvasható legyen.
+   A ragadós név-cellánál a tint a felület színére rétegzve, hogy átlátszatlan
+   maradjon (vízszintes görgetéskor alatta fut a sáv). */
+.cap-row:not(.cap-head) { --cap-row-tint: transparent; }
+.cap-row:not(.cap-head):hover,
+.cap-row:not(.cap-head):has(.cap-name-btn.is-open) { --cap-row-tint: rgba(var(--color-primary-rgb), 0.08); }
+.cap-row:not(.cap-head) .cap-name-cell { background-image: linear-gradient(var(--cap-row-tint), var(--cap-row-tint)); }
+.cap-row:not(.cap-head) .cap-track { background-color: var(--cap-row-tint); }
 /* a név gomb: kattintásra popup az együttműködés és az utánkövetés végével (Marci 4. köre) */
 .cap-name-btn {
   display: block;

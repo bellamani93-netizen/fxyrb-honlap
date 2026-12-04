@@ -2492,3 +2492,17 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
   - a legkisebb távolság két szomszédos jelölő között 6,1 px, egyik sem ér össze.
 - 1280 px-en a jelölők 14 px-esek, sötét módban türkiz, világos módban navy kerettel; a legkisebb távolság itt 10,7 px.
 - `npm run build` hibamentes.
+
+**7. kör (ugyanaznap), Marci kérésére:** „amikor egy sorra ráviszem az egeret, akkor az egész sor halványan legyen kijelölve, hogy könnyebb legyen egybeolvasni a nevet a sávval.”
+- **Sor-kiemelés:**
+  - Egérrel egy sorra mutatva a név-cella és a sáv területe is halvány elsődleges színű (teal, sötét módban menta) tintát kap, 8% átlátszósággal. Így a név és a sáv egyben olvasható.
+  - Ugyanez a kiemelés látszik akkor is, amíg az adott név popupja nyitva van.
+  - A ragadós név-cellánál a tint a felület színére van rétegezve, így vízszintes görgetéskor (mobilon) a cella átlátszatlan marad.
+  - A közös komponens miatt a SALES kapacitás-fülén is így működik.
+
+**Tesztelve böngészőben:**
+- GYT ügyfeleim → párhuzamos kapacitás, asztali nézet, világos mód:
+  - a Németh Zsófia sávjára mutatva csak az ő sora kapott halvány teal kiemelést, a név-cellán és a sávon egyformán;
+  - a többi sor háttere átlátszó maradt.
+- Sötét módban a Molnár Kata sorára mutatva a menta tint halványan, de jól láthatóan kiemeli a sort.
+- `npm run build` hibamentes.
