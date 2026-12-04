@@ -93,9 +93,10 @@ A javulást mindig az utolsó 7 nap átlagával mérjük az első checklist-naph
 - **Első javulás:** a heti átlagintenzitás először alacsonyabb a kiindulónál.
 - **Intenzitás −25% / −50% / −75%.**
 - **Időtartam −25% / −50% / −75%.**
-- **Első tünetmentes nap.**
-- **Tünetmentes sorozat:** 3 / 7 / 14 / 30 / 60 / 90 tünetmentes nap egymás után.
-- **„Tünetem elmúlt”:** a legmagasabb tünetmentes sorozat-fokozat. Hogy ez pontosan hány nap legyen, Marci dönti el.
+- **Első tünetmentes nap**, már ezt is ünnepeljük („1. tünetmentes napod!”).
+- **Tünetmentes sorozat:** 3 / 7 / 14 tünetmentes nap egymás után, a „tünetem elmúlt” előtti lépcsők.
+- **„Tünetem elmúlt”:** **30** tünetmentes nap egymás után.
+- **Tartósan tünetmentes:** 60 / 90 tünetmentes nap egymás után.
 
 ## 6. Verseny
 
@@ -138,6 +139,5 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 
 ## 8. Még nyitott
 
-- A „tünetem elmúlt” jelvény napszáma (5.2).
 - A jelvények vizuális stílusa és a pontszámok végleges hangolása (UI-tervezéskor).
 - A GYT-nézet pontos helye (dokumentáció vagy eredmények oldal) — UI-tervezéskor.

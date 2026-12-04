@@ -2658,3 +2658,8 @@ Az érintett oldalak:
 - **GYT:** nem kap értesítést, de rálát az ügyfele mérföldköveire.
 
 Kód nem változott, csak tervezési dokumentum készült.
+
+**Kiegészítés (ugyanaznap), Marci döntése:** „30 nap után, de előtte is ünnepeljük meg a pl. 1. Tünetmentes napod!”
+- A „tünetem elmúlt” jelvény 30 egymást követő tünetmentes nap után jár.
+- Az odáig vezető lépcsőket is ünnepeljük: az első tünetmentes napot, majd a 3, 7 és 14 napos tünetmentes sorozatot.
+- A jelvények kinézete, a pontszámok finomhangolása és a GYT-nézet helye a UI-tervezésnél dől el.
