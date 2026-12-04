@@ -2802,3 +2802,22 @@ Marci kérése: „a verseny kategóriáit rendezd át másképp, mindegyik dobo
   - Mindegyikben 5 név, alattuk a saját sor (pl. edzés-sorozat: 10. hely, 6 nap; legjobb heti pontszám: 11. hely, 20 pont).
 - **Telefonon (375×812), sötét mód:** a dobozok egymás alatt, teljes szélességben, a pajzsok és a kiemelt saját sor jól olvasható, nincs vízszintes túlcsordulás.
 - **Összesítés:** `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.04. — Játék: a jelvény kattintásig marad, sötétebb háttér
+
+Marci kérése: „amikor megkapja a jelvényt, akkor maradjon a képernyőn addig, míg rá/ mellé nem kattint. Nagyobb legyen a kontraszt a háttér és a jelvények háttere között (háttér jobban elsötétüljön)”
+
+- Megszűnt az 1 mp-es automatikus továbblépés. Az új jelvény (vagy jelvénycsoport) addig marad középen, amíg az ügyfél rá vagy mellé nem kattint, illetve koppint. Utána repül a menübe, mint eddig.
+- Billentyűzettel is tovább lehet lépni (Enter, szóköz, Esc). Megjelenéskor a fókusz az ünneplő rétegre kerül.
+- Alul halvány tipp: „kattints bárhová a folytatáshoz”, érintőképernyőn „koppints bárhová a folytatáshoz”.
+- A háttér sokkal sötétebb (86%-os, majdnem fekete takarás, enyhe elmosással), így a lime pajzsok és a címkék erősen kiválnak.
+- Dokumentáció: `Játék – logika.md` (7.1, új jelvény).
+
+**Tesztelve böngészőben:**
+- **Asztali nézet, világos mód:**
+  - Péterként 5 jelvényt szerezve a réteg 4 mp után is fent volt, a fókusz rajta, a tipp „kattints…”.
+  - A jelvények melletti üres területre kattintva a menübe repültek, a réteg eltűnt.
+- **Telefonon (375×812), sötét mód:**
+  - Szintlépésnél a „2. szint” 3 mp után is fent volt, a tipp „koppints…”.
+  - Esc-re eltűnt, a menü-gombon megjelent a pötty.
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

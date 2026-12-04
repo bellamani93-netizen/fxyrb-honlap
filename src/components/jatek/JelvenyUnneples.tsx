@@ -5,7 +5,7 @@ import JelvenyPajzs from './JelvenyPajzs'
 
 // Új jelvény ünneplése (2026.12.04., Marci kérésére): "az épp elért jelvény
 // jelenjen meg a képernyő közepén, és 1mp után húzódjon vissza az
-// eredményeim menübe". Lépések: felugrik (be) → 1 mp-ig áll (all) →
+// eredményeim menübe". Lépések: felugrik (be) → kattintásig áll (all) →
 // összezsugorodva a menüpont felé repül (repul). Telefonon, ahol az
 // oldalmenü rejtve van, a menü-gomb felé repül. Kattintásra azonnal
 // továbbrepül. Csökkentett mozgás beállításnál nincs repülés, csak elhalványul.
@@ -17,9 +17,14 @@ import JelvenyPajzs from './JelvenyPajzs'
 // (ld. jelvenyErtek: koronás > teljesítmény > tünet, azon belül a nehezebb)
 // középen, nagyobban, a többi csökkenő sorrendben felváltva jobbra-balra.
 // Ilyenkor csak a címek látszanak, a leírás a jelvényeim fülön olvasható.
+//
+// Kattintásig marad (2026.12.04., Marci kérésére): "amikor megkapja a
+// jelvényt, akkor maradjon a képernyőn addig, míg rá/ mellé nem kattint" —
+// az 1 mp-es automatikus továbblépés megszűnt; kattintásra/koppintásra
+// (bárhová), vagy Enter / szóköz / Esc billentyűre repül a menübe. A háttér
+// erősebben elsötétül, hogy a jelvények jobban kiváljanak.
 
 const BE_MS = 350
-const ALL_MS = 1000
 const REPUL_MS = 650
 
 type Fazis = 'be' | 'all' | 'repul'
@@ -65,6 +70,8 @@ export default function JelvenyUnneples() {
   const [fazis, setFazis] = useState<Fazis>('be')
   const [repulStilus, setRepulStilus] = useState<CSSProperties[]>([])
   const pajzsRefek = useRef<(HTMLDivElement | null)[]>([])
+  const retegRef = useRef<HTMLDivElement>(null)
+  const erintos = typeof window !== 'undefined' && window.matchMedia?.('(hover: none)').matches
   const csokkentett = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
   // új csoportnál előről
@@ -80,12 +87,26 @@ export default function JelvenyUnneples() {
       const t = window.setTimeout(() => setFazis('all'), BE_MS)
       return () => window.clearTimeout(t)
     }
-    if (fazis === 'all') {
-      const t = window.setTimeout(() => indulj(), ALL_MS)
-      return () => window.clearTimeout(t)
-    }
+    if (fazis === 'all') return
     const t = window.setTimeout(() => unnepelve(), REPUL_MS)
     return () => window.clearTimeout(t)
+  }, [fazis, kulcs]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // fókusz a rétegre (képernyőolvasó, billentyűzet), és billentyűvel is tovább lehet lépni
+  useEffect(() => {
+    if (!csoport) return
+    retegRef.current?.focus()
+  }, [kulcs]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!csoport || fazis === 'repul') return
+    const billentyu = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+        e.preventDefault()
+        indulj()
+      }
+    }
+    window.addEventListener('keydown', billentyu)
+    return () => window.removeEventListener('keydown', billentyu)
   }, [fazis, kulcs]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function indulj() {
@@ -111,6 +132,8 @@ export default function JelvenyUnneples() {
 
   return (
     <div
+      ref={retegRef}
+      tabIndex={-1}
       className={`jelveny-unneples jelveny-unneples--${fazis}`}
       role="alertdialog"
       aria-live="assertive"
@@ -149,6 +172,9 @@ export default function JelvenyUnneples() {
             </ul>
           </>
         )}
+        <div className="jelveny-unneples-tovabb" aria-hidden="true">
+          {erintos ? 'koppints' : 'kattints'} bárhová a folytatáshoz
+        </div>
       </div>
     </div>
   )
