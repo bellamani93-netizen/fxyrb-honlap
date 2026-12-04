@@ -2445,3 +2445,21 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
   - Tóth Bence: „aktív: 3, szabad hely: 5”.
 - Mobilon (375×812) a „ma” címke és a hónapfelirat nem fedi egymást, és nincs vízszintes túlcsordulás.
 - `npm run build` hibamentes.
+
+**4. kör (ugyanaznap), Marci kérésére:** „A gyt fiókban is nagyobb legyen a doboz, ne kelljen jobbra-balra görgetni. A névre kattinva két adat jöjjön fel popupban: együttműködés vége, utánkövetés vége”
+- **Szélesebb doboz:**
+  - A GYT „ügyfeleim” oldalán a párhuzamos kapacitás nézet a teljes szélességet kapja, mint a SALES kapacitás-fülén. A listanézet maradt 900 px.
+  - Az idővonal a doboz szélességéhez igazodik: a napok szélessége a rendelkezésre álló helyből számolódik (eddig fix 4 px/nap volt).
+  - Az idősáv már csak az ügyfelek sávjait fogja át (és a mai napot), a korábbi kötelező −10 hét / +26 hét ráhagyás nélkül.
+  - Asztali nézetben és 768 px-en így nincs vízszintes görgetés. Csak akkor marad görgethető, ha 1,15 px/napnál jobban össze kellene nyomni (mobilon). Ilyenkor nyitáskor a mai nap a látható rész első harmadánál áll.
+  - Keskeny hónapoknál a hónapcímkék kisebbek, a januári címke csak az évszámot mutatja („2027”). A pálya végén túllógó utolsó címke le van vágva, így nem okoz görgetést.
+- **Popup a névre kattintva:**
+  - A név gombbá vált. Kattintásra kis popup jelenik meg alatta (ha ott nincs hely, fölötte) két adattal: **együttműködés vége** és **utánkövetés vége**.
+  - Máshová kattintva, Esc-re vagy újra a névre kattintva bezárul. Görgetéskor a névvel együtt mozog.
+  - Ugyanez működik a SALES kapacitás-fülén is, mert közös a komponens.
+
+**Tesztelve böngészőben:**
+- GYT ügyfeleim → párhuzamos kapacitás: 768, 1024 (oldalsávval) és 1280 px széles nézetben nincs vízszintes görgetés, a hónapcímkék nem érnek egymásba, a „ma” címke 10 px-re van a hónapfelirattól.
+- Mobilon (375×812) az idővonal görgethető, a mai nap a látható rész 30%-ánál áll. Sötét módban a popup Molnár Katánál a helyes dátumokat mutatta (2027.01.08. / 2027.04.16.).
+- SALES → párhuzamos kapacitás, 1024 px: mindhárom GYT doboza görgetés nélkül elfér. A popup Lukács Gergőnél és Oláh Krisztinánál a lap görgetése után is a név alatt maradt, és Esc-re, illetve máshová kattintva bezárult.
+- `npm run build` hibamentes.

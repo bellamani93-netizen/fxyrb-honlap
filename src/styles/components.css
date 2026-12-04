@@ -4396,6 +4396,44 @@ input::placeholder {
   text-overflow: ellipsis;
 }
 .cap-row--lezart .cap-name { color: var(--color-text-muted); font-weight: 500; }
+/* a név gomb: kattintásra popup az együttműködés és az utánkövetés végével (Marci 4. köre) */
+.cap-name-btn {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cap-name-btn:hover,
+.cap-name-btn.is-open { color: var(--color-primary); }
+.cap-name-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.cap-popover {
+  position: fixed;
+  z-index: 1080;
+  min-width: 12.5rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 8px 24px rgba(15, 30, 50, 0.16);
+  font-size: 0.8rem;
+}
+.cap-popover dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cap-popover dl > div + div { margin-top: 0.3rem; }
+.cap-popover dt { font-weight: 500; color: var(--color-text-muted); }
+.cap-popover dd { margin: 0; font-weight: 700; white-space: nowrap; }
 
 .cap-track {
   position: relative;
@@ -4418,6 +4456,8 @@ input::placeholder {
 }
 .cap-head .cap-name-cell,
 .cap-head .cap-track { background-color: var(--color-bg-alt); }
+/* a pálya végén túllógó utolsó hónapcímke ne okozzon vízszintes görgetést */
+.cap-head .cap-track { overflow: hidden; }
 .cap-corner { z-index: 4; }
 .cap-month {
   position: absolute;
@@ -4430,6 +4470,8 @@ input::placeholder {
   color: var(--color-text-muted);
   white-space: nowrap;
 }
+/* keskeny hónapoknál (kis dobozban) kisebb címke, hogy ne érjenek egymásba */
+.cap-month--narrow { padding-left: 0.2rem; font-size: 0.6rem; }
 .cap-today-label {
   position: absolute;
   top: 0.15rem;

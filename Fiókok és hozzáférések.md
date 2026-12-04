@@ -123,7 +123,7 @@ Az állapotfelmérő után az eredménylap tetején sárga sáv, a menüben sár
 
 | Menüpont | Mit lát / mit tehet | Hatókör |
 |---|---|---|
-| **ügyfeleim** | A saját (hozzárendelt) ügyfelek listája, keresés, szűrés (mai / összes / 14 hetes utánkövetés / archivált), ügyfél kiválasztása. Felül váltókapcsoló: **ügyfeleim / párhuzamos kapacitás** — az utóbbi a befizetett ügyfelek idővonala (10 hét aktív – lime, 14 hét utánkövetés – türkiz, alkalmak, mai nap; felül a legfrissebb ügyfél). | Csak a saját ügyfelek. |
+| **ügyfeleim** | A saját (hozzárendelt) ügyfelek listája, keresés, szűrés (mai / összes / 14 hetes utánkövetés / archivált), ügyfél kiválasztása. Felül váltókapcsoló: **ügyfeleim / párhuzamos kapacitás** — az utóbbi a befizetett ügyfelek idővonala (10 hét aktív – lime, 14 hét utánkövetés – türkiz, alkalmak, mai nap; felül a legfrissebb ügyfél; a névre kattintva popup: együttműködés vége, utánkövetés vége). | Csak a saját ügyfelek. |
 | **dokumentáció** | Alkalmankénti szöveges dokumentáció a kiválasztott ügyfélhez (gyorsgombok, időkorlátos szerkeszthetőség, az 1. alkalomnál az állapotfelmérés folytatása és az eredménylap). | A kiválasztott saját ügyfél. |
 | **videókiosztás** | Szintenként videót oszt ki a kiválasztott ügyfélnek (automata javaslat az állapotfelmérő limitációiból, felülbírálható), limitációk (fájdalom helye, hason fekvés, váll, térd, vérnyomás). | A kiválasztott saját ügyfél. |
 | **munkafüzet** | Az ügyfél munkafüzet-válaszai — **csak olvasható**. | A kiválasztott saját ügyfél. |

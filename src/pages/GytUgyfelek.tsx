@@ -95,7 +95,10 @@ export default function GytUgyfelek() {
 
   return (
     <section className="py-3 py-lg-5">
-      <div className="container-fluid" style={{ maxWidth: 900 }}>
+      {/* a párhuzamos kapacitás nézet a teljes szélességet kapja (mint a SALES
+         kapacitás-fülén), hogy az idővonal görgetés nélkül elférjen — Marci
+         kérésére, 2026.12.04. */}
+      <div className="container-fluid" style={{ maxWidth: view === 'lista' ? 900 : undefined }}>
         {/* mobilon a cím + keresés fixen a tetején marad, csak a lista (és a
            fölötte lévő tájékoztató szövegek) görgetnek alatta — asztalon
            változatlan, egyszerű dokumentum-görgetés (2026.09.01., Marci
