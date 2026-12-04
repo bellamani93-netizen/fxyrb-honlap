@@ -114,7 +114,7 @@ A javulást mindig az utolsó 7 nap átlagával mérjük az első checklist-naph
 
 ### 6.2 Örök ranglista
 
-**Rekordonként külön lista**, és ezeken minden résztvevő szerepel:
+**Rekordonként külön lista**. A rangsorban minden résztvevő benne van, de csak az első 5 név látszik, és mindenki látja a saját helyezését (ld. 7.1):
 - leghosszabb edzés-sorozat (nap);
 - legjobb heti pontszám;
 - legtöbb tünet nélküli edzés egy napon;
