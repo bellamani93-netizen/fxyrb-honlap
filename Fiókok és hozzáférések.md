@@ -83,7 +83,7 @@ Kizárások a nyilvános felületen: a látogató a belépés utáni (ÜF / GYT 
 | **állapotfelmérő** | 9 lapos kérdőív (alapadatok, tünet, testábra, történet, rizikófaktorok, mozgékonyság, cél, gerincterhelés-kalkulátor). Újabb kitöltés **új eredménylapot** hoz létre. | A saját GYT látja az eredménylapot (GYT → állapotfelmérők). |
 | **kérdéseim** | Szabad szöveges kérdés a saját GYT-nek; egyszerre **legfeljebb 2 megválaszolatlan** kérdés; a GYT hozzászólásban válaszol; új választ **pötty** jelzi a menüponton. | Kizárólag a saját GYT látja és válaszol. |
 | **utánkövetés** | A saját GYT heti csoportos Google Meet mítingjének időpontja és linkje; jelentkezés max. 2 mondatos leírással; a férőhelyek (alap: 6) jelentkezési sorrendben telnek be, betelés után nem lehet jelentkezni; a jelentkezéseket mindenki látja. | A saját GYT és a vele utánkövetésben lévő többi ÜF látja a jelentkezéseket és a linket. |
-| **eredményeim** | A beküldött állapotfelmérések eredménylapja (a legújabb elöl). | A saját GYT. |
+| **eredményeim** | Három fül: **állapotfelmérő** (a beküldött állapotfelmérések eredménylapja, a legújabb elöl), **jelvényeim** (a játék pontjai, jelvényei, heti pontjai és rekordjai) és **verseny** (önkéntes, álnévvel: heti dobogó és örök ranglisták). Az új jelvény a checklist mentése után a képernyő közepén jelenik meg, majd berepül ebbe a menüpontba, amelyen egy lime pötty marad, amíg az ügyfél meg nem nézi. | Az eredménylapot a saját GYT. A jelvényeket és pontokat a saját GYT a checklist alatt látja, értesítés nélkül. A versenyben a többiek csak az álnevet és a teljesítménypontokat látják. |
 
 ### 3.4 Kezdő útvonal (útmutatás, nem kényszer)
 
@@ -127,7 +127,7 @@ Az állapotfelmérő után az eredménylap tetején sárga sáv, a menüben sár
 | **dokumentáció** | Alkalmankénti szöveges dokumentáció a kiválasztott ügyfélhez (gyorsgombok, időkorlátos szerkeszthetőség, az 1. alkalomnál az állapotfelmérés folytatása és az eredménylap). | A kiválasztott saját ügyfél. |
 | **videókiosztás** | Szintenként videót oszt ki a kiválasztott ügyfélnek (automata javaslat az állapotfelmérő limitációiból, felülbírálható), limitációk (fájdalom helye, hason fekvés, váll, térd, vérnyomás). | A kiválasztott saját ügyfél. |
 | **munkafüzet** | Az ügyfél munkafüzet-válaszai — **csak olvasható**. | A kiválasztott saját ügyfél. |
-| **checklist** | Az ügyfél checklist-diagramjai szintenként — **csak olvasható**. | A kiválasztott saját ügyfél. |
+| **checklist** | Az ügyfél checklist-diagramjai szintenként, alattuk az ügyfél **pontjai és jelvényei** (játék) — **csak olvasható**, értesítés nélkül. | A kiválasztott saját ügyfél. |
 | **kérdések** | A saját ügyfelek kérdéseinek beérkezője (megválaszolatlanok elöl), megnyitás után hozzászólásban válaszol. | Csak a saját ügyfelek kérdései. |
 | **naptár** | "Mai konzultációk" lista és heti naptár a saját időpontokkal; új időpont felvétele (szabad / terv / konzultáció), meet-link; az utánkövetési míting is megjelenik (sötétkék blokk). | Csak a saját naptár. |
 | **utánkövetés** | Heti csoportos míting kiírása (időpont, férőhelyek száma; a Google Meet link automatikusan készül), jelentkezők kezelése, ügyfél utánkövetésbe helyezése / kivétele. | A saját utánkövetett ügyfelek. |
@@ -250,6 +250,8 @@ Az admin "mindent lát" (specifikáció szerint): a munkatársak nevében belép
 | Ügyfél-nyilvántartás, naptár, SALES-hívások, munkatársak | memória | elvész |
 | Szint-videók feltöltése (anyagok kezelése), oktatóanyag leckék, blog | memória | elvész |
 | Munkafüzet, checklist, dokumentáció | memória | elvész |
+| Játék: pontok és jelvények | a checklistből számolva | a checklisttel együtt elvész |
+| Játék: verseny-részvétel és álnév | localStorage | megmarad |
 
 ---
 

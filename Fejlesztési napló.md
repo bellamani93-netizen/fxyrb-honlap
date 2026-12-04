@@ -2663,3 +2663,64 @@ Kód nem változott, csak tervezési dokumentum készült.
 - A „tünetem elmúlt” jelvény 30 egymást követő tünetmentes nap után jár.
 - Az odáig vezető lépcsőket is ünnepeljük: az első tünetmentes napot, majd a 3, 7 és 14 napos tünetmentes sorozatot.
 - A jelvények kinézete, a pontszámok finomhangolása és a GYT-nézet helye a UI-tervezésnél dől el.
+
+## 2026.12.04. — Játék: jelvények, pontok és verseny (UI)
+
+**Marci döntései a UI-tervezésnél:**
+- „címerpajzs alakú jelvényt akarok”: a négy bemutatott formából az 1-es, klasszikus pajzs lett az alap, a csúcsjelvények koronás pajzsot kapnak.
+- Az ikonokat én rajzolom, ideiglenesen.
+- Az eredményeim oldal fülekre bomlik.
+- A GYT „checklist alatt” látja a jelvényeket.
+
+**Mi változott:**
+- **Logika (`src/lib/jatek.ts`):**
+  - A pontok és jelvények a checklist-bejegyzésekből számolódnak, külön tárolt pont nincs.
+  - Két pálya: a teljesítmény pontot és jelvényt ér, a tünet csak jelvényt.
+  - A pontértékek a `Játék – logika.md` 4. pontja szerint, a sorozat-bónusz a napok kétszerese, a szintlépés +50.
+- **Pajzs (`JelvenyPajzs.tsx`):**
+  - lime a teljesítmény, türkiz/menta a tünet, szaggatott körvonal a még meg nem szerzett jelvény;
+  - a csúcsjelvények (365 nap, „tünetem elmúlt”) koronásak.
+- **Eredményeim (`EredmenyeimOldal.tsx`):** fülek (állapotfelmérő / jelvényeim / verseny), a fül az URL-ben (`?ful=`).
+  - **jelvényeim:**
+    - heti pont, összes pont és sorozat;
+    - jelvénytár haladásjelzővel, lépcsős sorozatokból alapból csak a következő zárolt jelvénnyel;
+    - leírás kattintásra;
+    - a heti pontok naponta, tételesen, és a rekordok.
+  - **verseny:**
+    - csatlakozás álnévvel, ellenőrzéssel (3–20 karakter, foglalt álnév nem választható);
+    - heti dobogó és saját helyezés;
+    - örök ranglista a rekordokra;
+    - a többi versenyző demóadat.
+- **Ünneplés (`JelvenyUnneples.tsx`):**
+  - Az új jelvény a checklist mentése vagy szintlépés után középen felugrik, 1 mp-ig áll, majd összezsugorodva az eredményeim menüpontba repül.
+  - Telefonon a menü-gombba repül.
+  - Több jelvény egymás után jön, és kattintásra azonnal továbbrepül.
+  - A menüponton lime számláló, a menü-gombon pötty jelzi a meg nem nézett jelvényeket. A menüpont ilyenkor egyenesen a jelvényeim fülre visz, ahol az új jelvények „új!” jelölést kapnak.
+- **GYT → checklist:** a diagramok alatt az ügyfél pontjai és jelvényei, csak olvashatóan, verseny és értesítés nélkül. Ha az ügyfél még nem töltött ki checklistet, ezt egy rövid szöveg jelzi.
+- **Saját döntések (Marci jóváhagyására):**
+  - A rekordokért nem jár külön jelvény (különben minden új csúcsnál felugrana egy). A rekordok listában és az örök ranglistán látszanak.
+  - Az örök ranglistán mindenki szerepel.
+- Dokumentáció: `Játék – logika.md` (7. pont: UI) és `Fiókok és hozzáférések.md` (eredményeim, GYT checklist, adattárolás).
+
+**Tesztelve böngészőben:**
+- **Péter demóadataival:**
+  - 2 teljesítmény- és 7 tünetjelvény (pl. első javulás, intenzitás −50%, 1. tünetmentes nap);
+  - heti 20, összes 7 pont;
+  - 6 napos sorozat.
+- **Mai kitöltés** (1 tünet nélküli edzés, 95% nem hajolás) mentése után:
+  - Felugrott a „7 napos sorozat”, majd az „első king nap”, mindkettő középről a menüpontba repült (mért útvonal: 512,327 → 151,554).
+  - A menüponton „2” pötty jelent meg, a pontok 56/43-ra nőttek (+2 kitöltés, +10 edzés, +10 king, +14 sorozat-bónusz).
+  - A szintlépés „2. szint” jelvényt adott.
+- **Javított hibák a tesztelés közben:**
+  - A második jelvény az első repülés végpontjáról „visszarepült”. Most minden jelvény friss elemként jelenik meg.
+  - Az „új!” jelölés fejlesztői módban azonnal eltűnt. Most a fül megnyitásakor készült pillanatkép adja.
+- **Verseny:** a foglalt álnév („gerincbajnok”) hibát adott, a „Derekas Péter” csatlakozott, a saját helyezés 8. lett 11 versenyzőből.
+- **Kontraszt:**
+  - Világos módban a mínuszpont-szín (4,3:1) és a saját sor helyezésszáma (4,48:1) sötétebb lett.
+  - Utána a jelvényeim és a verseny fül világos és sötét módban is hibátlan.
+- **Telefonon (375×812):**
+  - a fülek kiférnek, nincs vízszintes túlcsordulás;
+  - a „6 nap” sorozat-érték egy sorban marad;
+  - a jelvény a menü-gombba repül (188,349 → 315,67), és azon megjelenik a pötty.
+- **GYT → checklist:** Péternél a jelvények és pontok harmadik személyű részletekkel látszanak, Tóth Eszternél az üres állapot jelenik meg.
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

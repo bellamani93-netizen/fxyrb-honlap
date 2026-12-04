@@ -1,0 +1,59 @@
+import type { JatekIkon, Jelveny } from '../../lib/jatek'
+
+// Címerpajzs alakú jelvény (2026.12.04., Marci kérésére: "címerpajzs alakú
+// jelvényt akarok"; a 4 bemutatott forma közül az 1. — klasszikus pajzs,
+// egyenes tető, csúcsos alj — az alap, a csúcsjelvények koronás, bástyás
+// tetejű pajzsot kapnak).
+// Színek:
+// - teljesítmény: lime kitöltés, navy ikon/felirat (mindkét témában);
+// - tünet: elsődleges szín (világos módban teal + fehér, sötétben menta + navy);
+// - még meg nem szerzett: szaggatott körvonal, halvány szöveg.
+// Az ikonok a projekt vonalas ikonjaihoz igazodó, lekerekített végű
+// vonalrajzok (ideiglenesek — Marci később lecserélheti őket).
+
+const IKON_PATH: Record<JatekIkon, string> = {
+  lang: 'M12 2.8c.9 3.4 5.2 5.4 5.2 10.4a5.2 5.2 0 0 1-10.4 0c0-2.3 1.2-3.8 2.5-5 .3 1.7 1.1 2.7 2.1 3C10.9 8.7 11.1 5.8 12 2.8z',
+  korona: 'M4.2 17.5 3 7.8l5.2 4.3L12 4.6l3.8 7.5L21 7.8l-1.2 9.7z M5 20.6h14',
+  level: 'M5 19.4C4.8 11 9.6 5.6 19.4 4.6 19 13.8 13.6 19.2 5 19.4z M5 19.4l7.4-7.4',
+  sulyzo: 'M2.8 10v4 M6 7.6v8.8 M18 7.6v8.8 M21.2 10v4 M6 12h12',
+  lepcso: 'M3.5 20h4.2v-4.2h4.2v-4.2h4.2V7.4h4.4 M15.8 3.6l4.4 3.8-4.4 3.8',
+  het: 'M4 5.6h16v14.6H4z M4 9.8h16 M8.2 3v4.6 M15.8 3v4.6 M8.8 15l2.2 2.2 4.4-4.4',
+  javulas: 'M3 6.6l6.2 6.2 3.8-3.8 8 8 M15 17h6v-6',
+  villam: 'M13.4 2.6 5.2 13.8h6.2l-1 7.6 8.4-11.2h-6.2z',
+  ora: 'M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 1 0 0-17.6z M12 7.4V12l3.2 2.2',
+}
+
+export function JatekIkonSvg({ ikon, size = 24, strokeWidth = 2 }: { ikon: JatekIkon; size?: number; strokeWidth?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={IKON_PATH[ikon]} />
+    </svg>
+  )
+}
+
+const PAJZS = 'M4 4H60V32C60 52 46 64 32 71C18 64 4 52 4 32Z'
+const PAJZS_KORONAS = 'M4 4H14V10H24V4H40V10H50V4H60V34C60 52 46 64 32 71C18 64 4 52 4 34Z'
+const PAJZS_KERET = 'M5 5H59V32C59 51 46 63 32 70C18 63 5 51 5 32Z'
+const PAJZS_KORONAS_KERET = 'M5 5H13V11H25V5H39V11H51V5H59V34C59 51 46 63 32 70C18 63 5 51 5 34Z'
+
+export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: Pick<Jelveny, 'track' | 'ikon' | 'ertek' | 'koronas' | 'cim'>; size?: number; megvan: boolean }) {
+  const cls = `jelveny-pajzs jelveny-pajzs--${megvan ? jelveny.track : 'zarolt'}`
+  const iy = jelveny.koronas ? 15 : 12
+  const ty = jelveny.koronas ? 53 : 50
+  const fs = jelveny.ertek.length <= 2 ? 15 : jelveny.ertek.length <= 3 ? 13 : 11
+  return (
+    <svg className={cls} width={size} height={(size * 74) / 64} viewBox="0 0 64 74" role="img" aria-label={jelveny.cim}>
+      {megvan ? (
+        <path className="jelveny-pajzs-alap" d={jelveny.koronas ? PAJZS_KORONAS : PAJZS} />
+      ) : (
+        <path className="jelveny-pajzs-keret" d={jelveny.koronas ? PAJZS_KORONAS_KERET : PAJZS_KERET} />
+      )}
+      <g transform={`translate(19 ${iy}) scale(1.0833)`} className="jelveny-pajzs-ikon" fill="none" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+        <path d={IKON_PATH[jelveny.ikon]} />
+      </g>
+      <text x="32" y={ty} textAnchor="middle" className="jelveny-pajzs-ertek" fontSize={fs}>
+        {jelveny.ertek}
+      </text>
+    </svg>
+  )
+}

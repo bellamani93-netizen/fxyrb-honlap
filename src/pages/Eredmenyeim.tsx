@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import Icon from '../components/Icon'
 import NextStepBanner from '../components/NextStepBanner'
 import ToggleSwitch from '../components/ToggleSwitch'
@@ -483,6 +483,7 @@ export default function Eredmenyeim({
   showPrint = false,
   embedded = false,
   onboarding = false,
+  fulek,
 }: {
   /** GYT-oldali megjelenítéskor (ld. GytAllapotfelmerok.tsx) a kiválasztott
    * ÜGYFÉL neve — mivel nincs backend, minden más mező (Tünet, mutatók stb.)
@@ -511,6 +512,8 @@ export default function Eredmenyeim({
   embedded?: boolean
   /** az ÜF saját oldalán: a "következő lépés" sárga sáv megjelenítése (2026.10.15., Marci kérésére) */
   onboarding?: boolean
+  /** az ÜF eredményeim oldal fülsora (játék, 2026.12.04.) — a fejléc fölé kerül */
+  fulek?: ReactNode
 }) {
   const { eredmenyek } = useAllapotfelmero()
   // Marci kérésére (2026.09.16.: "Újabb kitöltés nem a jelenlegi eredménylapot
@@ -568,6 +571,7 @@ export default function Eredmenyeim({
   return (
     <section className="py-3 py-lg-3">
       <div className="container-fluid eredmeny-page-container">
+        {fulek}
         {onboarding && <NextStepBanner />}
         {/* Fejléc-összegzés (2026.09.09., asztalra; 2026.09.10-től MINDEN
            képernyőméreten ez jelenik meg, a korábbi, csak mobilra szánt

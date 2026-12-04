@@ -3,7 +3,7 @@
 **Munkanév:** játék
 **Cél:** az ügyfelek jutalmazása minden elért mérföldkő után, Strava-szerűen: bármilyen kis előrelépés is jelvényt ér.
 **Egyeztetve:** Marcival, 2026.12.04.
-**Állapot:** a logika lezárva, a UI még nem készült el.
+**Állapot:** a logika és a UI-terv lezárva; a prototípusban elkészült (2026.12.04.).
 
 A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyeztetett döntések. A tényleges számok a kipróbálás után hangolhatók.
 
@@ -85,7 +85,7 @@ A checklist kitöltése +2 pontot ér.
 - **King:** első king nap; 7 king nap egymás után.
 - **Tökéletes hét:** a hét mind a 7 napján volt tünet nélküli edzés, és mind a 7 nap legalább 80% a nem hajolás.
 - **Szintlépés:** minden új tornaszint.
-- **Rekordok:** új egyéni csúcs a 6.2 pont rekord-kategóriáiban.
+- **Rekordok:** a 6.2 pont rekord-kategóriái; nem jelvényként, hanem a jelvényeim fülön és az örök ranglistán jelennek meg (ld. 7.1).
 
 ### 5.2 Tünet-jelvények (pont nélkül, a versenyből kimaradnak)
 
@@ -121,23 +121,40 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 
 ## 7. Megjelenés
 
+### 7.0 Jelvény
+
+- **Címerpajzs alakú** (Marci döntése): klasszikus pajzs, egyenes tetővel és csúcsos aljjal. A csúcsjelvények (365 napos sorozat, „tünetem elmúlt”) **koronás, bástyás tetejű** pajzsot kapnak.
+- A pajzson felül az ikon (a jelvény fajtája), alatta a lépcső (pl. „7”, „king”, „−50%”).
+- **Színek:**
+  - teljesítmény: lime pajzs navy ikonnal;
+  - tünet: türkiz pajzs (világos módban teal és fehér, sötétben menta és navy);
+  - még meg nem szerzett: szaggatott körvonal, halvány ikon.
+- **Ikonok:** ideiglenes, a projekt vonalas ikonjaihoz igazodó rajzok (láng, korona, levél, súlyzó, lépcső, naptár, lefelé mutató nyíl, villám, óra). Később lecserélhetők.
+
 ### 7.1 Ügyfél (ÜF)
 
-- Az **eredményeim** oldal része lesz (nem külön menüpont):
-  - pontok: a heti pontszám és az összes pont;
-  - jelvénytár: a megszerzett jelvények színesen, a következő elérhetők halványan, haladásjelzővel (pl. „sorozat: 5/7 nap”);
-  - verseny: csatlakozás és álnév, heti dobogó a saját helyezéssel, örök ranglisták.
+- Az **eredményeim** oldalon **három fül** van: **állapotfelmérő** (a korábbi eredménylap, változatlanul), **jelvényeim** és **verseny**.
+  - **jelvényeim:**
+    - fent a heti pont, az összes pont és a futó sorozat;
+    - a jelvénytár két kártyán (teljesítmény, tünetek), a megszerzettek színesen, dátummal, a többi haladásjelzővel (pl. „6/7”, „55%/75%”);
+    - lépcsős sorozatból alapból csak a megszerzettek és a következő látszik, a többi a „további jelvények mutatása” gombbal nyitható ki;
+    - egy jelvényre kattintva megjelenik a leírása;
+    - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.
+  - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), heti dobogó a saját helyezéssel, örök ranglisták a rekordokra. Az álnév módosítható, a versenyből ki lehet lépni.
+  - A **rekordokért nincs külön jelvény**: a rekordok a jelvényeim fülön és az örök ranglistán látszanak, így nem ugrik fel minden új csúcsnál újabb jelvény.
 - **Új jelvény:**
   - a checklist mentése után a képernyő közepén ugrik fel, **1 mp** után összezsugorodva „berepül” az eredményeim menüpontba;
   - a menüponton egy kis jelzőpötty marad, amíg az ügyfél meg nem nézi;
   - ha egyszerre több jelvény jön, egymás után jelennek meg.
 
+- Telefonon, ahol az oldalmenü rejtve van, az új jelvény a menü-gombba repül, és azon marad a pötty.
+
 ### 7.2 GYT
 
 - **Nem kap értesítést.**
-- Rálát az ügyfele mérföldköveire (jelvények és pontok) az ügyfélhez kötött oldalain.
+- A GYT → **checklist** oldalon, a checklist alatt látja az ügyfele pontjait és jelvényeit, csak olvashatóan, verseny nélkül.
 
 ## 8. Még nyitott
 
-- A jelvények vizuális stílusa és a pontszámok végleges hangolása (UI-tervezéskor).
-- A GYT-nézet pontos helye (dokumentáció vagy eredmények oldal) — UI-tervezéskor.
+- A pontszámok végleges hangolása a kipróbálás után.
+- Végleges jelvény-ikonok (ha Marci sajátot ad).

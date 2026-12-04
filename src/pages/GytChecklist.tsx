@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useClients } from '../context/ClientsContext'
 import { getSelectedClientId } from '../data/initialClients'
 import { useChecklist, getHoldSecondsForDay } from '../context/ChecklistContext'
 import { suggestedSequence, codeLabel } from '../data/tornaSzintek'
 import { ChecklistCharts } from './Checklist'
+import JelvenyekPanel from '../components/jatek/JelvenyekPanel'
+import { szamolJatek } from '../lib/jatek'
 
 // GYT-oldali "checklist" nézet (2026.09.23., Marci kérésére, 5. fázis):
 // "A gyt erre rálát, és szinthez kötött" — a Projekt specifikáció szerint
@@ -33,6 +35,10 @@ export default function GytChecklist() {
   const entries = scope === 'szint' ? state.entries.filter((e) => e.level === viewedLevel) : state.entries
   const levelStartDate = scope === 'szint' ? state.levelStartDates[viewedLevel] : undefined
   const holdSecondsFor = (date: string, level: number) => getHoldSecondsForDay(state, date, level, client.variables)
+  // játék (2026.12.04., Marci kérésére): "gyt ne kapjon értesítést, de lásson
+  // rá a mérföldkövekre" — az ügyfél pontjai és jelvényei a checklist alatt,
+  // csak olvashatóan, verseny nélkül
+  const jatek = useMemo(() => szamolJatek(state.entries, state.levelStartDates, new Date().toISOString().slice(0, 10)), [state.entries, state.levelStartDates])
 
   return (
     <section className="py-3 py-lg-5">
@@ -80,6 +86,17 @@ export default function GytChecklist() {
           )}
           <ChecklistCharts entries={entries} levelStartDate={levelStartDate} holdSecondsFor={holdSecondsFor} />
         </div>
+
+        <h2 className="h5 mt-4 mb-3">pontok és jelvények</h2>
+        {state.entries.length === 0 ? (
+          <div className="card-fyb">
+            <p className="mb-0" style={{ color: 'var(--color-text-muted)' }}>
+              {client.name} még nem töltött ki checklistet, ezért még nincs pontja és jelvénye.
+            </p>
+          </div>
+        ) : (
+          <JelvenyekPanel allapot={jatek} nezo="gyt" />
+        )}
       </div>
     </section>
   )

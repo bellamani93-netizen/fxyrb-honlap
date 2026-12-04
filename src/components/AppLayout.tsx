@@ -10,6 +10,8 @@ import { useClients } from '../context/ClientsContext'
 import { useNextStep } from '../hooks/useNextStep'
 import { countUnseenReplies, useKerdesek } from '../context/KerdesekContext'
 import { LOGGED_IN_UF_ID } from '../data/initialClients'
+import { useJatek } from '../context/JatekContext'
+import JelvenyUnneples from './jatek/JelvenyUnneples'
 
 export type NavItem = {
   to?: string
@@ -20,6 +22,8 @@ export type NavItem = {
   badge?: number
   /** a kezdő útvonal soron lévő lépése: sárga "következő" jelölés (ld. useNextStep) */
   next?: boolean
+  /** ide "repül be" az újonnan szerzett jelvény (játék, 2026.12.04.) */
+  jatekCel?: boolean
 }
 
 // az "állapotfelmérő" a fiók LEGELSŐ, kötelező pontja (2026.09.03., Marci
@@ -32,7 +36,7 @@ export type NavItem = {
 // zárolt); a "munkafüzet" EMELLETT azt is megköveteli, hogy mindkét lecke
 // tudáscheck-je teljesítve legyen (Marci kérése: "ha ezek megvannak, akkor
 // fér hozzá a munkafüzethez" — ld. OktatoanyagContext.tsx `allChecksCompleted`).
-function buildUfNavItems(felmeresKesz: boolean, oktatoanyagKesz: boolean, unseenReplies: number, utankovetesben: boolean, nextTo: string | undefined): NavItem[] {
+function buildUfNavItems(felmeresKesz: boolean, oktatoanyagKesz: boolean, unseenReplies: number, utankovetesben: boolean, nextTo: string | undefined, ujJelvenyek: number): NavItem[] {
   const items: NavItem[] = [
     // A menüsor sorrendje (Marci diktálása): checklist, oktatóanyag, munkafüzet,
     // konzultációk, gyakorlatok, állapotfelmérő, kérdéseim, utánkövetés (+ a
@@ -55,7 +59,9 @@ function buildUfNavItems(felmeresKesz: boolean, oktatoanyagKesz: boolean, unseen
     // "utánkövetés": csak a 10 hetet lezárt, 14 hetes utánkövetésben lévő
     // ÜF-nek nyílik meg (a GYT állítja be) — heti csoportos míting jelentkezés
     { to: '/utankovetes', label: 'utánkövetés', icon: '/icons/ikon_szintek.svg', locked: !felmeresKesz || !utankovetesben },
-    { to: '/eredmenyeim', label: 'eredményeim', icon: '/icons/ikon_csillag.svg', locked: !felmeresKesz },
+    // a lime pötty a még meg nem nézett új jelvények száma (játék,
+    // 2026.12.04.) — ilyenkor a menüpont egyenesen a "jelvényeim" fülre visz
+    { to: ujJelvenyek ? '/eredmenyeim?ful=jelvenyek' : '/eredmenyeim', label: 'eredményeim', icon: '/icons/ikon_csillag.svg', locked: !felmeresKesz, badge: ujJelvenyek || undefined, jatekCel: true },
   ]
   return items.map((it) => (it.to && it.to === nextTo ? { ...it, next: true } : it))
 }
@@ -92,7 +98,9 @@ export default function AppLayout({ navItems, userName = 'Péter', role }: AppLa
   const { kerdesek } = useKerdesek()
   const nextStep = useNextStep()
   const { clients } = useClients()
-  const items = navItems ?? buildUfNavItems(felmeresKesz, allChecksCompleted, countUnseenReplies(kerdesek, LOGGED_IN_UF_ID), clients.find((c) => c.id === LOGGED_IN_UF_ID)?.programPhase === 'utankovetes', nextStep?.to)
+  const { nemLatott: ujJelvenyek } = useJatek()
+  const isUf = !navItems
+  const items = navItems ?? buildUfNavItems(felmeresKesz, allChecksCompleted, countUnseenReplies(kerdesek, LOGGED_IN_UF_ID), clients.find((c) => c.id === LOGGED_IN_UF_ID)?.programPhase === 'utankovetes', nextStep?.to, ujJelvenyek)
   const displayName = sessionName(role, userName)
   const adminView = (role === 'gyt' || role === 'sales') ? getAdminView() : null
   const isAdminImpersonating = !!adminView && adminView.role === role
@@ -114,8 +122,15 @@ export default function AppLayout({ navItems, userName = 'Péter', role }: AppLa
             <span>Szia</span>
             <span className="app-topbar-greeting-name">{displayName}!</span>
           </div>
-          <button type="button" className="btn-fyb btn-fyb-ghost app-topbar-menu-btn" aria-label="menü" onClick={() => setOpen(true)}>
+          <button
+            type="button"
+            className="btn-fyb btn-fyb-ghost app-topbar-menu-btn"
+            aria-label={isUf && ujJelvenyek ? `menü — ${ujJelvenyek} új jelvény` : 'menü'}
+            onClick={() => setOpen(true)}
+            data-jatek-cel={isUf ? '' : undefined}
+          >
             ☰
+            {isUf && ujJelvenyek > 0 && <span className="app-topbar-menu-dot" aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -149,7 +164,7 @@ export default function AppLayout({ navItems, userName = 'Péter', role }: AppLa
                 <Icon src="/icons/ikon_lakat.svg" style={{ width: '1em', height: '1em' }} />
               </span>
             ) : (
-              <NavLink key={item.label} to={item.to ?? '/'} className={`app-sidebar-link ${item.next ? 'is-next' : ''}`} onClick={() => setOpen(false)}>
+              <NavLink key={item.label} to={item.to ?? '/'} className={`app-sidebar-link ${item.next ? 'is-next' : ''}`} onClick={() => setOpen(false)} data-jatek-cel={item.jatekCel ? '' : undefined}>
                 <Icon src={item.icon} />
                 <span className="flex-grow-1">{item.label}</span>
                 {item.next && <span className="nav-next-pill" role="img" aria-label="következő lépés" title="következő lépés" />}
@@ -191,6 +206,7 @@ export default function AppLayout({ navItems, userName = 'Péter', role }: AppLa
         )}
         <Outlet />
       </main>
+      {isUf && <JelvenyUnneples />}
     </div>
   )
 }

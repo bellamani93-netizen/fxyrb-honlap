@@ -18,7 +18,7 @@ import Checklist from './pages/Checklist'
 import GytChecklist from './pages/GytChecklist'
 import Munkafuzet from './pages/Munkafuzet'
 import Oktatoanyag from './pages/Oktatoanyag'
-import Eredmenyeim from './pages/Eredmenyeim'
+import EredmenyeimOldal from './pages/EredmenyeimOldal'
 import UgyfelKonzultaciok from './pages/UgyfelKonzultaciok'
 import GytUgyfelek from './pages/GytUgyfelek'
 import GytVideokiosztas from './pages/GytVideokiosztas'
@@ -43,6 +43,7 @@ import { OktatoanyagProvider, useOktatoanyag } from './context/OktatoanyagContex
 import { WorkbookProvider } from './context/WorkbookContext'
 import { DokumentacioProvider } from './context/DokumentacioContext'
 import { ChecklistProvider } from './context/ChecklistContext'
+import { JatekProvider } from './context/JatekContext'
 import { AllapotfelmeroProvider, useAllapotfelmero } from './context/AllapotfelmeroContext'
 import { KerdesekProvider, countUnseenQuestions, useKerdesek } from './context/KerdesekContext'
 import Kerdeseim from './pages/Kerdeseim'
@@ -135,9 +136,11 @@ export default function App() {
                 <WorkbookProvider>
                   <DokumentacioProvider>
                     <ChecklistProvider>
+                      <JatekProvider>
                       <AllapotfelmeroProvider>
                         <AppRoutes />
                       </AllapotfelmeroProvider>
+                      </JatekProvider>
                     </ChecklistProvider>
                   </DokumentacioProvider>
                 </WorkbookProvider>
@@ -276,7 +279,7 @@ function AppRoutes() {
           <Route element={<MunkafuzetGate />}>
             <Route path="/munkafuzet" element={<Munkafuzet />} />
           </Route>
-          <Route path="/eredmenyeim" element={<Eredmenyeim onboarding />} />
+          <Route path="/eredmenyeim" element={<EredmenyeimOldal />} />
           <Route path="/kerdeseim" element={<Kerdeseim />} />
           <Route element={<UtankovetesGate />}>
             <Route path="/utankovetes" element={<Utankoveses />} />

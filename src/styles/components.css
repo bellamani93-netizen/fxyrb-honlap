@@ -5051,3 +5051,145 @@ html[data-theme='dark'] .cap-today-label { color: var(--navy); }
    projekt sötét témáját (sötét módban ~1,2:1 volt) — a projekt halvány
    szövegszínét kapja mindkét témában (kontraszt-ellenőrzés, 2026.12.04.) */
 .form-text { color: var(--color-text-muted); }
+
+/* --- játék: címerpajzs-jelvények, pontok, verseny (2026.12.04., Marci kérésére) ---
+   Teljesítmény = lime pajzs navy ikonnal (mindkét témában); tünet = az
+   elsődleges szín (világosban teal + fehér, sötétben menta + navy); még
+   meg nem szerzett = szaggatott körvonal, halvány ikon. */
+.jelveny-pajzs { display: block; overflow: visible; flex: 0 0 auto; }
+.jelveny-pajzs-ertek { font-family: var(--font-heading); font-weight: 700; }
+.jelveny-pajzs--teljesitmeny .jelveny-pajzs-alap { fill: var(--lime); }
+.jelveny-pajzs--teljesitmeny .jelveny-pajzs-ikon { stroke: var(--navy); }
+.jelveny-pajzs--teljesitmeny .jelveny-pajzs-ertek { fill: var(--navy); }
+.jelveny-pajzs--tunet .jelveny-pajzs-alap { fill: var(--color-primary); }
+.jelveny-pajzs--tunet .jelveny-pajzs-ikon { stroke: var(--color-primary-contrast); }
+.jelveny-pajzs--tunet .jelveny-pajzs-ertek { fill: var(--color-primary-contrast); }
+.jelveny-pajzs--zarolt .jelveny-pajzs-keret { fill: none; stroke: var(--color-text-muted); stroke-width: 2; stroke-dasharray: 4 3; }
+.jelveny-pajzs--zarolt .jelveny-pajzs-ikon { stroke: var(--color-text-muted); }
+.jelveny-pajzs--zarolt .jelveny-pajzs-ertek { fill: var(--color-text-muted); }
+
+.jatek-osszegzo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.jatek-stat {
+  display: flex; flex-direction: column; gap: 0.15rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 0.85rem 1rem;
+}
+.jatek-stat-cimke { font-size: 0.8rem; color: var(--color-text-muted); }
+.jatek-stat-ertek { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
+.jatek-stat--sorozat .jatek-stat-ertek svg { color: var(--lime-text); }
+.is-minusz { color: var(--color-danger); }
+/* világos módban a #C15B4A fehéren csak 4,3:1 — szövegként egy árnyalattal sötétebb */
+html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
+
+.jelveny-racs { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: 0.5rem; }
+.jelveny-elem {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  padding: 0.6rem 0.35rem 0.55rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.jelveny-elem:hover { background-color: var(--color-bg-alt); }
+.jelveny-elem.is-active { background-color: var(--color-bg-alt); border-color: var(--color-border); }
+.jelveny-elem:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.jelveny-elem.is-uj { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
+.jelveny-elem-cim { font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
+.jelveny-elem-sub { font-size: 0.72rem; color: var(--color-text-muted); }
+.jelveny-elem.is-uj .jelveny-elem-sub { color: var(--lime-text); font-weight: 700; }
+.jelveny-elem-halad { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; width: 100%; }
+.jelveny-elem-halad-sav { display: block; width: 70%; height: 4px; border-radius: var(--radius-pill); background-color: var(--color-bg-alt); overflow: hidden; }
+.jelveny-elem-halad-sav > span { display: block; height: 100%; border-radius: inherit; background-color: var(--color-primary); }
+.jelveny-reszlet { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--color-border); }
+
+.jatek-napok, .jatek-rekordok { list-style: none; padding: 0; margin: 0; }
+.jatek-napok li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.5rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid var(--color-border); }
+.jatek-napok li:last-child, .jatek-rekordok li:last-child { border-bottom: none; }
+.jatek-napok-nap { font-weight: 600; }
+.jatek-napok-reszlet { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-size: 0.78rem; color: var(--color-text-muted); }
+.jatek-napok-reszlet .is-minusz { color: var(--color-danger); }
+/* világos módban a #C15B4A fehéren csak 4,3:1 — szövegként egy árnyalattal sötétebb */
+html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
+.jatek-napok-reszlet .is-bonusz { color: var(--color-primary); font-weight: 600; }
+.jatek-napok-osszes { font-family: var(--font-heading); font-weight: 700; }
+.jatek-rekordok li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--color-border); font-size: 0.9rem; }
+
+/* verseny */
+.verseny-dobogo { display: flex; align-items: flex-end; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
+.verseny-dobogo-hely { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; flex: 1 1 0; max-width: 10rem; min-width: 0; }
+.verseny-dobogo-nev { font-weight: 600; font-size: 0.85rem; text-align: center; overflow-wrap: anywhere; }
+.verseny-dobogo-pont { font-size: 0.78rem; color: var(--color-text-muted); }
+.verseny-dobogo-oszlop {
+  display: flex; align-items: flex-start; justify-content: center;
+  width: 100%; margin-top: 0.25rem; padding-top: 0.4rem;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem;
+  background-color: var(--color-bg-alt); color: var(--color-text);
+}
+.verseny-dobogo-hely--1 .verseny-dobogo-oszlop { height: 6rem; background-color: var(--lime); color: var(--navy); }
+.verseny-dobogo-hely--2 .verseny-dobogo-oszlop { height: 4.5rem; }
+.verseny-dobogo-hely--3 .verseny-dobogo-oszlop { height: 3.25rem; }
+.verseny-dobogo-hely.is-sajat .verseny-dobogo-nev { color: var(--color-primary); }
+.verseny-sajat-hely { text-align: center; }
+.verseny-rekord-cim { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: 0.4rem; }
+.verseny-lista { list-style: none; padding: 0; margin: 0; }
+.verseny-sor { display: grid; grid-template-columns: 2rem 1fr auto; gap: 0.5rem; padding: 0.3rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.88rem; }
+.verseny-sor.is-sajat { background-color: rgba(var(--color-primary-rgb), 0.14); font-weight: 700; }
+.verseny-hely { color: var(--color-text-muted); }
+.verseny-sor.is-sajat .verseny-hely { color: var(--color-text); }
+.verseny-nev { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verseny-te { color: var(--color-primary); font-weight: 600; }
+.verseny-kihagyas { text-align: center; color: var(--color-text-muted); line-height: 1; }
+
+/* új jelvény ünneplése: felugrik középen, 1 mp, majd berepül a menübe */
+.jelveny-unneples {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  background-color: rgba(26, 38, 52, 0.55);
+  cursor: pointer;
+  transition: background-color 0.65s ease;
+}
+.jelveny-unneples--repul { background-color: rgba(26, 38, 52, 0); pointer-events: none; }
+.jelveny-unneples-tartalom { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.jelveny-unneples--be .jelveny-unneples-tartalom { animation: jelveny-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.jelveny-unneples-pajzs { transition: transform 0.65s cubic-bezier(0.55, 0, 0.35, 1), opacity 0.65s ease; transform-origin: center; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.3)); }
+.jelveny-unneples-szoveg {
+  background-color: var(--color-surface); color: var(--color-text);
+  border-radius: var(--radius-card); padding: 0.85rem 1.25rem; max-width: 22rem;
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.jelveny-unneples--repul .jelveny-unneples-szoveg { opacity: 0; transform: translateY(0.5rem); }
+.jelveny-unneples-gratula { font-size: 0.85rem; color: var(--color-primary); font-weight: 700; }
+.jelveny-unneples-cim { font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
+.jelveny-unneples-leiras { font-size: 0.88rem; color: var(--color-text-muted); margin-top: 0.2rem; }
+@keyframes jelveny-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jelveny-unneples--be .jelveny-unneples-tartalom { animation: none; }
+  .jelveny-unneples-pajzs { transition: opacity 0.3s ease; }
+}
+
+/* a mobil menü-gombon is jelezzük az új jelvényt */
+.app-topbar-menu-btn { position: relative; }
+.app-topbar-menu-dot {
+  position: absolute; top: 0.35rem; right: 0.45rem;
+  width: 0.65rem; height: 0.65rem; border-radius: 50%;
+  background-color: var(--lime);
+  box-shadow: 0 0 0 2px var(--color-bg);
+}
+
+@media (max-width: 575.98px) {
+  .jatek-stat { padding: 0.65rem 0.55rem; }
+  .jatek-stat-ertek { font-size: 1.25rem; white-space: nowrap; gap: 0.2rem; }
+  .jatek-stat-ertek svg { width: 18px; height: 18px; }
+  .jelveny-racs { grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); }
+}
