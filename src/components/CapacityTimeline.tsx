@@ -7,6 +7,8 @@ import { formatShortDate, type CapacityRow } from '../lib/capacity'
 // lezárt ügyfelek sávja szürke. A sávon kis pöttyök jelölik a megtörtént
 // vagy lefoglalt alkalmakat. Függőleges piros vonal: a mai nap.
 //
+// Marci 3. köre: a heti függőleges rácsvonalak helyett havi vonalak, a "ma"
+// címke feljebb, hogy ne érjen bele a hónap feliratába.
 // Marci 2. köre (ugyanaznap): kevesebb látható adat (a név alatti dátumok,
 // a csúszás-jelölés, az alkalom-számok és a vetített alkalmak eltűntek — a
 // részletek a sávra/névre mutatva, buboréksúgóban láthatók), szorosabb
@@ -19,7 +21,7 @@ import { formatShortDate, type CapacityRow } from '../lib/capacity'
 
 const DAY_PX = 4 // 28 px / hét
 const ROW_H = 28
-const HEAD_H = 36
+const HEAD_H = 42
 const SCROLLBAR_ALLOWANCE = 14
 const MONTH_ABBR = ['jan', 'febr', 'márc', 'ápr', 'máj', 'jún', 'júl', 'aug', 'szept', 'okt', 'nov', 'dec']
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -136,6 +138,9 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
                   <span className="cap-name">{r.client.name}</span>
                 </div>
                 <div className="cap-track" style={{ width: trackWidth }} title={title}>
+                  {months.map((m) => (
+                    <span key={m.left} className="cap-month-line" style={{ left: m.left }} aria-hidden="true" />
+                  ))}
                   <div className="cap-bar cap-bar--active" style={{ left, width: activeW }} />
                   <div className="cap-bar cap-bar--follow" style={{ left: left + activeW, width: followW }} />
                   {r.sessions

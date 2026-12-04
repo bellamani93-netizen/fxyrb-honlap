@@ -2427,3 +2427,21 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
 - A kapacitás-fülön ő került felülre lime aktív sávval, alatta Kovács Gábor és Péter türkiz utánkövetéssel. Kollé Gábornál „aktív: 1, szabad hely: 7” jelent meg, Nagy Rékánál és Tóth Bencénél „még nincs befizetett ügyfele.”
 - 768px-en világos és sötét módban, valamint mobilon (375×812) is rendben; a „ma” címke már nem fedi a hónap feliratát.
 - Konzolhiba nincs, `npm run build` hibamentes.
+
+**3. kör (ugyanaznap), Marci kérésére:** „kellenek a demó ügyfelek. Hetente nem kell függőleges sáv, elég havonta. A "Ma" felirat legyen kicsit feljebb, ne lógjon bele a hónapba”
+- **Demóügyfelek vissza:** a 23 kapacitás-demóügyfél visszakerült (`initialClients.ts`, `capacityDemoClients`), a mai naphoz viszonyított dátumokkal.
+  - Kollé Gábor: 6 aktív, 1 utánkövetés, 2 lezárt.
+  - Nagy Réka: 6 aktív, 1 utánkövetés, 1 lezárt.
+  - Tóth Bence: 3 aktív, 2 utánkövetés, 1 lezárt.
+  - Nagy Réka demó-kapacitása újra 6, így nála látszik a betelt állapot. A többi GYT alapértéke továbbra is 8.
+- **Rácsvonalak:** a heti függőleges vonalak helyett csak a hónapok elején fut végig egy vékony vonal (`.cap-month-line`).
+- **„ma” címke:** a fejléc 42 px magas lett, a címke a fejléc tetejére került, így a hónapfelirat fölött marad, nem lóg bele.
+
+**Tesztelve böngészőben:**
+- GYT ügyfeleim → párhuzamos kapacitás, 768px, világos mód: felül a 6 aktív ügyfél, alattuk az utánkövetés és a lezártak. A rácsvonalak havonta futnak, a „ma” címke alja 9 px-re van a hónapfelirattól.
+- SALES → párhuzamos kapacitás, 768px, sötét mód:
+  - Kollé Gábor: „aktív: 6, szabad hely: 2”.
+  - Nagy Réka: „betelt · 2026.12.08.-tól szabadul hely”.
+  - Tóth Bence: „aktív: 3, szabad hely: 5”.
+- Mobilon (375×812) a „ma” címke és a hónapfelirat nem fedi egymást, és nincs vízszintes túlcsordulás.
+- `npm run build` hibamentes.

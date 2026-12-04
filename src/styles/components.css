@@ -4400,9 +4400,15 @@ input::placeholder {
 .cap-track {
   position: relative;
   flex: 0 0 auto;
-  /* heti rácsvonalak — a tartomány hétfőn kezdődik, így a vonalak a hetek elejére esnek */
-  background-image: linear-gradient(to right, var(--color-border) 1px, transparent 1px);
-  background-size: 28px 100%;
+}
+/* havi függőleges rácsvonal (a hónap első napjánál) — Marci kérésére heti helyett havi */
+.cap-month-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-border);
+  pointer-events: none;
 }
 .cap-head {
   position: sticky;
@@ -4412,11 +4418,10 @@ input::placeholder {
 }
 .cap-head .cap-name-cell,
 .cap-head .cap-track { background-color: var(--color-bg-alt); }
-.cap-head .cap-track { background-image: none; }
 .cap-corner { z-index: 4; }
 .cap-month {
   position: absolute;
-  bottom: 0.4rem;
+  bottom: 0.3rem;
   padding-left: 0.3rem;
   border-left: 1px solid var(--color-text-muted);
   font-size: 0.68rem;
@@ -4427,7 +4432,7 @@ input::placeholder {
 }
 .cap-today-label {
   position: absolute;
-  top: 0.3rem;
+  top: 0.15rem;
   transform: translateX(-50%);
   padding: 0 0.4rem;
   border-radius: var(--radius-pill);
