@@ -2506,3 +2506,16 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
   - a többi sor háttere átlátszó maradt.
 - Sötét módban a Molnár Kata sorára mutatva a menta tint halványan, de jól láthatóan kiemeli a sort.
 - `npm run build` hibamentes.
+
+**8. kör (ugyanaznap), Marci kérésére:** „legyen az a szabály, hogy legalább 10 sort mindig mutasson a kapacitás, és ha ennél több az aktív, akkor annyit, hogy csak az aktívak legyenek benne”
+- **A doboz magassága:** legalább 10 sort mutat görgetés nélkül (ha van ennyi ügyfél; ha kevesebb, mindet). Ha 10-nél több az aktív ügyfél, a doboz pontosan az utolsó aktív sorig ér, így csak az aktívak férnek bele.
+  - Eddig a szabály „az utolsó aktív sorig, legalább 2 sor” volt.
+- **A fél sor:** a 10 soros esetben, ha van még sor, alul továbbra is egy fél sor jelzi, hogy lefelé görgethető. Ha 10-nél több az aktív ügyfél, ez a fél sor elmarad, hogy ne lógjon be nem aktív ügyfél.
+- Új állandó: `MIN_VISIBLE_ROWS = 10` (`CapacityTimeline.tsx`).
+
+**Tesztelve böngészőben:**
+- SALES → párhuzamos kapacitás, asztali nézet:
+  - Kollé Gábornál 11 sor van: 10 látszik, alatta fél sor, a doboz görgethető.
+  - Nagy Rékánál (8 sor) és Tóth Bencénél (6 sor) minden sor görgetés nélkül látszik.
+- A „10-nél több aktív” esetet a demóadatokban egyik GYT sem éri el (legfeljebb 6 aktív ügyfél van), ezt az ágat a kód alapján ellenőriztem.
+- `npm run build` hibamentes.

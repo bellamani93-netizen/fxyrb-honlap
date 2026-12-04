@@ -19,13 +19,15 @@ import { formatShortDate, type CapacityRow } from '../lib/capacity'
 // Marci 2. köre: kevesebb látható adat, szorosabb sorok, és felül a
 // legfrissebb (legkésőbb kezdett) ügyfelek.
 //
-// A doboz magassága pontosan annyi, hogy az aktív ügyfelek görgetés nélkül
-// elférjenek; a többi sor a dobozon belül lefelé görgetve érhető el (ezt az
-// alsó, félig látszó sor jelzi).
+// A doboz legalább 10 sort mutat; ha több az aktív ügyfél, annyit, hogy
+// pontosan az aktívak férjenek bele. A többi sor a dobozon belül lefelé
+// görgetve érhető el.
 
 /** ennél sűrűbbre nem nyomjuk össze az idővonalat (px / nap) — alatta vízszintes görgetés */
 const MIN_DAY_PX = 1.15
 const ROW_H = 28
+/** ennyi sort mindig mutat a doboz görgetés nélkül (ha van ennyi ügyfél) */
+const MIN_VISIBLE_ROWS = 10
 const HEAD_H = 42
 const SCROLLBAR_ALLOWANCE = 14
 /** ha egy hónap ennél keskenyebb (px), a januári címke csak az évszámot mutatja */
@@ -174,15 +176,19 @@ export default function CapacityTimeline({ rows, today, emptyText = 'még nincs 
   }
 
   // a legfrissebbek vannak felül, ezért az aktívak jellemzően az első sorok;
-  // a doboz az utolsó aktív sorig mindent görgetés nélkül mutat (legalább 2 sort)
+  // Marci 8. köre: a doboz legalább 10 sort mutat görgetés nélkül; ha ennél
+  // több az aktív ügyfél, akkor pontosan az utolsó aktív sorig (csak az
+  // aktívak férnek bele). A 10 soros esetben alul fél sor jelzi, hogy van még.
   let lastActive = -1
   rows.forEach((r, i) => {
     if (r.status === 'aktiv') lastActive = i
   })
-  const visibleRows = Math.min(rows.length, Math.max(lastActive + 1, 2))
+  const activeRows = lastActive + 1
+  const visibleRows = Math.min(rows.length, Math.max(activeRows, MIN_VISIBLE_ROWS))
   const hasMore = rows.length > visibleRows
+  const peek = hasMore && activeRows <= MIN_VISIBLE_ROWS ? ROW_H / 2 : 0
   const scrollsX = trackWidth > availW + 1
-  const maxHeight = HEAD_H + visibleRows * ROW_H + (hasMore ? ROW_H / 2 : 0) + (scrollsX ? SCROLLBAR_ALLOWANCE : 2)
+  const maxHeight = HEAD_H + visibleRows * ROW_H + peek + (scrollsX ? SCROLLBAR_ALLOWANCE : 2)
 
   function togglePopover(id: string, btn: HTMLElement) {
     if (popoverId === id) {
