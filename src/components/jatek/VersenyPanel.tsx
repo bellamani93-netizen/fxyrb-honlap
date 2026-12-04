@@ -91,7 +91,7 @@ function Csatlakozas({ alapNev, onKesz, megse }: { alapNev: string; onKesz: (aln
             className={`form-control ${hiba ? 'is-invalid' : ''}`}
             value={alnev}
             maxLength={20}
-            placeholder="pl. Gerincőr"
+            placeholder="SziaUram!"
             onChange={(e) => {
               setAlnev(e.target.value)
               setHiba('')

@@ -2752,3 +2752,11 @@ Marci kérése: „a king nap: kell hozzá, hogy aznap 1 edzés is legyen legal�
   - a hero pajzs világos és sötét módban is jól olvasható.
 - **Verseny telefonon (375×812):** a „leghosszabb hero-sorozat” lista megjelenik, a saját sor kiemelve, nincs vízszintes túlcsordulás.
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.04. — Játék: új álnév-placeholder a versenyben
+
+Marci kérése: „versenynél az álnév placeholder legyen: SziaUram!”
+
+- A verseny fül álnév-mezőjének helyőrzője „pl. Gerincőr” helyett „SziaUram!”. Ugyanez látszik az álnév módosításakor is, ha a mezőt kiürítik.
+
+**Tesztelve böngészőben:** Péterként az eredményeim → verseny fülön az üres álnév-mezőben „SziaUram!” látszik. `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
