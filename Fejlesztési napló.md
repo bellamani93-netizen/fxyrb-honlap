@@ -2519,3 +2519,66 @@ Marci új funkciót kért: a gyógytornászok ügyfeleit egy idővonalon, sávok
   - Nagy Rékánál (8 sor) és Tóth Bencénél (6 sor) minden sor görgetés nélkül látszik.
 - A „10-nél több aktív” esetet a demóadatokban egyik GYT sem éri el (legfeljebb 6 aktív ügyfél van), ezt az ágat a kód alapján ellenőriztem.
 - `npm run build` hibamentes.
+
+## 2026.12.04. — Saját időpontfoglaló a Calendly helyett
+
+**Marci kérése:** „Most kimegyünk a főoldalra, és tervezünk egy új időpontfoglaló UI designt, a mostani Calendly helyett. Nézd meg az éles felületen: fixyourback.hu/idopontfoglalo Itt van beágyazva a Calendly modulja. Ugyanilyen kinézetet szeretnék, csak saját színekkel. A logika is ugyanez legyen: először időpont kiválasztása, utána adatok (email, telszám kötelező, plusz 10 előszűrő kérdés megválaszolása, majd küldés). Belülről ez egy sales-hez kötött funkció: a sales be tudja állítani a kérdéseket (szabad beviteli mező, vagy több opcióból választós), be tudja állítani, hogy milyen idősávokban legyen szabad időpont, hogy folyamatosan nyíljanak meg újak, hogy hány nappal "lát előre" a naptár és mi az a legrövidebb idő, ami még foglalható (pl máról holnapra igen, de mostantól két órányira nem).”
+
+**Egyeztetés (Marci döntései):**
+- A beállítások új SALES-menüpontba kerülnek („időpontfoglaló”).
+- A szabad idősávok heti ismétlődő sávok, a sávból óránként nyílik időpont.
+- A név, az e-mail és a telefonszám is kötelező.
+- Kérdéstípusok: szabad szöveg vagy több opcióból egyet választós; legfeljebb 10 kérdés. Induláskor az éles Calendly 9 kérdése töltődik be.
+
+**Az éles Calendly felépítése (megnézve, foglalás nélkül):**
+- Bal oldalt a konzultáció adatai, középen a havi naptár, a foglalható napok halvány körrel.
+- Napra kattintva jobbra megjelennek az időpontok; egy időpontra kattintva mellette a „Next” gomb.
+- Ezután az űrlap: név, e-mail, telefon (+36) és 9 kérdés (7 szöveges, 2 választós).
+
+**Mi változott:**
+- **Nyilvános foglaló (`BookingWidget.tsx`, az /idopontfoglalas oldalon a Calendly-helyőrző helyett):**
+  - Ugyanaz a felépítés saját színekkel. A foglalható nap halvány teal kör, a kiválasztott nap teli teal kör, a mai nap alatt kis pötty.
+  - Az időpontok pirula alakú gombok; a kiválasztott időpont kettéválik: szürke időpont + teal „tovább”.
+  - 2. lépés:
+    - a bal oszlop tetején vissza-gomb jelenik meg, alatta a kiválasztott időpont (pl. „14:20–15:05, 2026. december 8., kedd”);
+    - az űrlap mezői: vezetéknév, keresztnév, e-mail, telefonszám (mind kötelező), a SALES által beállított kérdések, valamint egy kötelező hozzájárulás az egészségügyi válaszok kezeléséhez (az Adatkezelési tájékoztató 4.8. pontjára mutat).
+  - Ellenőrzés küldéskor:
+    - hiányzó vagy hibás mezőnél piros jelzés és szöveg, a fókusz az első hibás mezőre ugrik;
+    - a foglaló újra ellenőrzi, hogy az időpont még szabad-e; ha közben betelt, visszavisz a naptárhoz, a kitöltött adatok megmaradnak.
+  - 3. lépés: lime pipás visszaigazolás az időponttal.
+  - Telefonon az oszlopok egymás alá kerülnek. Nap kiválasztásakor a foglaló odagörget az időpontokhoz, ha azok nem látszanak.
+- **A foglalás útja:** a beküldött foglalás a SALES „hívásaim” listájába kerül „új” jelzéssel, a válaszokkal együtt (ugyanott, ahol eddig a Calendly-válaszok látszottak).
+- **Kínálatból kieső időpontok:** a már meglévő hívással átfedő (45 percen belül kezdődő) időpont nem foglalható.
+- **SALES → időpontfoglaló (új menüpont, `SalesIdopontfoglalo.tsx`):**
+  - **idősávok** fül:
+    - előrelátás napban (alapból 14) és legrövidebb foglalható idő órában (alapból 12);
+    - összesítő: „most N szabad időpont foglalható…”;
+    - heti sávok naponként: kis címkék „14:20–17:20 · 3 időpont”, ×-szel törölhetők, „+ sáv” gombbal adhatók hozzá. 45 percnél rövidebb sáv nem vehető fel.
+    - kivételnapok dátumválasztóval.
+  - Alapértelmezett sávok: hétfő–szerda 14:20–17:20 (az éles Calendly 14:20 / 15:20 / 16:20-as időpontjai), csütörtök 09:00–12:00.
+  - **kérdések** fül:
+    - kérdésenként szöveg, típus (szabad szöveg / választós), kötelező-e, sorrend (↑ ↓), törlés megerősítéssel;
+    - választósnál a lehetőségek listája, „+ lehetőség” gombbal bővíthető;
+    - figyelmeztetés üres kérdésnél, illetve ha kettőnél kevesebb a kitöltött lehetőség. Ezek nem jelennek meg a foglalóban.
+    - Az „+ új kérdés” gomb 10 kérdésnél letiltódik.
+  - Minden módosítás azonnal érvényes (localStorage, `BookingContext.tsx`), a nyilvános foglaló azonnal követi.
+- **Logika:** `src/lib/booking.ts`. A hívás 45 perces, egy sávon belül óránként nyílik időpont, amíg a hívás belefér.
+- **Calendly-hivatkozások a felületen:**
+  - a sütisáv és a beállításai már nem említik a Calendlyt (első féltől származó foglalóhoz nem kell hozzájárulás);
+  - a „hívásaim” leírása és a hívás-popup „foglaláskori válaszok” címe Calendly nélkül szerepel.
+- **Nem változott:** az Adatkezelési tájékoztató és a Cookie-tájékoztató szövege. Élesítés előtt ezekből ki kell venni a Calendlyt mint adatfeldolgozót.
+
+**Tesztelve böngészőben:**
+- Nyilvános foglaló, 1280 px, világos mód:
+  - december 7–10. és 14–17. foglalható;
+  - kedd (8.) → 14:20 / 15:20 / 16:20, a 14:20 kettéválik „tovább” gombbal;
+  - üres beküldésnél 13 hibás mező, a fókusz a vezetéknévre ugrott;
+  - kitalált tesztadatokkal (helyi prototípusban) a beküldés után visszaigazolás jelent meg.
+- SALES → hívásaim → naptár: a tesztfoglalás kedd 14:20-nál megjelent, az „új” számláló 3-ra nőtt. A foglalóban ez az időpont és a hétfői, egy meglévő 14:00-s hívással átfedő 14:20 is eltűnt.
+- SALES → időpontfoglaló:
+  - péntekre 09:00–09:30 sáv: „a sáv legalább 45 perces legyen”; 09:00–11:00 → „2 időpont”, az összesítő 22-ről 26-ra nőtt;
+  - december 9. kivételnapként → 23; a 10. kérdés felvétele után a gomb letiltódott (10/10);
+  - a 10. kérdést választósra állítva a nyilvános űrlapon is megjelent.
+- 100 órás legrövidebb foglalható idővel (péntek 13:46-kor) a hétfő és a kedd kiesett, visszaállítva újra megjelentek.
+- Telefonon (375×812), sötét módban: az oszlopok egymás alatt, a „tovább” gomb és az űrlap rendben, nincs vízszintes túlcsordulás; a SALES-oldal is rendben.
+- `npm run build` hibamentes. A tesztbeállításokat a böngészőből töröltem.

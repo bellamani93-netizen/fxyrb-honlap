@@ -198,7 +198,7 @@ export default function SalesHivasaim() {
         </div>
 
         <p className="mb-4" style={{ color: 'var(--color-text-muted)' }}>
-          a Calendly-foglalásokból érkező sales-hívások — a gyógytornászhoz rendeléshez a "hozzárendelések" oldal "adatok importálása" gombjával hozhatod be egy hívás adatait.
+          az időpontfoglalón keresztül érkező sales-hívások — a gyógytornászhoz rendeléshez a "hozzárendelések" oldal "adatok importálása" gombjával hozhatod be egy hívás adatait.
         </p>
 
         {view === 'mai' && (

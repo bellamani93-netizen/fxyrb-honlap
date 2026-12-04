@@ -20,7 +20,7 @@ A FixYourBack felület (UI-terv / prototípus) összes felhasználói szerepkör
 | **Látogató** (nincs fiók) | Bárki, aki a nyilvános oldalt nézi | nincs | – (főoldal) |
 | **ÜF – ügyfél** | A programban részt vevő ügyfél | teszt-fiók: `peldabela@peldabela.hu`; vagy **regisztráció** (csak ÜF regisztrálhat) | `/checklist`; ha még nem töltötte ki az állapotfelmérőt, automatikusan az **állapotfelmérőre** kerül |
 | **GYT – gyógytornász** | A saját ügyfeleivel dolgozó kolléga | teszt-fiók: `kollega@kollega.hu` (Kollé Gábor) | `/gyt/ugyfelek` |
-| **SALES – értékesítő** | A Calendly-foglalásokat kezeli, az ügyfelet GYT-hez rendeli | teszt-fiók: `ertekes@ertekes.hu` (Értékes Eszter) | `/sales/hivasaim` |
+| **SALES – értékesítő** | Az időpontfoglalón érkező foglalásokat kezeli, beállítja a foglalót, az ügyfelet GYT-hez rendeli | teszt-fiók: `ertekes@ertekes.hu` (Értékes Eszter) | `/sales/hivasaim` |
 | **ADMIN – adminisztrátor** | Mindent lát, tartalmat és munkatársakat kezel | teszt-fiók: `admin@admin.hu` (Admin Anna) | `/admin/munkatarsak` |
 
 Megjegyzések:
@@ -39,7 +39,7 @@ Fejléc: főoldal · mélyedukáció · gyorsítósáv · időpontfoglalás · b
 | **Főoldal** | hero, kinek segítünk, hogyan segítünk (3 lépés), visszajelzések (Google-értékelés carousel), hírlevél-feliratkozás | |
 | **Mélyedukáció** (blog) + cikk | az admin által felvett bejegyzések listája, cikk-oldal | tartalom: admin → blog |
 | **Gyorsítósáv** | belépés nélkül elérhető, **e-mailes regisztrációval** indul; videók sorban, mindig csak az aktuális látszik; tudáscheck → komment → következő videó; visszaszámláló és ajándék; befejezés után gratuláló oldal (`/gyorsitosav/kesz`) | beállítások: admin → gyorsítósáv; a haladás böngészőben tárolt, **nem azonos az ÜF-fiókkal** |
-| **Időpontfoglalás** | leírás, bemutatkozás, videós és Google-értékelés carousel, Calendly-beágyazás (helyőrző) | **nincs feltételhez kötve** (a gyorsítósáv nem előfeltétele) |
+| **Időpontfoglalás** | leírás, bemutatkozás, videós és Google-értékelés carousel, **saját időpontfoglaló** (2026.12.04-től a Calendly helyett: nap + időpont kiválasztása, majd név, e-mail, telefon, előszűrő kérdések, hozzájárulás, küldés) | **nincs feltételhez kötve** (a gyorsítósáv nem előfeltétele) |
 | **Belépés / regisztráció** | belépés a teszt-fiókokkal, ÜF regisztráció | |
 | **ÁSZF, Adatvédelmi tájékoztató, cookie** | helyőrző oldalak ("hamarosan elérhető") | a végleges szöveg még hiányzik |
 
@@ -150,17 +150,19 @@ Az állapotfelmérő után az eredménylap tetején sárga sáv, a menüben sár
 
 ### 5.1 Menüsor
 
-1. **hívásaim** (pötty: új, még el nem bírált Calendly-foglalások száma)
+1. **hívásaim** (pötty: új, még el nem bírált foglalások száma)
 2. **hozzárendelések**
 3. **üzenetek**
+4. **időpontfoglaló**
 
 ### 5.2 Menüpontonként
 
 | Menüpont | Mit lát / mit tehet |
 |---|---|
-| **hívásaim** | A Calendly-ből érkező hívások naptára és listája; kimenetel jelölése, hívás szerkesztése/elutasítása. |
+| **hívásaim** | Az időpontfoglalón érkező hívások naptára és listája (a foglaláskori válaszokkal); kimenetel jelölése, hívás szerkesztése/elutasítása. |
 | **hozzárendelések** | Ügyfél felvétele (név, e-mail, telefon), **ügyfél–GYT hozzárendelés**, az 1. konzultáció időpontjának lefoglalása a GYT naptárában, **befizetve** jelölés; az összes GYT naptárának áttekintése; **párhuzamos kapacitás** fül: GYT-nként idővonal, a kapacitás (párhuzamos aktív ügyfelek száma) beállítása, a szabad helyek száma, betelt állapotban a következő felszabaduló hely. |
 | **üzenetek** | Az elutasító üzenet-sablonok szerkesztése (a hívás elutasításakor az ügyfélnek menő automata üzenet). |
+| **időpontfoglaló** | A nyilvános időpontfoglaló beállításai. **idősávok** fül: előrelátás (hány napra előre foglalható), legrövidebb foglalható idő (órában), heti ismétlődő szabad sávok (a sávon belül óránként nyílik egy 45 perces időpont), kivételnapok. **kérdések** fül: legfeljebb 10 előszűrő kérdés (szabad szöveg vagy több opcióból egyet választós), kérdésenként kötelező-e, sorrend. |
 
 ### 5.3 Kapcsolatok
 

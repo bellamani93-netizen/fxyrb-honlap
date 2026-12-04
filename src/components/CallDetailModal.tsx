@@ -169,7 +169,7 @@ export default function CallDetailModal({ call, onClose, onSetOutcome, onReject,
                SalesHivasaim.tsx handleCreateCall, nincs Calendly-adat). */}
             {call.answers && call.answers.length > 0 && (
               <div className="mb-3">
-                <h3 className="h6 mb-2" style={{ fontSize: '0.9rem' }}>Calendly-válaszok</h3>
+                <h3 className="h6 mb-2" style={{ fontSize: '0.9rem' }}>foglaláskori válaszok</h3>
                 <div className="d-flex flex-column gap-2">
                   {call.answers.map((qa, i) => (
                     <div key={i}>

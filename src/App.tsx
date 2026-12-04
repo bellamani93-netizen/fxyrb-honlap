@@ -51,6 +51,8 @@ import GytOktatoanyag from './pages/GytOktatoanyag'
 import GytUtankoveses from './pages/GytUtankoveses'
 import Utankoveses from './pages/Utankoveses'
 import { UtankovetesProvider } from './context/UtankovetesContext'
+import { BookingProvider } from './context/BookingContext'
+import SalesIdopontfoglalo from './pages/SalesIdopontfoglalo'
 import { LOGGED_IN_GYT_ID } from './data/colleagues'
 import { LOGGED_IN_UF_ID, getSelectedClientId } from './data/initialClients'
 
@@ -92,6 +94,8 @@ function buildSalesNavItems(newCallsCount: number): NavItem[] {
     { to: '/sales/hivasaim', label: 'hívásaim', icon: '/icons/ikon_naptar.svg', badge: newCallsCount || undefined },
     { to: '/sales/hozzarendeles', label: 'hozzárendelések', icon: '/icons/ikon_plusz.svg' },
     { to: '/sales/uzenetek', label: 'üzenetek', icon: '/icons/ikon_csengo.svg' },
+    // saját időpontfoglaló beállításai (2026.12.04., Marci kérésére — a Calendly helyett)
+    { to: '/sales/idopontfoglalo', label: 'időpontfoglaló', icon: '/icons/ikon_beallitasok.svg' },
   ]
 }
 
@@ -122,6 +126,9 @@ export default function App() {
            szüksége van a `salesCalls`-ra — ugyanaz a minta, mint a GYT
            "ügyfeleim" pöttyénél a ClientsProvider esetében. */}
         <SalesDataProvider>
+          {/* a saját időpontfoglaló beállításai: a SALES oldala írja, a
+             nyilvános /idopontfoglalas oldal olvassa (2026.12.04.) */}
+          <BookingProvider>
           <BlogProvider>
             <MaterialsProvider>
               <OktatoanyagProvider>
@@ -137,6 +144,7 @@ export default function App() {
               </OktatoanyagProvider>
             </MaterialsProvider>
           </BlogProvider>
+          </BookingProvider>
         </SalesDataProvider>
       </CalendarProvider>
     </ClientsProvider>
@@ -298,6 +306,7 @@ function AppRoutes() {
         <Route path="/sales/hivasaim" element={<SalesHivasaim />} />
         <Route path="/sales/hozzarendeles" element={<SalesHozzarendeles />} />
         <Route path="/sales/uzenetek" element={<SalesUzenetek />} />
+        <Route path="/sales/idopontfoglalo" element={<SalesIdopontfoglalo />} />
       </Route>
       </Route>
       <Route element={<RoleGate role="admin" />}>

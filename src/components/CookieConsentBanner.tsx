@@ -4,7 +4,7 @@ import ToggleSwitch from './ToggleSwitch'
 import { getCookieConsent, onOpenCookieSettings, setCookieConsent, useCookieConsent } from '../lib/legal'
 
 // Sütisáv (Eht. 155. § (4)) — a működéshez szükséges tárolókhoz nem kell
-// hozzájárulás; a harmadik féltől beágyazott tartalmak (Calendly, YouTube)
+// hozzájárulás; a harmadik féltől beágyazott tartalmak (YouTube; a Calendly 2026.12.04. óta nincs, saját foglaló váltotta)
 // és a lejátszásmérés (Mux) csak hozzájárulás után töltődnek be.
 // A „csak a szükségesek" és az „elfogadom mindet" egyenrangú gomb.
 export default function CookieConsentBanner() {
@@ -35,9 +35,8 @@ export default function CookieConsentBanner() {
       <div className="container">
         <h2 id="cookie-banner-title" className="h6 mb-2">sütik a honlapon</h2>
         <p className="small mb-3">
-          A belépéshez és a honlap működéséhez szükséges sütiket mindig használjuk. A beágyazott időpontfoglalót
-          (Calendly), a videós véleményeket (YouTube) és a videólejátszás mérését csak akkor töltjük be, ha ehhez
-          hozzájárulsz. Részletek: <Link to="/cookie">Cookie-tájékoztató</Link>.
+          A belépéshez és a honlap működéséhez szükséges sütiket mindig használjuk. A videós véleményeket
+          (YouTube) és a videólejátszás mérését csak akkor töltjük be, ha ehhez hozzájárulsz. Részletek: <Link to="/cookie">Cookie-tájékoztató</Link>.
         </p>
 
         {details && (
@@ -52,7 +51,7 @@ export default function CookieConsentBanner() {
             <div className="d-flex align-items-center justify-content-between gap-3 py-2">
               <div>
                 <div className="small fw-bold">beágyazott tartalmak</div>
-                <div className="small cookie-banner-muted">Calendly időpontfoglaló, YouTube-videók</div>
+                <div className="small cookie-banner-muted">YouTube-videók</div>
               </div>
               <ToggleSwitch checked={functional} onChange={setFunctional} label="beágyazott tartalmak" />
             </div>
@@ -80,7 +79,7 @@ export default function CookieConsentBanner() {
   )
 }
 
-/** Hozzájáruláshoz kötött beágyazás helyén megjelenő doboz (YouTube, Calendly). */
+/** Hozzájáruláshoz kötött beágyazás helyén megjelenő doboz (YouTube). */
 export function ConsentPlaceholder({ label, service, onEnable, minHeight }: { label: string; service: string; onEnable: () => void; minHeight?: number }) {
   return (
     <div className="consent-placeholder-fyb" style={{ minHeight }}>

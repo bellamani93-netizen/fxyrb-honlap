@@ -4620,3 +4620,405 @@ html[data-theme='dark'] .cap-legend-swatch--closed { background-color: #4A5D72; 
   width: 4.5rem;
   text-align: center;
 }
+
+/* ==========================================================================
+   Saját időpontfoglaló (2026.12.04., Marci kérésére) — a Calendly-modul
+   felépítése saját színekkel: bal oszlop a konzultáció adatai, középen a
+   havi naptár, jobbra a nap időpontjai; 2. lépés: adatok + kérdések.
+   ========================================================================== */
+.booking-widget {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr);
+  max-width: 62rem;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  scroll-margin-top: 5rem;
+}
+html[data-theme='dark'] .booking-widget { border: 2px solid var(--color-border); }
+
+.booking-info {
+  position: relative;
+  padding: 1.75rem;
+  border-right: 1px solid var(--color-border);
+}
+.booking-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: -0.4rem 0 0.75rem -0.4rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.booking-back:hover { background-color: rgba(var(--color-primary-rgb), 0.08); }
+.booking-host {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+.booking-title {
+  hyphens: manual;
+  margin: 0.25rem 0 1rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+.booking-meta {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+.booking-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.2rem 0;
+}
+.booking-meta-icon {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.1rem;
+  color: var(--color-text-muted);
+}
+.booking-meta--chosen { color: var(--color-primary); }
+.booking-meta--chosen .booking-meta-icon { color: var(--color-primary); }
+.booking-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.booking-muted { color: var(--color-text-muted); }
+
+.booking-main {
+  padding: 1.75rem;
+  min-width: 0;
+}
+.booking-step-title {
+  font-size: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+.booking-notice {
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(var(--color-primary-rgb), 0.1);
+  font-size: 0.9rem;
+}
+
+/* naptár + időpontok egymás mellett */
+.booking-pick {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+.booking-calendar {
+  flex: 1 1 auto;
+  max-width: 24rem;
+  margin: 0 auto;
+}
+.booking-widget.has-times .booking-calendar { margin: 0; }
+.booking-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.booking-month-label {
+  min-width: 9rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.booking-month-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(var(--color-primary-rgb), 0.1);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.booking-month-btn:disabled {
+  background: none;
+  color: var(--color-text-muted);
+  opacity: 0.45;
+  cursor: default;
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem 0.2rem;
+  justify-items: center;
+}
+.booking-weekday {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  padding-bottom: 0.3rem;
+}
+.booking-day {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+.booking-day:disabled { cursor: default; }
+.booking-day.is-available {
+  background-color: rgba(var(--color-primary-rgb), 0.12);
+  color: var(--color-primary);
+  font-weight: 700;
+  opacity: 1;
+  cursor: pointer;
+}
+.booking-day.is-available:hover { background-color: rgba(var(--color-primary-rgb), 0.22); }
+.booking-day.is-selected,
+.booking-day.is-selected:hover {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast, #fff);
+}
+/* a mai nap: kis pötty a szám alatt (mint a Calendlyben) */
+.booking-day.is-today::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.35rem;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.booking-times {
+  flex: 0 0 13rem;
+}
+.booking-times-title {
+  font-size: 0.95rem;
+  margin: 0.35rem 0 1rem;
+}
+.booking-times-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+.booking-time,
+.booking-time-split {
+  height: 2.9rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.booking-time {
+  width: 100%;
+  border: 1.5px solid rgba(var(--color-primary-rgb), 0.55);
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.booking-time:hover { border-color: var(--color-primary); border-width: 2px; }
+.booking-time-split {
+  display: flex;
+  gap: 0.35rem;
+}
+.booking-time-picked,
+.booking-time-next {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+}
+.booking-time-picked {
+  background-color: var(--color-text-muted);
+  color: var(--color-surface);
+}
+.booking-time-next {
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast, #fff);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 2. lépés */
+.booking-form { max-width: 34rem; }
+.booking-form .form-label,
+.booking-form legend.form-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.booking-form fieldset .form-check { margin-bottom: 0.35rem; }
+
+/* 3. lépés */
+.booking-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 20rem;
+}
+.booking-done-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background-color: var(--lime);
+}
+.booking-done-icon .icon-fyb { width: 1.6rem; height: 1.6rem; color: var(--navy); }
+
+/* keskenyebb doboz: a naptár és az időpontok egymás alá kerülnek */
+@media (max-width: 991.98px) {
+  .booking-pick { flex-direction: column; gap: 1.5rem; }
+  .booking-calendar { margin: 0 auto; width: 100%; }
+  .booking-widget.has-times .booking-calendar { margin: 0 auto; }
+  .booking-times { flex: none; width: 100%; max-width: 24rem; margin: 0 auto; }
+  .booking-times-title { text-align: center; }
+  .booking-times-list { max-height: none; overflow: visible; }
+}
+/* telefonon a bal oszlop is felülre kerül */
+@media (max-width: 767.98px) {
+  .booking-widget { grid-template-columns: 1fr; }
+  .booking-info {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.25rem;
+  }
+  .booking-main { padding: 1.25rem; }
+  .booking-title { font-size: 1.2rem; }
+  .booking-day { width: 2.4rem; height: 2.4rem; }
+}
+
+/* SALES "időpontfoglaló" beállítások */
+.plain-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-primary);
+  line-height: 1;
+  cursor: pointer;
+}
+.plain-icon-btn:hover:not(:disabled) { background-color: rgba(var(--color-primary-rgb), 0.08); }
+.plain-icon-btn:disabled { opacity: 0.3; cursor: default; }
+.booking-q-move { font-weight: 700; font-size: 1.05rem; }
+.booking-num-input { width: 5.5rem; text-align: center; }
+.booking-date-input { width: auto; }
+.booking-summary {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(var(--color-primary-rgb), 0.08);
+  font-size: 0.9rem;
+}
+.booking-weekday-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.booking-weekday-name {
+  flex: 0 0 6.5rem;
+  padding-top: 0.3rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.booking-weekday-bands {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.1rem;
+}
+.booking-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.35rem 0.25rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(var(--color-primary-rgb), 0.12);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.booking-chip-sub { font-weight: 500; color: var(--color-text-muted); }
+.booking-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.booking-chip-remove:hover { background-color: rgba(var(--color-primary-rgb), 0.15); color: var(--color-text); }
+.booking-band-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.booking-band-editor input[type='time'] { width: 7rem; }
+@media (max-width: 575.98px) {
+  .booking-weekday-row { flex-direction: column; gap: 0.4rem; }
+  .booking-weekday-name { flex: none; padding-top: 0; }
+}
+.booking-q-card { margin-bottom: 1rem; }
+.booking-q-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.booking-q-num { font-weight: 700; font-size: 1.05rem; }
+.booking-q-type { width: auto; }
+.booking-q-options {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+.booking-q-radio {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+}
