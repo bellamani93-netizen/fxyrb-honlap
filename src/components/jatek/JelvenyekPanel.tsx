@@ -65,7 +65,7 @@ function rovidCim(j: Jelveny): string {
     case 'hero':
       return szam === '1' ? 'hero' : `${szam}× hero`
     case 'king':
-      return szam === '1' ? 'első king' : `${szam}× king`
+      return szam === '1' ? 'king' : `${szam}× king`
     case 'legend':
       return j.koronas ? `legend × ${szam}` : szam === '1' ? 'legend' : `${szam}. legend`
     case 'szint':
