@@ -4,7 +4,8 @@ import { REKORD_NEVEK, type Rekordok } from '../../lib/jatek'
 import JelvenyPajzs from './JelvenyPajzs'
 
 // "verseny" fül (2026.12.04., Marci kérésére): önkéntes részvétel saját
-// álnévvel; heti pontszám (hétfőnként nullázódik), ahol az első 3 látszik
+// álnévvel; heti verseny (hétfőnként újraindul; a cím 2026.12.07-től
+// "heti verseny", Marci kérésére), ahol az első 3 látszik
 // (+ a saját helyezés); örök ranglista rekordonként külön listákkal, amin
 // minden résztvevő szerepel. Csak teljesítmény látszik, tünetadat soha.
 // Átrendezve (2026.12.04., Marci kérésére): minden rekord-kategória külön
@@ -166,9 +167,9 @@ export default function VersenyPanel() {
 
       <div className="card-fyb mb-3">
         <div className="d-flex align-items-baseline justify-content-between gap-2 mb-3">
-          <h2 className="h6 mb-0">heti pontszám</h2>
+          <h2 className="h6 mb-0">heti verseny</h2>
           <span className="small" style={{ color: 'var(--color-text-muted)' }}>
-            hétfőnként nullázódik
+            hétfőnként újraindul
           </span>
         </div>
         <div className="verseny-dobogo" role="list">

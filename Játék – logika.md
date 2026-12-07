@@ -34,7 +34,7 @@ A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyez
 |---|---|---|
 | Mit jutalmaz | a tünetek javulását | a szorgalmat (torna, nem hajolás, kitöltés) |
 | Forma | csak jelvény és ünneplés | pontok és jelvények |
-| Verseny | nincs, ez személyes | van (heti pontszám, örök ranglista) |
+| Verseny | nincs, ez személyes | van (heti verseny, örök ranglista) |
 | Ha a tünet visszajön | a megszerzett jelvény megmarad | – |
 
 Ami nem a tünetekről szól, hanem csak a teljesítményről, az pontot ér. A tünetek javulásáért pont nem jár, így senki sem nyer azzal, ha szépíti a bevallását.
@@ -174,7 +174,7 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
     - lépcsős sorozatból alapból csak a megszerzettek és a következő látszik, a többi a „további jelvények mutatása” gombbal nyitható ki;
     - egy jelvényre kattintva megjelenik a leírása;
     - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.
-  - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), heti dobogó a saját helyezéssel, örök ranglisták a rekordokra. Az örök ranglistán minden kategória külön dobozban van, a dobozon a kategória jelvényével (2026.12.04., Marci). Mindegyik az első 5 nevet mutatja; ha az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és helyezése. A többi név nem látszik, nincs görgetés. Az álnév módosítható, a versenyből ki lehet lépni.
+  - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), „heti verseny” dobogóval és a saját helyezéssel („hétfőnként újraindul”, 2026.12.07., Marci), örök ranglisták a rekordokra. Az örök ranglistán minden kategória külön dobozban van, a dobozon a kategória jelvényével (2026.12.04., Marci). Mindegyik az első 5 nevet mutatja; ha az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és helyezése. A többi név nem látszik, nincs görgetés. Az álnév módosítható, a versenyből ki lehet lépni.
   - **idővonal** (2026.12.07., Marci: „legyen egy idővonal, ahol követni is tudja”):
     - **Fent:** külön csempékben hányadik szint és hét a programból, valamint a legend szintek száma. Alattuk, vonallal elválasztva, „a program haladása” százalékkal és a haladássáv, jelöléssel az együttműködés végénél; a sáv alatt a két szakasz neve (Marci, 2026.12.07.: a számok korábban úgy hatottak, mintha a sáv skálájának feliratai lennének).
     - **Alatta két szakasz:** együttműködés (1–6. szint) és utánkövetés (7–12. szint), a végén a cél. A 13. (extra) szint nem jelenik meg.

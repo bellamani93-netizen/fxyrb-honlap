@@ -20,7 +20,10 @@ const IKON_PATH: Record<JatekIkon, string> = {
   csillag: 'M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z',
   level: 'M5 19.4C4.8 11 9.6 5.6 19.4 4.6 19 13.8 13.6 19.2 5 19.4z M5 19.4l7.4-7.4',
   sulyzo: 'M2.8 10v4 M6 7.6v8.8 M18 7.6v8.8 M21.2 10v4 M6 12h12',
-  lepcso: 'M3.5 20h4.2v-4.2h4.2v-4.2h4.2V7.4h4.4 M15.8 3.6l4.4 3.8-4.4 3.8',
+  // szintlépés: lépcső, fölötte külön, vele párhuzamos nyíl (2026.12.07.,
+  // Marci: "elcsúszott a nyíl, nem jól látszik" — a korábbi nyílhegy
+  // rácsúszott a lépcső tetejére)
+  lepcso: 'M3 20.5h5v-5h5v-5h5v-5h3 M3 13 9.5 6.5 M5.9 6.5h3.6v3.6',
   het: 'M4 5.6h16v14.6H4z M4 9.8h16 M8.2 3v4.6 M15.8 3v4.6 M8.8 15l2.2 2.2 4.4-4.4',
   javulas: 'M3 6.6l6.2 6.2 3.8-3.8 8 8 M15 17h6v-6',
   villam: 'M13.4 2.6 5.2 13.8h6.2l-1 7.6 8.4-11.2h-6.2z',

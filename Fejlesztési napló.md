@@ -2939,3 +2939,13 @@ Marci kérése: „az idővonalon sem kell a 13. szint. Az utánkövetés a 7. s
 - Dokumentáció: `Játék – logika.md` (0. és 7.1).
 
 **Tesztelve böngészőben:** Péterként (13 szintes sorrend) az idővonalon az együttműködés az 1–6., az utánkövetés a 7–12. szintet mutatja, utána a cél; 13. szint nincs. A fejlécben a három szám külön csempében van, alattuk „a program haladása 6%”, a sáv, és alatta „együttműködés” / „utánkövetés” a megfelelő rész alatt. Világos módban asztalon, sötét módban mobilon (375×812) is rendben: mobilon a két sorba törő „legend szint” felirat mellett a számok egy vonalban maradnak. Az aktuális betöltésben nincs konzolhiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Szintlépés ikon és a heti verseny felirata
+
+Marci kérése: „a szintlépés ikonját pontosítsd, elcsúszott a nyíl, nem jól látszik. A verseny: heti pontszám helyett írd ezt: Heti verseny   hétfőnként újraindul.”
+
+- **Szintlépés ikon** (`lepcso`, `JelvenyPajzs.tsx`): a korábbi nyílhegy rácsúszott a lépcső legfelső fokára. Az új ikonon háromfokú lépcső van, fölötte külön, a lépcsővel párhuzamos, felfelé mutató nyíl.
+- **Verseny:** a dobogós kártya címe „heti verseny” (kisbetűvel, a felületi feliratok szabálya szerint), mellette „hétfőnként újraindul” (a korábbi „heti pontszám” és „hétfőnként nullázódik” helyett). A „legjobb heti pontszám” rekord neve nem változott.
+- Dokumentáció: `Játék – logika.md` (az 1. pont táblázata és a verseny fül leírása).
+
+**Tesztelve böngészőben:** a „2. szint” jelvény zárolt és megszerzett pajzson, 150 px-es (ünneplés) és 56 px-es (jelvénytár) méretben is: a nyíl és a lépcső jól elkülönül. A verseny fülön csatlakozás után a dobogó fölött „heti verseny” és „hétfőnként újraindul” látszik, asztalon világos, mobilon (375×812) sötét módban is. Az aktuális betöltésben nincs konzolhiba, `npm run build` hibamentes, a tesztadatokat (álnév is) töröltem a böngészőből.
