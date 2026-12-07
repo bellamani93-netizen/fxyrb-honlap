@@ -5058,12 +5058,33 @@ html[data-theme='dark'] .cap-today-label { color: var(--navy); }
    meg nem szerzett = szaggatott körvonal, halvány ikon. */
 .jelveny-pajzs { display: block; overflow: visible; flex: 0 0 auto; }
 .jelveny-pajzs-ertek { font-family: var(--font-heading); font-weight: 700; }
-.jelveny-pajzs--teljesitmeny .jelveny-pajzs-alap { fill: var(--lime); }
-.jelveny-pajzs--teljesitmeny .jelveny-pajzs-ikon { stroke: var(--navy); }
-.jelveny-pajzs--teljesitmeny .jelveny-pajzs-ertek { fill: var(--navy); }
-.jelveny-pajzs--tunet .jelveny-pajzs-alap { fill: var(--color-primary); }
-.jelveny-pajzs--tunet .jelveny-pajzs-ikon { stroke: var(--color-primary-contrast); }
-.jelveny-pajzs--tunet .jelveny-pajzs-ertek { fill: var(--color-primary-contrast); }
+/* csiszolt piramis-pajzs és bevésett ikon/felirat (2026.12.07.): lapszínek
+   a fény bal felülről jön; a vájat sötétebb, az éle világosabb */
+.jelveny-pajzs--teljesitmeny {
+  --jp-fel: #F3F9A8; --jp-bal: #E4F06A; --jp-jobb: #8E9B16;
+  --jp-kozep-fel: #D7E834; --jp-kozep-bal: #DFED55; --jp-kozep-jobb: #BCCB27;
+  --jp-vajat: #464E07; --jp-el: #F8FBD2;
+}
+.jelveny-pajzs--tunet {
+  --jp-fel: #7FCFCF; --jp-bal: #3AA9A9; --jp-jobb: #005050;
+  --jp-kozep-fel: #1A9090; --jp-kozep-bal: #269A9A; --jp-kozep-jobb: #0A7474;
+  --jp-vajat: #001818; --jp-el: #A2E2E2;
+}
+html[data-theme='dark'] .jelveny-pajzs--tunet {
+  --jp-fel: #B4EEE2; --jp-bal: #84DFCD; --jp-jobb: #2B8F7C;
+  --jp-kozep-fel: #5FD3BC; --jp-kozep-bal: #72DAC5; --jp-kozep-jobb: #45B9A2;
+  --jp-vajat: #10403A; --jp-el: #D6F7F0;
+}
+.jp-fel { fill: var(--jp-fel); }
+.jp-bal { fill: var(--jp-bal); }
+.jp-jobb { fill: var(--jp-jobb); }
+.jp-kozep-fel { fill: var(--jp-kozep-fel); }
+.jp-kozep-bal { fill: var(--jp-kozep-bal); }
+.jp-kozep-jobb { fill: var(--jp-kozep-jobb); }
+.jelveny-pajzs--teljesitmeny .jelveny-pajzs-ikon, .jelveny-pajzs--tunet .jelveny-pajzs-ikon { stroke: var(--jp-vajat); }
+.jelveny-pajzs--teljesitmeny .jelveny-pajzs-ertek, .jelveny-pajzs--tunet .jelveny-pajzs-ertek { fill: var(--jp-vajat); }
+.jelveny-pajzs .jelveny-pajzs-ikon.is-el { stroke: var(--jp-el); }
+.jelveny-pajzs .jelveny-pajzs-ertek.is-el { fill: var(--jp-el); }
 .jelveny-pajzs--zarolt .jelveny-pajzs-keret { fill: none; stroke: var(--color-text-muted); stroke-width: 2; stroke-dasharray: 4 3; }
 .jelveny-pajzs--zarolt .jelveny-pajzs-ikon { stroke: var(--color-text-muted); }
 .jelveny-pajzs--zarolt .jelveny-pajzs-ertek { fill: var(--color-text-muted); }

@@ -165,10 +165,12 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 
 - **Címerpajzs alakú** (Marci döntése): klasszikus pajzs, egyenes tetővel és csúcsos aljjal. A csúcsjelvények („tünetem elmúlt”, 168 napos sorozat, „minden szint legend”, „program teljesítve”) **koronás, bástyás tetejű** pajzsot kapnak.
 - A pajzson felül az ikon (a jelvény fajtája), alatta a lépcső (pl. „7”, „king”, „−50%”).
-- **Színek:**
-  - teljesítmény: lime pajzs navy ikonnal;
-  - tünet: türkiz pajzs (világos módban teal és fehér, sötétben menta és navy);
-  - még meg nem szerzett: szaggatott körvonal, halvány ikon.
+- **Térhatás: csiszolt piramis** (Marci döntése, 2026.12.07.): a megszerzett pajzs lapokra csiszolt. A peremen keskeny ferde keret fut (felül és bal oldalt világos, jobb oldalt sötét), a belső mező pedig három lapból álló alacsony piramis, a csúcsa a pajzs közepén. Fény balról felülről jön.
+- **Bevésett ikon és felirat:** az ikon és a lépcső a pajzs anyagánál sötétebb színű „vájat”. Alattuk jobbra lefelé eltolva egy világos élfény, ettől olyan, mintha bevésték volna.
+- **Színek** (minden lap a pajzs saját színének árnyalata):
+  - teljesítmény: lime pajzs, sötét olívzöld bevésés;
+  - tünet: világos módban teal pajzs, nagyon sötét teal bevésés; sötét módban menta pajzs, sötétzöld bevésés;
+  - még meg nem szerzett: szaggatott körvonal, halvány ikon, lapok és bevésés nélkül.
 - **Ikonok:** ideiglenes, a projekt vonalas ikonjaihoz igazodó rajzok (láng, csillag = hero, korona = king, gyémánt = legend, serleg, levél, súlyzó, lépcső, naptár, lefelé mutató nyíl, villám, óra). Később lecserélhetők.
 
 ### 7.1 Ügyfél (ÜF)

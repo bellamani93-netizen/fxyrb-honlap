@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { JatekIkon, Jelveny } from '../../lib/jatek'
 
 // Címerpajzs alakú jelvény (2026.12.04., Marci kérésére: "címerpajzs alakú
@@ -47,25 +48,71 @@ const PAJZS_KORONAS = 'M4 4H14V10H24V4H40V10H50V4H60V34C60 52 46 64 32 71C18 64 
 const PAJZS_KERET = 'M5 5H59V32C59 51 46 63 32 70C18 63 5 51 5 32Z'
 const PAJZS_KORONAS_KERET = 'M5 5H13V11H25V5H39V11H51V5H59V34C59 51 46 63 32 70C18 63 5 51 5 34Z'
 
+// Csiszolt "piramis" pajzs (2026.12.07., Marci választása a térhatású
+// ötletek közül: "megyünk tovább a piramissal"): körben ferde perem (fent a
+// legvilágosabb, balra világos, jobbra a legsötétebb — a fény bal felülről
+// jön), a belső lap pedig a (32, 30) csúcspontba futó három lapra bomlik.
+// A lapok a sima pajzs (0,8-szoros, belső) geometriájából jönnek; a koronás
+// pajzsot ugyanezek a lapok töltik ki, a pajzs körvonalára vágva.
+const LAP_FEL = 'M4 4H60L54.4 10.4L9.6 10.4Z'
+const LAP_BAL = 'M4 4V32C4 52 18 64 32 71L32 64C20.8 58.4 9.6 48.8 9.6 32.8L9.6 10.4Z'
+const LAP_KOZEP_FEL = 'M9.6 10.4L54.4 10.4L32 30Z'
+const LAP_KOZEP_BAL = 'M9.6 10.4L32 30L32 64C20.8 58.4 9.6 48.8 9.6 32.8Z'
+const LAP_KOZEP_JOBB = 'M54.4 10.4L32 30L32 64C43.2 58.4 54.4 48.8 54.4 32.8Z'
+
 export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: Pick<Jelveny, 'track' | 'ikon' | 'ertek' | 'koronas' | 'cim'>; size?: number; megvan: boolean }) {
   const cls = `jelveny-pajzs jelveny-pajzs--${megvan ? jelveny.track : 'zarolt'}`
+  const vagas = `jp-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   // felirat nélkül (pl. a verseny kategória-dobozain) az ikon a pajzs közepén áll
   const iy = jelveny.ertek ? (jelveny.koronas ? 15 : 12) : 21
   const ty = jelveny.koronas ? 53 : 50
   const fs = jelveny.ertek.length <= 2 ? 15 : jelveny.ertek.length <= 3 ? 13 : 11
+  const korvonal = jelveny.koronas ? PAJZS_KORONAS : PAJZS
+  // bevésés (2026.12.07., Marci: "Az ikonok és feliratok olyanok legyenek,
+  // mintha bevésés lenne a pajzson"): a vájat a pajzsnál sötétebb, alatta
+  // jobbra-lefelé egy vékony világos él — a vájat alsó falán megcsillanó fény
+  const ikon = (el: boolean) => (
+    <g
+      transform={`translate(${19 + (el ? 0.6 : 0)} ${iy + (el ? 0.7 : 0)}) scale(1.0833)`}
+      className={`jelveny-pajzs-ikon${el ? ' is-el' : ''}`}
+      fill="none"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={IKON_PATH[jelveny.ikon]} />
+    </g>
+  )
+  const felirat = (el: boolean) => (
+    <text x={32 + (el ? 0.6 : 0)} y={ty + (el ? 0.7 : 0)} textAnchor="middle" className={`jelveny-pajzs-ertek${el ? ' is-el' : ''}`} fontSize={fs}>
+      {jelveny.ertek}
+    </text>
+  )
   return (
     <svg className={cls} width={size} height={(size * 74) / 64} viewBox="0 0 64 74" role="img" aria-label={jelveny.cim}>
       {megvan ? (
-        <path className="jelveny-pajzs-alap" d={jelveny.koronas ? PAJZS_KORONAS : PAJZS} />
+        <>
+          <defs>
+            <clipPath id={vagas}>
+              <path d={korvonal} />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${vagas})`}>
+            <path className="jp-jobb" d={korvonal} />
+            <path className="jp-fel" d={LAP_FEL} />
+            <path className="jp-bal" d={LAP_BAL} />
+            <path className="jp-kozep-fel" d={LAP_KOZEP_FEL} />
+            <path className="jp-kozep-bal" d={LAP_KOZEP_BAL} />
+            <path className="jp-kozep-jobb" d={LAP_KOZEP_JOBB} />
+          </g>
+          {ikon(true)}
+          {felirat(true)}
+        </>
       ) : (
         <path className="jelveny-pajzs-keret" d={jelveny.koronas ? PAJZS_KORONAS_KERET : PAJZS_KERET} />
       )}
-      <g transform={`translate(19 ${iy}) scale(1.0833)`} className="jelveny-pajzs-ikon" fill="none" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
-        <path d={IKON_PATH[jelveny.ikon]} />
-      </g>
-      <text x="32" y={ty} textAnchor="middle" className="jelveny-pajzs-ertek" fontSize={fs}>
-        {jelveny.ertek}
-      </text>
+      {ikon(false)}
+      {felirat(false)}
     </svg>
   )
 }

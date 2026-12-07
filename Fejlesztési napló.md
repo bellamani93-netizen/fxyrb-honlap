@@ -3094,3 +3094,21 @@ Marci kérése: „az ikonon módosíts a keljfeljancsi dőljön 30 fokban jobbr
 - Ügyfél-nézetben (tesztadatokkal) és GYT-ként Rácz Gergelynél is: kattintásra „1. keljfeljancsi — Keljfeljancsi-díj: … Ez is a játék része! — megszerezve: 2026.12.04.” jelenik meg.
 - GYT-ként a 3 napos sorozat jelvényénél továbbra is csak a dátum látszik.
 - Mobilon (375×812) sötét módban is rendben. `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Jelvények: csiszolt piramis-pajzs, bevésett ikon és felirat
+
+Marci kérése (a jelvények térbeliségéről kért 3×5 design-ötlet után): „megyünk tovább a piramissal. Az ikonok és feliratok olyanok legyenek, mintha bevésés leenne a pajzson”
+
+- **Pajzs** (`JelvenyPajzs.tsx`): a megszerzett jelvény lapokra csiszolt.
+  - A peremen keskeny ferde keret: felül és bal oldalt világos, jobb oldalt sötét lap.
+  - A belső mező három lapból álló alacsony piramis, a csúcsa a pajzs közepén. A lapok a pajzs körvonalára vannak vágva, így a koronás (bástyás) pajzsnál is pontosan illeszkednek.
+- **Bevésés:** az ikon és a felirat kétszer rajzolódik ki. Alul egy világos élfény jobbra lefelé eltolva, fölötte a sötét vájat. Ettől olyan, mintha belevésték volna a pajzsba.
+- **Színek** (`components.css`, pajzsonként CSS-változók): lime, teal (világos mód) és menta (sötét mód) árnyalatok lapszínekkel, vájat- és élfényszínnel. A teal lapokat az első próba után világosabbra vettem, mert a sötét vájat a sötét tealen alig látszott.
+- A még meg nem szerzett jelvény nem változott (szaggatott körvonal, halvány ikon).
+- Dokumentáció: `Játék – logika.md` (7.0).
+
+**Tesztelve böngészőben:**
+- Nagy méretben (150 és 250 px) lime, koronás, teal és felirat nélküli (verseny) pajzson, valamint zárolt pajzson is. A lapok és a bevésés jól látszanak, a koronás pajzs bástyái tiszták.
+- Ügyfélként (tesztadatokkal) a jelvényeim fülön a sorokban (48 px) és a kattintásra nyíló részletben is olvasható. Mobilon (375×812) sötét módban is rendben.
+- GYT-ként Rácz Gergelynél a tünet-pajzsok (intenzitás, időtartam, keljfeljancsi) világos módban asztali nézetben, sötét módban mobilon is jól olvashatók.
+- `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
