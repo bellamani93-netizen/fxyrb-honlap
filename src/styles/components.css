@@ -5169,7 +5169,7 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 .jelveny-unneples-pajzs { transition: transform 0.65s cubic-bezier(0.55, 0, 0.35, 1), opacity 0.65s ease; transform-origin: center; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.3)); }
 .jelveny-unneples-szoveg {
   background-color: var(--color-surface); color: var(--color-text);
-  border-radius: var(--radius-card); padding: 0.85rem 1.25rem; max-width: 22rem;
+  border-radius: var(--radius-card); padding: 0.85rem 1.25rem; max-width: 26rem;
   box-shadow: var(--shadow-card);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
@@ -5177,6 +5177,16 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 .jelveny-unneples-gratula { font-size: 0.85rem; color: var(--color-primary); font-weight: 700; }
 .jelveny-unneples-cim { font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
 .jelveny-unneples-leiras { font-size: 0.88rem; color: var(--color-text-muted); margin-top: 0.2rem; }
+/* szintlépés / program vége: gratuláló üzenet és összegzés (2026.12.07.) */
+.jelveny-unneples-uzenet { font-size: 0.92rem; line-height: 1.5; margin: 0.4rem 0 0; color: var(--color-text); }
+.jelveny-unneples-osszegzes { margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid var(--color-border); text-align: left; }
+.jelveny-unneples-osszegzes-cim { font-size: 0.78rem; font-weight: 700; color: var(--color-text-muted); margin-bottom: 0.35rem; text-align: center; }
+.jelveny-unneples-osszegzes dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; margin: 0; }
+.jelveny-unneples-osszegzes dl > div { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; }
+.jelveny-unneples-osszegzes dt { font-weight: 400; color: var(--color-text-muted); }
+.jelveny-unneples-osszegzes dd { margin: 0; font-weight: 700; }
+@media (max-width: 420px) { .jelveny-unneples-osszegzes dl { grid-template-columns: 1fr; } }
+
 /* több jelvény egyszerre: egymás mellett, a legértékesebb középen, nagyobban */
 .jelveny-unneples-fejlec { padding: 0.6rem 1.25rem; }
 .jelveny-unneples-sor {
@@ -5219,4 +5229,61 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
   .jatek-stat-ertek { font-size: 1.25rem; white-space: nowrap; gap: 0.2rem; }
   .jatek-stat-ertek svg { width: 18px; height: 18px; }
   .jelveny-racs { grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); }
+}
+
+/* ===== játék: idővonal (2026.12.07., Marci kérésére) ===== */
+.idovonal-osszegzo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0.85rem 0; }
+.idovonal-osszegzo > div { display: flex; flex-direction: column; gap: 0.1rem; }
+.idovonal-nagy { font-family: var(--font-heading); font-weight: 700; font-size: 1.45rem; line-height: 1.2; }
+.idovonal-halad { position: relative; height: 0.5rem; border-radius: 999px; background-color: var(--color-border); overflow: visible; }
+.idovonal-halad > span { display: block; height: 100%; border-radius: inherit; background-color: var(--color-primary); }
+.idovonal-halad--program { height: 0.65rem; }
+.idovonal-halad--program > i { position: absolute; top: -0.25rem; bottom: -0.25rem; width: 2px; background-color: var(--color-text-muted); transform: translateX(-1px); }
+.idovonal-szakasz-fej { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.85rem; }
+
+.idovonal { list-style: none; margin: 0; padding: 0; }
+.idovonal-elem { position: relative; display: grid; grid-template-columns: 2rem 1fr; gap: 0.85rem; padding-bottom: 1.1rem; }
+.idovonal-elem:last-child { padding-bottom: 0; }
+/* függőleges vonal a jelek között */
+.idovonal-elem::before { content: ''; position: absolute; left: calc(1rem - 1px); top: 2rem; bottom: 0; width: 2px; background-color: var(--color-border); }
+.idovonal-elem:last-child::before { display: none; }
+.idovonal-elem.is-kesz::before { background-color: var(--color-primary); }
+.idovonal-jel {
+  position: relative; z-index: 1;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem;
+  border: 2px dashed var(--color-border); color: var(--color-text-muted); background-color: var(--color-surface);
+}
+.idovonal-elem.is-kesz .idovonal-jel { border: 0; background-color: var(--color-primary); color: var(--color-primary-contrast); }
+.idovonal-elem.is-aktualis .idovonal-jel { border: 0; background-color: var(--lime); color: var(--navy); box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb), 0.18); }
+.idovonal-cel.is-jovo .idovonal-jel { border-style: solid; }
+.idovonal-cel.is-kesz .idovonal-jel { border: 0; background-color: var(--lime); color: var(--navy); }
+.idovonal-tartalom { min-width: 0; padding-top: 0.2rem; }
+.idovonal-fej { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; }
+.idovonal-cim { font-size: 0.98rem; font-weight: 700; margin: 0; }
+.idovonal-elem.is-jovo .idovonal-cim { color: var(--color-text-muted); }
+.idovonal-gyakorlat { font-weight: 400; color: var(--color-text-muted); }
+.idovonal-legend {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px;
+  background-color: var(--lime); color: var(--navy);
+}
+.idovonal-most { font-size: 0.75rem; font-weight: 700; color: var(--color-primary); }
+.idovonal-datum { font-size: 0.82rem; color: var(--color-text-muted); margin-top: 0.1rem; }
+.idovonal-elem.is-aktualis .idovonal-halad { margin: 0.55rem 0 0.4rem; max-width: 22rem; }
+.idovonal-szamok { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.84rem; }
+.idovonal-legend-esely { display: flex; align-items: flex-start; gap: 0.35rem; font-size: 0.84rem; margin: 0.45rem 0 0; color: var(--color-text-muted); }
+.idovonal-legend-esely svg { flex: 0 0 auto; margin-top: 0.15rem; color: var(--color-primary); }
+.idovonal-uzenet { margin-top: 0.4rem; font-size: 0.84rem; }
+.idovonal-uzenet summary { cursor: pointer; color: var(--color-primary); font-weight: 600; width: fit-content; }
+.idovonal-uzenet p, .idovonal-uzenet-szoveg { margin: 0.35rem 0 0; padding: 0.55rem 0.75rem; border-left: 3px solid var(--lime); background-color: rgba(var(--color-primary-rgb), 0.06); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.86rem; }
+@media (max-width: 575.98px) {
+  .idovonal-nagy { font-size: 1.2rem; }
+  .idovonal-szamok { gap: 0.15rem 0.75rem; }
+}
+
+/* eredményeim fülei (4 fül, 2026.12.07.): telefonon szűkebb pirulák, hogy egy sorban elférjenek */
+@media (max-width: 575.98px) {
+  .eredmeny-fulek .auth-tab { padding: 0.5rem 0.5rem; font-size: 0.8rem; flex: 1 1 auto; }
 }

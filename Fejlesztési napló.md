@@ -2821,3 +2821,52 @@ Marci kérése: „amikor megkapja a jelvényt, akkor maradjon a képernyőn add
   - Szintlépésnél a „2. szint” 3 mp után is fent volt, a tipp „koppints…”.
   - Esc-re eltűnt, a menü-gombon megjelent a pötty.
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Játék: a 12 szintes program íve (hero → king → legend, szintlépési üzenetek, idővonal)
+
+Marci kérése: „a játék logikát dolgozzuk kicsit át. Az a cél, hogy végig a 12 szinten keresztül, vagyis a 10 hét együttműködés és a 14 hét utánkövetés alatt végig motiváltan tartsuk. 2 hetente van szintlépés. Ezekhez külön lehetne gratuláló üzenet. Még egy jelvénynév eszembe jutott: Legend. Sorba rakva érték szerint növekvő: hero, king, legend. Találjunk ki hozzá logikát.” A javaslatomra adott válaszai: a hero és a king megcserélve; legend = teljes szint (A változat); szint-érem nincs; a gratuláló üzeneteket én írom meg tervezetként; a sorozat-lépcsők a programhoz igazítva, és a szintlépés-pont emelkedik; „és legyen egy idővonal, ahol követni is tudja”.
+
+- **Hero és king csere:**
+  - **hero nap:** 90% fölötti nem hajolás + legalább 1 tünet nélküli edzés, +10;
+  - **king nap:** 95% fölötti nem hajolás + legalább 3 tünet nélküli edzés, +20.
+  - A jelvények, a rekordok és a demó-versenyzők értékei is megcserélve.
+- **Legend szint (új):**
+  - Akkor jár, ha egy szint első 14 napjának mindegyike legalább hero nap. +100 pont.
+  - Szintenként egyszer szerezhető: első legend szint, 2 … legend szint, az utolsó („minden szint legend”) koronás. Ha a szint 14 nap előtt véget ér, az a szint nem lehet legend.
+- **Sorozat-lépcsők:** 3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap. A 168 napos („a teljes program minden napján”) koronás, a 180 és 365 napos megszűnt.
+- **Szintlépés-pont:** 40 + 10 × szint (2. szint 60 … 12. szint 160), a korábbi fix 50 helyett.
+- **Szintlépési üzenetek** (új `src/data/szintUzenetek.ts`, tervezet Marci javítására):
+  - minden szintre saját üzenet, kiemelt a 6. (önálló folytatás), az utolsó előtti és az utolsó szint;
+  - plusz záróüzenet a program végén.
+- **Szintlépés ünneplése:** a szint jelvénye alatt a gratuláló üzenet és „a(z) N. szinted számokban” (edzésnap, tünet nélküli edzés, átlagos nem hajolás, pont).
+- **Program teljesítve (új, koronás):** az utolsó szint 14. napjának kitöltésekor jár, záróüzenettel és a program összesítésével.
+- **Idővonal (új fül az eredményeim oldalon):**
+  - fent: szint, hét és legend-szám, valamint a program haladássávja, rajta jelölve az együttműködés vége;
+  - alatta az együttműködés és az utánkövetés szakasza, a szintek sorban, a végén a cél;
+  - lezárt szintnél számok és legend-jelölés;
+  - aktuális szintnél a napok, a pontok és a legend-esély;
+  - jövőbeli szintnél a várható dátum;
+  - az elért szinteknél a szintlépési üzenet visszaolvasható.
+- Telefonon az eredményeim 4 füle szűkebb pirulákkal egy sorban elfér.
+- A szintek száma ügyfélfüggő (12 vagy 13, a tornaszint-sorrend szerint). Az idővonal és az üzenetek ehhez igazodnak, Péternél 13. Ez nyitott kérdésként bekerült a `Játék – logika.md`-be.
+- A visszalépés („előző szint”) utáni magasabb szintek nem számítanak megszerzett szintlépésnek.
+- Dokumentáció: `Játék – logika.md` (új 0. pont: a program íve; 4.2, 4.4, 5.1, 6.2, 7.0, 7.1, 8.) és `Fiókok és hozzáférések.md` (eredményeim).
+
+**Tesztelve böngészőben:**
+- **Számítás (közvetlenül a logikán):**
+  - 92% + 1 tünet nélküli edzés: hero (+10); 97% + 3: king (+20).
+  - Szintlépés-pont 60 / 70 / 160.
+  - 14 hero nappal az 1. szint legend lett a 14. napon (+100, a 14 napos sorozat bónuszával együtt 128).
+  - A 2. szint egyetlen nem-hero nap miatt nem lett legend.
+  - A 3. szint esélye 3/14.
+  - A „program teljesítve” csak az utolsó szint 14. napjának kitöltésekor jár.
+  - Visszalépés után a magasabb szint nem számít.
+- **Péterként, asztali nézet, világos mód:**
+  - **Idővonal:** 1/13 szint, 2/26 hét, az 1. szint „most itt tartasz”, 10. nap a 14-ből, és „ezen a szinten már nem lesz legend” (a demóban nem minden nap hero nap).
+  - **Szintlépés:** a „2. szint” jelvény alatt a gratuláló üzenet és az 1. szint számai (edzésnap 8/9, 3 tünet nélküli edzés, 55%, 7 pont). Az összegző doboz a teszt után szélesebb lett, hogy a címkék ne törjenek.
+  - **Az idővonalon utána:** az 1. szint lezárva, pipával és számokkal; a 2. szint aktuális, kinyitható szintlépési üzenettel.
+- **Telefonon (375×812), sötét mód:**
+  - Első körben a 4 fül nem fért el, javítva.
+  - Utána a fülek, az idővonal és a szintlépés ünneplése is jól olvasható, nincs vízszintes túlcsordulás.
+- **Jelvényeim fül:** megjelenik az „első hero nap”, az „első king nap”, az „első legend szint” (0/14) és a „program teljesítve”.
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

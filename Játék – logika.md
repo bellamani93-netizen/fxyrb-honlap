@@ -3,11 +3,26 @@
 **Munkanév:** játék
 **Cél:** az ügyfelek jutalmazása minden elért mérföldkő után, Strava-szerűen: bármilyen kis előrelépés is jelvényt ér.
 **Egyeztetve:** Marcival, 2026.12.04.
-**Állapot:** a logika és a UI-terv lezárva; a prototípusban elkészült (2026.12.04.).
+**Állapot:** a logika és a UI-terv lezárva; a prototípusban elkészült (2026.12.04.). Átdolgozva a 12 szintes program ívéhez (2026.12.07.): hero → king → legend, szintlépési üzenetek, idővonal.
 
 A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyeztetett döntések. A tényleges számok a kipróbálás után hangolhatók.
 
 ---
+
+## 0. A program íve (2026.12.07.)
+
+**Cél (Marci):** „végig a 12 szinten keresztül, vagyis a 10 hét együttműködés és a 14 hét utánkövetés alatt végig motiváltan tartsuk.”
+
+- **12 szint, szintenként 2 hét, összesen 24 hét.** Az 1–5. szint a 10 hetes együttműködés (konzultációkkal), a 6. szinttől a 14 hetes utánkövetés (önállóan).
+- A szintek száma a prototípusban ügyfélfüggő: a tornaszint-sorrend szerint 12 vagy 13, térdfájdalomnál kevesebb. Az idővonal és az üzenetek a tényleges szintszámhoz igazodnak.
+- A legnagyobb lemorzsolódási veszély a 6. szinttől van, ezért a jutalmak a vége felé erősödnek:
+  - a szintlépés pontja a szint számával nő;
+  - a legend szint minden szinten újra megszerezhető;
+  - a sorozat csúcsa a teljes program;
+  - a program végén záró jelvény és üzenet jár.
+- **Szintlépés:** minden szintlépéskor saját gratuláló üzenet (tervezet: `src/data/szintUzenetek.ts`, Marci javítja), alatta a most lezárt szint számokban: edzésnapok, tünet nélküli edzések, átlagos nem hajolás, pont.
+  - Kiemelt üzenetek: a 6. szint (önálló folytatás), az utolsó előtti és az utolsó szint, valamint a program vége.
+- **Idővonal:** az eredményeim oldalon külön fül, ahol a program végig követhető (ld. 7.1).
 
 ## 1. Alapelv: két külön pálya
 
@@ -61,10 +76,13 @@ A cél, hogy minél közelebb legyen a 100%-hoz.
 | 70–79% | közepes | +2 |
 | 80–89% | jó | +4 |
 | 90%, vagy 90% fölött, ha aznap nem volt tünet nélküli edzés | nagyon jó | +6 |
-| 91–100% **és** aznap legalább 1 tünet nélküli edzés | **king** | +10 |
-| 96–100% **és** aznap legalább 3 tünet nélküli edzés | **hero** | +20 |
+| 91–100% **és** aznap legalább 1 tünet nélküli edzés | **hero** | +10 |
+| 96–100% **és** aznap legalább 3 tünet nélküli edzés | **king** | +20 |
 
-King és hero nap (2026.12.04., Marci): a king naphoz aznap legalább 1 edzés kell, a hero naphoz legalább 3; mindkettőbe csak a tünet nélküli edzés számít. A hero nap egyben king nap is (a king-sorozatba is beleszámít), de pontot csak egyszer kap: +20.
+**Fokozatok érték szerint növekvő sorrendben: hero → king → legend** (2026.12.07., Marci; a korábbi hero és king definíció megcserélve).
+- A hero és a king **napi** fokozat. Mindkettőbe csak a tünet nélküli edzés számít.
+- A king nap egyben hero nap is, és a hero-sorozatba is beleszámít, de pontot csak egyszer kap: +20.
+- A **legend** egy teljes **szintre** szól (ld. 4.4 és 5.1).
 
 ### 4.3 Kitöltés
 
@@ -72,8 +90,9 @@ A checklist kitöltése +2 pontot ér.
 
 ### 4.4 Bónuszok
 
-- **Sorozat-mérföldkő** (3 / 7 / 14 / 21 / 30 / 60 / 90 / 180 / 365 nap): jelvény és egyszeri bónuszpont, amely a sorozat hosszával nő.
-- **Szintlépés** (a GYT léptet): jelvény és bónuszpont.
+- **Sorozat-mérföldkő** (3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap; a 168 = a teljes program, 2026.12.07.): jelvény és egyszeri bónuszpont, a napok kétszerese.
+- **Szintlépés** (2 hetente): jelvény, gratuláló üzenet és **a szint számával növekvő** bónuszpont, 40 + 10 × szint. Így a 2. szint 60, a 3. szint 70 … a 12. szint 160 pontot ér (2026.12.07.; korábban fix +50).
+- **Legend szint:** +100 pont (2026.12.07.).
 
 ### 4.5 Negatív pont
 
@@ -84,9 +103,15 @@ A checklist kitöltése +2 pontot ér.
 ### 5.1 Teljesítmény-jelvények
 
 - **Edzés:** első edzés; első nap 2× tünet nélkül; első nap 3× tünet nélkül.
-- **Sorozat:** 3 / 7 / 14 / 21 / 30 / 60 / 90 / 180 / 365 nap.
-- **King:** első king nap; 7 king nap egymás után.
+- **Sorozat:** 3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap; a 168 napos „a teljes program minden napján” koronás.
 - **Hero:** első hero nap; 7 hero nap egymás után.
+- **King:** első king nap; 7 king nap egymás után.
+- **Legend szint** (2026.12.07.):
+  - **Feltétel:** egy teljes szint (a szint első 14 napja) minden napja legalább hero nap.
+  - Kitöltetlen nap nem számít hero napnak. Ha az ügyfél 14 nap előtt lép tovább, az a szint nem lehet legend.
+  - Szintenként egyszer szerezhető: első legend szint, 2, 3 … legend szint. Az utolsó lépcső („minden szint legend”) koronás.
+  - Az aktuális szint legend-esélye az idővonalon látszik.
+- **Program teljesítve** (koronás): az utolsó szint 14. napja is ki van töltve. Záróüzenet jár hozzá a program összesítésével.
 - **Tökéletes hét:** a hét mind a 7 napján volt tünet nélküli edzés, és mind a 7 nap legalább 80% a nem hajolás.
 - **Szintlépés:** minden új tornaszint.
 - **Rekordok:** a 6.2 pont rekord-kategóriái; nem jelvényként, hanem a jelvényeim fülön és az örök ranglistán jelennek meg (ld. 7.1).
@@ -118,8 +143,8 @@ A javulást mindig az utolsó 7 nap átlagával mérjük az első checklist-naph
 - leghosszabb edzés-sorozat (nap);
 - legjobb heti pontszám;
 - legtöbb tünet nélküli edzés egy napon;
-- leghosszabb king-sorozat (nap);
 - leghosszabb hero-sorozat (nap);
+- leghosszabb king-sorozat (nap);
 - összes gyűjtött pont.
 
 A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
@@ -128,17 +153,17 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 
 ### 7.0 Jelvény
 
-- **Címerpajzs alakú** (Marci döntése): klasszikus pajzs, egyenes tetővel és csúcsos aljjal. A csúcsjelvények (365 napos sorozat, „tünetem elmúlt”) **koronás, bástyás tetejű** pajzsot kapnak.
+- **Címerpajzs alakú** (Marci döntése): klasszikus pajzs, egyenes tetővel és csúcsos aljjal. A csúcsjelvények („tünetem elmúlt”, 168 napos sorozat, „minden szint legend”, „program teljesítve”) **koronás, bástyás tetejű** pajzsot kapnak.
 - A pajzson felül az ikon (a jelvény fajtája), alatta a lépcső (pl. „7”, „king”, „−50%”).
 - **Színek:**
   - teljesítmény: lime pajzs navy ikonnal;
   - tünet: türkiz pajzs (világos módban teal és fehér, sötétben menta és navy);
   - még meg nem szerzett: szaggatott körvonal, halvány ikon.
-- **Ikonok:** ideiglenes, a projekt vonalas ikonjaihoz igazodó rajzok (láng, korona, levél, súlyzó, lépcső, naptár, lefelé mutató nyíl, villám, óra). Később lecserélhetők.
+- **Ikonok:** ideiglenes, a projekt vonalas ikonjaihoz igazodó rajzok (láng, csillag = hero, korona = king, gyémánt = legend, serleg, levél, súlyzó, lépcső, naptár, lefelé mutató nyíl, villám, óra). Később lecserélhetők.
 
 ### 7.1 Ügyfél (ÜF)
 
-- Az **eredményeim** oldalon **három fül** van: **állapotfelmérő** (a korábbi eredménylap, változatlanul), **jelvényeim** és **verseny**.
+- Az **eredményeim** oldalon **négy fül** van: **állapotfelmérő** (a korábbi eredménylap, változatlanul), **jelvényeim**, **idővonal** (2026.12.07.) és **verseny**.
   - **jelvényeim:**
     - fent a heti pont, az összes pont és a futó sorozat;
     - a jelvénytár két kártyán (teljesítmény, tünetek), a megszerzettek színesen, dátummal, a többi haladásjelzővel (pl. „6/7”, „55%/75%”);
@@ -146,12 +171,22 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
     - egy jelvényre kattintva megjelenik a leírása;
     - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.
   - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), heti dobogó a saját helyezéssel, örök ranglisták a rekordokra. Az örök ranglistán minden kategória külön dobozban van, a dobozon a kategória jelvényével (2026.12.04., Marci). Mindegyik az első 5 nevet mutatja; ha az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és helyezése. A többi név nem látszik, nincs görgetés. Az álnév módosítható, a versenyből ki lehet lépni.
+  - **idővonal** (2026.12.07., Marci: „legyen egy idővonal, ahol követni is tudja”):
+    - **Fent:** hányadik szint és hét a programból, a legend szintek száma, és a program haladássávja jelöléssel az együttműködés végénél.
+    - **Alatta két szakasz:** együttműködés (1–5. szint) és utánkövetés (6. szinttől), a végén a cél.
+    - **Lezárt szint:** pipa, dátumok, edzésnapok, tünet nélküli edzések, átlagos nem hajolás, pont, jelvények és a legend-jelölés.
+    - **Aktuális szint:** „most itt tartasz”, a szint napjai haladássávval, edzésnap, pont és a legend-esély (pl. „5/14 hero nap”, vagy hogy ezen a szinten már nem lesz legend).
+    - **Jövőbeli szint:** csak a várható időpont, a gyakorlatot nem árulja el előre.
+    - A szintlépéskor kapott üzenet minden elért szintnél visszaolvasható.
   - A **rekordokért nincs külön jelvény**: a rekordok a jelvényeim fülön és az örök ranglistán látszanak, így nem ugrik fel minden új csúcsnál újabb jelvény.
 - **Új jelvény:**
   - a checklist mentése után a képernyő közepén ugrik fel, erősen elsötétített háttér előtt, és **addig marad, amíg az ügyfél rá vagy mellé nem kattint** (Enter / szóköz / Esc is jó); utána összezsugorodva „berepül” az eredményeim menüpontba (2026.12.04., Marci: az eredeti 1 mp-es automatikus továbblépés helyett);
   - a menüponton egy kis jelzőpötty marad, amíg az ügyfél meg nem nézi;
   - ha egy mentéssel több jelvény jön, **egyszerre, egymás mellett** jelennek meg (2026.12.04., Marci): a legértékesebb középen, kicsit nagyobban, a többi értékesség szerint csökkenő sorrendben, felváltva jobbra-balra. Ilyenkor csak a címek látszanak, a leírás a jelvényeim fülön olvasható. Mind együtt repülnek a menübe.
-  - Értékesség: koronás jelvény > teljesítmény-jelvény > tünet-jelvény; egy csoporton belül a nehezebben elérhető előbb (pl. hero > king > 7 napos sorozat > 3× egy nap > 2× egy nap; tünetmentes 14 nap > intenzitás −50% > 1. tünetmentes nap).
+  - Értékesség: koronás jelvény > teljesítmény-jelvény > tünet-jelvény. Egy csoporton belül a nehezebben elérhető kerül előbbre, például:
+    - legend > king > hero > 7 napos sorozat > 3× egy nap > 2× egy nap;
+    - tünetmentes 14 nap > intenzitás −50% > 1. tünetmentes nap.
+  - **Szintlépésnél** a jelvény alatt a gratuláló üzenet és a lezárt szint összegzése jelenik meg; **a program végén** a záróüzenet és a teljes program összegzése.
 
 - Telefonon, ahol az oldalmenü rejtve van, az új jelvény a menü-gombba repül, és azon marad a pötty.
 
@@ -162,5 +197,7 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 
 ## 8. Még nyitott
 
+- A szintlépési üzenetek szövege (tervezet, Marci javítja: `src/data/szintUzenetek.ts`).
+- 12 vagy 13 szint: a specifikáció 12 szintet (24 hetet) ír, a tornaszint-sorrend ügyféltől függően 12 vagy 13 szintes; az idővonal most a tényleges sorrend hosszát követi (Péternél 13).
 - A pontszámok végleges hangolása a kipróbálás után.
 - Végleges jelvény-ikonok (ha Marci sajátot ad).

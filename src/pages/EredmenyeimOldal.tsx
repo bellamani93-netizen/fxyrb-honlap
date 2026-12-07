@@ -3,20 +3,23 @@ import { useSearchParams } from 'react-router-dom'
 import Eredmenyeim from './Eredmenyeim'
 import JelvenyekPanel from '../components/jatek/JelvenyekPanel'
 import VersenyPanel from '../components/jatek/VersenyPanel'
+import IdovonalPanel from '../components/jatek/IdovonalPanel'
 import { useJatek } from '../context/JatekContext'
 
 // Az ÜF "eredményeim" oldala fülekkel (2026.12.04., Marci kérésére: a játék
 // "az eredményeim oldal része legyen", fülekre bontva):
 // 1. állapotfelmérő — a korábbi eredménylap, változatlanul;
 // 2. jelvényeim — pontok, jelvények, heti pontok, rekordok;
-// 3. verseny — önkéntes, álnévvel.
+// 3. idővonal — a program 12 szintje (2026.12.07., Marci kérésére);
+// 4. verseny — önkéntes, álnévvel.
 // A fül az URL-ben (?ful=…) van, így a menüpont új jelvénynél egyenesen a
 // jelvényeim fülre visz, és a vissza-gomb is a megfelelő fülre lép.
 
-type Ful = 'allapot' | 'jelvenyek' | 'verseny'
+type Ful = 'allapot' | 'jelvenyek' | 'idovonal' | 'verseny'
 const FULEK: { kulcs: Ful; cim: string }[] = [
   { kulcs: 'allapot', cim: 'állapotfelmérő' },
   { kulcs: 'jelvenyek', cim: 'jelvényeim' },
+  { kulcs: 'idovonal', cim: 'idővonal' },
   { kulcs: 'verseny', cim: 'verseny' },
 ]
 
@@ -61,7 +64,7 @@ export default function EredmenyeimOldal() {
     <section className="py-3 py-lg-3">
       <div className="container-fluid eredmeny-page-container">
         {fulSor}
-        {ful === 'jelvenyek' ? <JelvenyekFul /> : <VersenyPanel />}
+        {ful === 'jelvenyek' ? <JelvenyekFul /> : ful === 'idovonal' ? <IdovonalPanel /> : <VersenyPanel />}
       </div>
     </section>
   )

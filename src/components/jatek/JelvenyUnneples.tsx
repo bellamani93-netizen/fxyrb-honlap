@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useJatek } from '../../context/JatekContext'
-import { jelvenyErtek, type Jelveny } from '../../lib/jatek'
+import { jelvenyErtek, type Jelveny, type SzintAllapot } from '../../lib/jatek'
+import { programVegeUzenet, szintlepesUzenet } from '../../data/szintUzenetek'
 import JelvenyPajzs from './JelvenyPajzs'
 
 // Új jelvény ünneplése (2026.12.04., Marci kérésére): "az épp elért jelvény
@@ -23,6 +24,11 @@ import JelvenyPajzs from './JelvenyPajzs'
 // az 1 mp-es automatikus továbblépés megszűnt; kattintásra/koppintásra
 // (bárhová), vagy Enter / szóköz / Esc billentyűre repül a menübe. A háttér
 // erősebben elsötétül, hogy a jelvények jobban kiváljanak.
+//
+// Szintlépés és program vége (2026.12.07., Marci kérésére): a szintlépés
+// jelvénye mellett saját gratuláló üzenet (data/szintUzenetek.ts) és a most
+// lezárt szint összegzése; a program végén záróüzenet és a teljes program
+// összegzése.
 
 const BE_MS = 350
 const REPUL_MS = 650
@@ -62,8 +68,34 @@ function meretek(db: number) {
   return { ...szamol(0.26, 6), keskeny: true }
 }
 
+/** néhány szám a lezárt szintről / a teljes programról */
+function Osszegzes({ cim, sorok }: { cim: string; sorok: [string, string][] }) {
+  return (
+    <div className="jelveny-unneples-osszegzes">
+      <div className="jelveny-unneples-osszegzes-cim">{cim}</div>
+      <dl>
+        {sorok.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
+function szintSorok(sz: SzintAllapot): [string, string][] {
+  return [
+    ['edzésnap', `${sz.edzesnap}/${sz.nap}`],
+    ['tünet nélküli edzés', String(sz.tisztaEdzes)],
+    ['átlagos nem hajolás', sz.atlagNemHajolas === null ? '–' : `${sz.atlagNemHajolas}%`],
+    ['pont', String(sz.pont)],
+  ]
+}
+
 export default function JelvenyUnneples() {
-  const { unnepelendo, unnepelve } = useJatek()
+  const { unnepelendo, unnepelve, allapot, szintekSzama } = useJatek()
   const csoport = unnepelendo[0]
   const kulcs = csoport?.map((j) => j.id).join('|') ?? ''
   const elemek = useMemo(() => (csoport ? elrendez(csoport) : []), [kulcs]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -130,6 +162,21 @@ export default function JelvenyUnneples() {
   const egy = elemek.length === 1
   const m = meretek(elemek.length)
 
+  // szintlépés: üzenet + az épp lezárt szint összegzése; program vége: záróüzenet + összesítés
+  const egyetlen = egy ? elemek[0].jelveny : null
+  const szintLepes = egyetlen && /^szint-\d+$/.test(egyetlen.id) ? Number(egyetlen.id.slice(6)) : null
+  const lezart = szintLepes ? allapot.szintek.find((sz) => sz.szint === szintLepes - 1) : undefined
+  const programVege = egyetlen?.id === 'program'
+  const uzenet = szintLepes ? szintlepesUzenet(szintLepes, szintekSzama) : programVege ? programVegeUzenet(szintekSzama) : null
+  const programSorok: [string, string][] = programVege
+    ? [
+        ['edzésnap', String(allapot.szintek.reduce((s, sz) => s + sz.edzesnap, 0))],
+        ['legend szint', String(allapot.szintek.filter((sz) => sz.legend).length)],
+        ['jelvény', String(allapot.jelvenyek.filter((j) => j.datum).length)],
+        ['összes pont', String(allapot.osszesPont)],
+      ]
+    : []
+
   return (
     <div
       ref={retegRef}
@@ -151,7 +198,9 @@ export default function JelvenyUnneples() {
             <div className="jelveny-unneples-szoveg">
               <div className="jelveny-unneples-gratula">gratulálunk!</div>
               <div className="jelveny-unneples-cim">{elemek[0].jelveny.cim}</div>
-              <div className="jelveny-unneples-leiras">{elemek[0].jelveny.leiras}</div>
+              {uzenet ? <p className="jelveny-unneples-uzenet">{uzenet}</p> : <div className="jelveny-unneples-leiras">{elemek[0].jelveny.leiras}</div>}
+              {lezart && <Osszegzes cim={`a(z) ${lezart.szint}. szinted számokban`} sorok={szintSorok(lezart)} />}
+              {programVege && <Osszegzes cim="a programod számokban" sorok={programSorok} />}
             </div>
           </>
         ) : (

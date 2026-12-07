@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useChecklist } from './ChecklistContext'
 import { LOGGED_IN_UF_ID } from '../data/initialClients'
+import { useClients } from './ClientsContext'
+import { suggestedSequence } from '../data/tornaSzintek'
 import { szamolJatek, type JatekAllapot, type Jelveny } from '../lib/jatek'
 
 // Játék (2026.12.04., Marci kérésére) — a bejelentkezett ÜF pontjai és
@@ -31,6 +33,7 @@ function loadVerseny(): VersenyBeallitas {
 
 type JatekContextValue = {
   allapot: JatekAllapot
+  szintekSzama: number
   /** ünneplésre váró új jelvények csoportjai — egy csoport az egyszerre
    * (egy mentéssel) szerzett jelvények, ezek együtt jelennek meg; az első
    * csoport látszik épp */
@@ -56,8 +59,15 @@ function maISO() {
 
 export function JatekProvider({ children }: { children: ReactNode }) {
   const { getState } = useChecklist()
+  const { clients } = useClients()
+  const client = clients.find((c) => c.id === LOGGED_IN_UF_ID)
+  // a szintek száma ügyfélfüggő (12 vagy 13, térdfájdalomnál kevesebb), ld. tornaSzintek.ts
+  const szintekSzama = client ? suggestedSequence(client.variables).length : 12
   const state = getState(LOGGED_IN_UF_ID)
-  const allapot = useMemo(() => szamolJatek(state.entries, state.levelStartDates, maISO()), [state.entries, state.levelStartDates])
+  const allapot = useMemo(
+    () => szamolJatek(state.entries, state.levelStartDates, maISO(), { szintekSzama, aktualisSzint: state.currentLevel }),
+    [state.entries, state.levelStartDates, state.currentLevel, szintekSzama],
+  )
   const megszerzett = useMemo(() => allapot.jelvenyek.filter((j) => j.datum), [allapot])
 
   const latott = useRef<Set<string> | null>(null)
@@ -93,7 +103,7 @@ export function JatekProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <JatekContext.Provider value={{ allapot, unnepelendo, unnepelve, nemLatott: potty, megnyitva, megnezve, ujJelvenyek, verseny, setVerseny }}>
+    <JatekContext.Provider value={{ allapot, szintekSzama, unnepelendo, unnepelve, nemLatott: potty, megnyitva, megnezve, ujJelvenyek, verseny, setVerseny }}>
       {children}
     </JatekContext.Provider>
   )

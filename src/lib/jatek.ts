@@ -11,7 +11,7 @@ import type { ChecklistEntry } from '../context/ChecklistContext'
 
 export type Track = 'teljesitmeny' | 'tunet'
 
-export type JatekIkon = 'lang' | 'korona' | 'csillag' | 'trofea' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora'
+export type JatekIkon = 'pipa' | 'lang' | 'korona' | 'csillag' | 'gyemant' | 'trofea' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora'
 
 export type Jelveny = {
   id: string
@@ -60,7 +60,48 @@ export type JatekAllapot = {
   sorozat: number
   rekordok: Rekordok
   jelvenyek: Jelveny[]
+  /** a program szintjei az idővonalhoz (ld. SzintAllapot) */
+  szintek: SzintAllapot[]
 }
+
+/** egy szint az idővonalon (2026.12.07., Marci kérésére: "legyen egy
+ * idővonal, ahol követni is tudja") */
+export type SzintAllapot = {
+  szint: number
+  allapot: 'kesz' | 'aktualis' | 'jovo'
+  /** együttműködés (1–5. szint, 10 hét) vagy utánkövetés (6. szinttől) */
+  szakasz: 'egyuttmukodes' | 'utankovetes'
+  /** kezdőnap; jövőbeli szintnél a várható (2 hetente) */
+  kezdet: string
+  /** utolsó nap; aktuális és jövőbeli szintnél a várható (kezdet + 13 nap) */
+  veg: string
+  /** eltelt napok a szinten (aktuálisnál a mai nappal együtt) */
+  nap: number
+  edzesnap: number
+  tisztaEdzes: number
+  /** átlagos nem hajolás a kitöltött napokon (null, ha nincs kitöltött nap) */
+  atlagNemHajolas: number | null
+  pont: number
+  /** a szinten szerzett jelvények száma */
+  jelvenyDb: number
+  legend: boolean
+  /** aktuális szintnél: hány hero nap van eddig megszakítás nélkül a szint
+   * elejétől, és elveszett-e már a legend esély */
+  legendHalad?: { most: number; elveszett: boolean }
+}
+
+export type JatekOpciok = {
+  /** a program szintjeinek száma (ügyfélfüggő, ld. tornaSzintek.ts) */
+  szintekSzama?: number
+  /** az ügyfél aktuális szintje — a magasabb (visszalépés előtti) szintek nem számítanak */
+  aktualisSzint?: number
+}
+
+/** az együttműködés szintjei (10 hét = 5 × 2 hét); utána utánkövetés */
+export const EGYUTTMUKODES_SZINTEK = 5
+export const SZINT_NAP = 14
+/** legend szint bónusza */
+export const LEGEND_PONT = 100
 
 // --- pontszabályok ---
 export const PONT = {
@@ -68,12 +109,16 @@ export const PONT = {
   elsoTisztaEdzes: 10,
   tovabbiTisztaEdzes: 6,
   tunetesEdzes: -6,
-  szintlepes: 50,
+  /** szintlépés: a szint számával nő (2. szint 60, 3. szint 70 … 12. szint 160) */
+  szintlepesAlap: 40,
+  szintlepesSzorzo: 10,
   /** sorozat-mérföldkő bónusza: napok × ennyi */
   sorozatSzorzo: 2,
 } as const
 
-export const SOROZAT_LEPCSOK = [3, 7, 14, 21, 30, 60, 90, 180, 365]
+/** a programhoz igazítva (2026.12.07., Marci): 12 szint × 2 hét = 168 nap a csúcs */
+export const SOROZAT_LEPCSOK = [3, 7, 14, 21, 30, 60, 90, 120, 168]
+export const PROGRAM_NAP = 168
 export const TUNETMENTES_LEPCSOK = [3, 7, 14, 30, 60, 90]
 export const TUNET_ELMULT_NAP = 30
 
@@ -85,23 +130,26 @@ function tisztaEdzesek(e: ChecklistEntry) {
   return e.workouts.filter(isTisztaEdzes).length
 }
 
-/** king nap (2026.12.04., Marci): 90% fölötti nem hajolás ÉS aznap legalább
- * 1 tünet nélküli edzés */
-export function isKingNap(e: ChecklistEntry) {
+// Fokozatok érték szerint növekvő sorrendben (2026.12.07., Marci): hero <
+// king < legend. A hero és a king napi fokozat (a korábbi definíciók
+// megcserélve), a legend egy teljes szintre szól (ld. szamolJatek).
+
+/** hero nap: 90% fölötti nem hajolás ÉS aznap legalább 1 tünet nélküli edzés */
+export function isHeroNap(e: ChecklistEntry) {
   return e.loadOptimization > 90 && tisztaEdzesek(e) >= 1
 }
 
-/** hero nap (2026.12.04., Marci): 95% fölötti nem hajolás ÉS aznap legalább
- * 3 tünet nélküli edzés — a hero nap egyben king nap is */
-export function isHeroNap(e: ChecklistEntry) {
+/** king nap: 95% fölötti nem hajolás ÉS aznap legalább 3 tünet nélküli
+ * edzés — a king nap egyben hero nap is */
+export function isKingNap(e: ChecklistEntry) {
   return e.loadOptimization > 95 && tisztaEdzesek(e) >= 3
 }
 
 /** nem hajolás: 50% alatt kifejezetten rossz … 90% nagyon jó; 90% fölött
- * edzés nélkül szintén "nagyon jó" (+6), king napon +10, hero napon +20 */
+ * edzés nélkül szintén "nagyon jó" (+6), hero napon +10, king napon +20 */
 export function nemHajolasPont(e: ChecklistEntry): number {
-  if (isHeroNap(e)) return 20
-  if (isKingNap(e)) return 10
+  if (isKingNap(e)) return 20
+  if (isHeroNap(e)) return 10
   const szazalek = e.loadOptimization
   if (szazalek >= 90) return 6
   if (szazalek >= 80) return 4
@@ -111,8 +159,8 @@ export function nemHajolasPont(e: ChecklistEntry): number {
 }
 
 export function nemHajolasMinosites(e: ChecklistEntry): string {
-  if (isHeroNap(e)) return 'hero'
   if (isKingNap(e)) return 'king'
+  if (isHeroNap(e)) return 'hero'
   const szazalek = e.loadOptimization
   if (szazalek >= 90) return 'nagyon jó'
   if (szazalek >= 80) return 'jó'
@@ -142,7 +190,7 @@ export function hetKezdete(iso: string) {
 }
 
 function napiAlap(e: ChecklistEntry): Omit<NapiPont, 'bonusz' | 'osszes'> {
-  const kiemelt = isHeroNap(e) ? 'hero' : isKingNap(e) ? 'king' : undefined
+  const kiemelt = isKingNap(e) ? 'king' : isHeroNap(e) ? 'hero' : undefined
   const tiszta = e.workouts.filter(isTisztaEdzes).length
   const tunetes = e.workouts.length - tiszta
   const edzes = (tiszta > 0 ? PONT.elsoTisztaEdzes + (tiszta - 1) * PONT.tovabbiTisztaEdzes : 0) + tunetes * PONT.tunetesEdzes
@@ -182,7 +230,11 @@ function elo(sor: Map<string, number>, entries: ChecklistEntry[], ma: string) {
   return v
 }
 
-export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDates: Record<number, string>, ma: string): JatekAllapot {
+export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Record<number, string>, ma: string, opciok: JatekOpciok = {}): JatekAllapot {
+  const szintekSzama = opciok.szintekSzama ?? 12
+  const levelStartDates = Object.fromEntries(
+    Object.entries(levelStartDatesIn).filter(([l]) => opciok.aktualisSzint === undefined || Number(l) <= opciok.aktualisSzint),
+  ) as Record<number, string>
   const entries = [...entriesIn].sort((a, b) => (a.date < b.date ? -1 : 1))
   const jelvenyek: Jelveny[] = []
   const bonuszok = new Map<string, number>()
@@ -202,22 +254,97 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDates: Record
       ikon: 'lang',
       ertek: String(lepcso),
       cim: `${lepcso} napos sorozat`,
-      leiras: `${lepcso} egymást követő napon tornáztál.`,
-      koronas: lepcso === 365,
+      leiras: lepcso === PROGRAM_NAP ? 'A teljes program (24 hét) minden napján tornáztál.' : `${lepcso} egymást követő napon tornáztál.`,
+      koronas: lepcso === PROGRAM_NAP,
       datum: elso?.date ?? null,
       halad: elso ? undefined : { most: sorozat, cel: lepcso },
     })
   }
 
-  // --- szintlépés (a GYT léptet) ---
+  // --- szintlépés (2 hetente; a pont a szint számával nő) ---
   const szintek = Object.keys(levelStartDates).map(Number).filter((l) => l > 1).sort((a, b) => a - b)
   for (const l of szintek) {
     const d = levelStartDates[l]
-    addBonusz(d, PONT.szintlepes)
+    addBonusz(d, szintlepesPont(l))
     jelvenyek.push({ id: `szint-${l}`, sor: 'szint', track: 'teljesitmeny', ikon: 'lepcso', ertek: `${l}.`, cim: `${l}. szint`, leiras: `Feljutottál a(z) ${l}. tornaszintre.`, datum: d })
   }
   const kovSzint = (szintek[szintek.length - 1] ?? 1) + 1
-  jelvenyek.push({ id: `szint-${kovSzint}`, sor: 'szint', track: 'teljesitmeny', ikon: 'lepcso', ertek: `${kovSzint}.`, cim: `${kovSzint}. szint`, leiras: `Feljutsz a(z) ${kovSzint}. tornaszintre.`, datum: null })
+  if (kovSzint <= szintekSzama) {
+    jelvenyek.push({ id: `szint-${kovSzint}`, sor: 'szint', track: 'teljesitmeny', ikon: 'lepcso', ertek: `${kovSzint}.`, cim: `${kovSzint}. szint`, leiras: `Feljutsz a(z) ${kovSzint}. tornaszintre.`, datum: null })
+  }
+
+  // --- legend szint: egy teljes szint (14 nap) minden napja legalább hero nap ---
+  const byDateMind = new Map(entries.map((e) => [e.date, e]))
+  const szintSzamok = Object.keys(levelStartDates).map(Number).sort((a, b) => a - b)
+  const kovKezdet = (l: number) => {
+    const k = szintSzamok.find((x) => x > l)
+    return k !== undefined ? levelStartDates[k] : undefined
+  }
+  const legendDatum = new Map<number, string>()
+  for (const l of szintSzamok) {
+    const s = dayNum(levelStartDates[l])
+    const kk = kovKezdet(l)
+    if (kk !== undefined && dayNum(kk) - s < SZINT_NAP) continue // korábban lépett tovább: nem teljes szint
+    const napjai = Array.from({ length: SZINT_NAP }, (_, i) => isoFromNum(s + i))
+    if (napjai.every((d) => {
+      const e = byDateMind.get(d)
+      return !!e && isHeroNap(e)
+    })) {
+      legendDatum.set(l, napjai[SZINT_NAP - 1])
+      addBonusz(napjai[SZINT_NAP - 1], LEGEND_PONT)
+    }
+  }
+  const legendSor = [...legendDatum.values()].sort()
+  const aktSzint = szintSzamok[szintSzamok.length - 1] ?? 1
+  const legendHaladas = (() => {
+    const kezd = levelStartDates[aktSzint]
+    if (!kezd || legendDatum.has(aktSzint)) return { most: legendDatum.has(aktSzint) ? SZINT_NAP : 0, elveszett: false }
+    let most = 0
+    for (let n = dayNum(kezd); n <= dayNum(ma) && most < SZINT_NAP; n++) {
+      const e = byDateMind.get(isoFromNum(n))
+      if (e && isHeroNap(e)) most++
+      else if (n < dayNum(ma)) return { most: 0, elveszett: true }
+      else break
+    }
+    return { most, elveszett: false }
+  })()
+  // (a legend- és program-jelvények a hero/king után kerülnek a listába)
+  const kesobbi: Jelveny[] = []
+  for (let k = 1; k <= szintekSzama; k++) {
+    const datum = legendSor[k - 1] ?? null
+    const mind = k === szintekSzama
+    kesobbi.push({
+      id: `legend-${k}`,
+      sor: 'legend',
+      track: 'teljesitmeny',
+      ikon: 'gyemant',
+      ertek: k === 1 ? 'legend' : `×${k}`,
+      cim: k === 1 ? 'első legend szint' : mind ? 'minden szint legend' : `${k} legend szint`,
+      leiras:
+        k === 1
+          ? 'Egy teljes szint (14 nap) minden napja legalább hero nap volt.'
+          : mind
+            ? 'A program minden szintjén minden nap legalább hero nap volt.'
+            : `${k} szinten volt a szint (14 nap) minden napja legalább hero nap.`,
+      koronas: mind,
+      datum,
+      halad: datum || k !== legendSor.length + 1 ? undefined : { most: legendHaladas.most, cel: SZINT_NAP },
+    })
+  }
+
+  // --- a program vége: az utolsó szint 14. napja is kitöltve ---
+  const utolsoKezd = levelStartDates[szintekSzama]
+  const programVege = utolsoKezd ? entries.find((e) => dayNum(e.date) >= dayNum(utolsoKezd) + SZINT_NAP - 1)?.date ?? null : null
+  kesobbi.push({
+    id: 'program',
+    track: 'teljesitmeny',
+    ikon: 'trofea',
+    ertek: 'cél',
+    cim: 'program teljesítve',
+    leiras: `Végigcsináltad mind a(z) ${szintekSzama} szintet.`,
+    koronas: true,
+    datum: programVege,
+  })
 
   // --- napi pontok ---
   const napok: NapiPont[] = entries.map((e) => {
@@ -245,18 +372,19 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDates: Record
     }),
   )
 
-  // --- king és hero ---
-  const kingSor = sorozatok(entries, isKingNap)
-  const elsoKing = entries.find(isKingNap)
-  const king7 = entries.find((e) => (kingSor.get(e.date) ?? 0) >= 7)
+  // --- hero és king (napi fokozatok) ---
   const heroSor = sorozatok(entries, isHeroNap)
   const elsoHero = entries.find(isHeroNap)
   const hero7 = entries.find((e) => (heroSor.get(e.date) ?? 0) >= 7)
+  const kingSor = sorozatok(entries, isKingNap)
+  const elsoKing = entries.find(isKingNap)
+  const king7 = entries.find((e) => (kingSor.get(e.date) ?? 0) >= 7)
   jelvenyek.push(
-    { id: 'king-1', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: 'king', cim: 'első king nap', leiras: 'Egy napon 90% fölé vitted a nem hajolást, és tünet nélkül tornáztál.', datum: elsoKing?.date ?? null },
-    { id: 'king-7', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: '×7', cim: '7 king nap egymás után', leiras: '7 egymást követő napon 90% fölött volt a nem hajolás, és mindegyik nap tünet nélkül tornáztál.', datum: king7?.date ?? null, halad: king7 ? undefined : { most: elo(kingSor, entries, ma), cel: 7 } },
-    { id: 'hero-1', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: 'hero', cim: 'első hero nap', leiras: 'Egy napon 95% fölé vitted a nem hajolást, és legalább 3-szor tornáztál tünet nélkül.', datum: elsoHero?.date ?? null },
-    { id: 'hero-7', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: '×7', cim: '7 hero nap egymás után', leiras: '7 egymást követő napon 95% fölött volt a nem hajolás, és mindegyik nap legalább 3-szor tornáztál tünet nélkül.', datum: hero7?.date ?? null, halad: hero7 ? undefined : { most: elo(heroSor, entries, ma), cel: 7 } },
+    { id: 'hero-1', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: 'hero', cim: 'első hero nap', leiras: 'Egy napon 90% fölé vitted a nem hajolást, és tünet nélkül tornáztál.', datum: elsoHero?.date ?? null },
+    { id: 'hero-7', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: '×7', cim: '7 hero nap egymás után', leiras: '7 egymást követő napon 90% fölött volt a nem hajolás, és mindegyik nap tünet nélkül tornáztál.', datum: hero7?.date ?? null, halad: hero7 ? undefined : { most: elo(heroSor, entries, ma), cel: 7 } },
+    { id: 'king-1', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: 'king', cim: 'első king nap', leiras: 'Egy napon 95% fölé vitted a nem hajolást, és legalább 3-szor tornáztál tünet nélkül.', datum: elsoKing?.date ?? null },
+    { id: 'king-7', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: '×7', cim: '7 king nap egymás után', leiras: '7 egymást követő napon 95% fölött volt a nem hajolás, és mindegyik nap legalább 3-szor tornáztál tünet nélkül.', datum: king7?.date ?? null, halad: king7 ? undefined : { most: elo(kingSor, entries, ma), cel: 7 } },
+    ...kesobbi,
   )
 
   // --- tökéletes hét: mind a 7 nap tünet nélküli edzés és legalább 80% nem hajolás ---
@@ -338,7 +466,42 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDates: Record
     osszesPont,
   }
 
-  return { napok, hetiPont, osszesPont, sorozat, rekordok, jelvenyek }
+  // --- idővonal ---
+  const aktKezd = levelStartDates[aktSzint] ?? entries[0]?.date ?? ma
+  const szintAllapotok: SzintAllapot[] = []
+  for (let l = 1; l <= szintekSzama; l++) {
+    const tenyleges = levelStartDates[l]
+    const allapot: SzintAllapot['allapot'] = l < aktSzint ? 'kesz' : l === aktSzint ? 'aktualis' : 'jovo'
+    const kezdet = tenyleges ?? isoFromNum(dayNum(aktKezd) + (l - aktSzint) * SZINT_NAP)
+    const kk = kovKezdet(l)
+    const veg = allapot === 'kesz' && kk ? isoFromNum(dayNum(kk) - 1) : isoFromNum(dayNum(kezdet) + SZINT_NAP - 1)
+    const vegSzamolt = allapot === 'aktualis' ? ma : veg
+    const benne = (d: string) => d >= kezdet && d <= vegSzamolt
+    const napjai = allapot === 'jovo' ? [] : entries.filter((e) => benne(e.date))
+    const kitoltott = napjai.length
+    szintAllapotok.push({
+      szint: l,
+      allapot,
+      szakasz: l <= EGYUTTMUKODES_SZINTEK ? 'egyuttmukodes' : 'utankovetes',
+      kezdet,
+      veg,
+      nap: allapot === 'jovo' ? 0 : Math.max(0, dayNum(vegSzamolt) - dayNum(kezdet) + 1),
+      edzesnap: napjai.filter((e) => e.workouts.length > 0).length,
+      tisztaEdzes: napjai.reduce((s, e) => s + tisztaEdzesek(e), 0),
+      atlagNemHajolas: kitoltott ? Math.round(napjai.reduce((s, e) => s + e.loadOptimization, 0) / kitoltott) : null,
+      pont: allapot === 'jovo' ? 0 : napok.filter((n) => benne(n.date)).reduce((s, n) => s + n.osszes, 0),
+      jelvenyDb: allapot === 'jovo' ? 0 : jelvenyek.filter((j) => j.datum && benne(j.datum)).length,
+      legend: legendDatum.has(l),
+      legendHalad: allapot === 'aktualis' ? legendHaladas : undefined,
+    })
+  }
+
+  return { napok, hetiPont, osszesPont, sorozat, rekordok, jelvenyek, szintek: szintAllapotok }
+}
+
+/** szintlépés pontja: 2. szint 60, 3. szint 70 … 12. szint 160 */
+export function szintlepesPont(szint: number) {
+  return PONT.szintlepesAlap + PONT.szintlepesSzorzo * szint
 }
 
 /** a rekord-kategóriák; az ikon a verseny fül kategória-dobozainak pajzsán látszik */
@@ -346,8 +509,8 @@ export const REKORD_NEVEK: { kulcs: keyof Rekordok; cim: string; egyseg: string;
   { kulcs: 'leghosszabbSorozat', cim: 'leghosszabb edzés-sorozat', egyseg: 'nap', ikon: 'lang' },
   { kulcs: 'legjobbHet', cim: 'legjobb heti pontszám', egyseg: 'pont', ikon: 'het' },
   { kulcs: 'legtobbTisztaEdzesEgyNap', cim: 'legtöbb tünet nélküli edzés egy napon', egyseg: 'edzés', ikon: 'sulyzo' },
-  { kulcs: 'leghosszabbKingSorozat', cim: 'leghosszabb king-sorozat', egyseg: 'nap', ikon: 'korona' },
   { kulcs: 'leghosszabbHeroSorozat', cim: 'leghosszabb hero-sorozat', egyseg: 'nap', ikon: 'csillag' },
+  { kulcs: 'leghosszabbKingSorozat', cim: 'leghosszabb king-sorozat', egyseg: 'nap', ikon: 'korona' },
   { kulcs: 'osszesPont', cim: 'összes gyűjtött pont', egyseg: 'pont', ikon: 'trofea' },
 ]
 
@@ -361,8 +524,10 @@ export function jelvenyErtek(j: Pick<Jelveny, 'id' | 'track' | 'koronas'>): numb
   const nehezseg: Record<string, number> = {
     'elso-edzes': 1,
     tiszta: n, // 2× / 3× egy nap
-    king: n === 1 ? 8 : 30,
-    hero: n === 1 ? 10 : 50,
+    king: n === 1 ? 10 : 50,
+    hero: n === 1 ? 8 : 30,
+    legend: 100 + n,
+    program: 500,
     sorozat: n, // 3, 7, 14 … 365 nap
     'tokeletes-het': 20,
     szint: 25,

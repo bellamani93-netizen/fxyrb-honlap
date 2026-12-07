@@ -16,15 +16,15 @@ import JelvenyPajzs from './JelvenyPajzs'
 type Resztvevo = { alnev: string; heti: number; rekordok: Rekordok; sajat?: boolean }
 
 const DEMO: Resztvevo[] = [
-  { alnev: 'Gerincbajnok', heti: 142, rekordok: { leghosszabbSorozat: 46, legjobbHet: 168, legtobbTisztaEdzesEgyNap: 4, leghosszabbKingSorozat: 21, leghosszabbHeroSorozat: 8, osszesPont: 1890 } },
-  { alnev: 'Egyenes Ede', heti: 128, rekordok: { leghosszabbSorozat: 31, legjobbHet: 151, legtobbTisztaEdzesEgyNap: 3, leghosszabbKingSorozat: 12, leghosszabbHeroSorozat: 3, osszesPont: 1342 } },
-  { alnev: 'Csigolya Csaba', heti: 117, rekordok: { leghosszabbSorozat: 64, legjobbHet: 139, legtobbTisztaEdzesEgyNap: 3, leghosszabbKingSorozat: 30, leghosszabbHeroSorozat: 11, osszesPont: 2410 } },
-  { alnev: 'Hajlíthatatlan', heti: 96, rekordok: { leghosszabbSorozat: 18, legjobbHet: 124, legtobbTisztaEdzesEgyNap: 5, leghosszabbKingSorozat: 9, leghosszabbHeroSorozat: 4, osszesPont: 760 } },
-  { alnev: 'Reggeli Torna', heti: 88, rekordok: { leghosszabbSorozat: 27, legjobbHet: 117, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 6, leghosszabbHeroSorozat: 2, osszesPont: 1105 } },
-  { alnev: 'Laza Lumbál', heti: 71, rekordok: { leghosszabbSorozat: 12, legjobbHet: 98, legtobbTisztaEdzesEgyNap: 3, leghosszabbKingSorozat: 4, leghosszabbHeroSorozat: 1, osszesPont: 512 } },
-  { alnev: 'Plank Panni', heti: 63, rekordok: { leghosszabbSorozat: 22, legjobbHet: 105, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 15, leghosszabbHeroSorozat: 5, osszesPont: 874 } },
-  { alnev: 'Ülőmunkás', heti: 42, rekordok: { leghosszabbSorozat: 9, legjobbHet: 77, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 2, leghosszabbHeroSorozat: 0, osszesPont: 301 } },
-  { alnev: 'Kitartó Kata', heti: 25, rekordok: { leghosszabbSorozat: 15, legjobbHet: 88, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 3, leghosszabbHeroSorozat: 0, osszesPont: 455 } },
+  { alnev: 'Gerincbajnok', heti: 142, rekordok: { leghosszabbSorozat: 46, legjobbHet: 168, legtobbTisztaEdzesEgyNap: 4, leghosszabbKingSorozat: 8, leghosszabbHeroSorozat: 21, osszesPont: 1890 } },
+  { alnev: 'Egyenes Ede', heti: 128, rekordok: { leghosszabbSorozat: 31, legjobbHet: 151, legtobbTisztaEdzesEgyNap: 3, leghosszabbKingSorozat: 3, leghosszabbHeroSorozat: 12, osszesPont: 1342 } },
+  { alnev: 'Csigolya Csaba', heti: 117, rekordok: { leghosszabbSorozat: 64, legjobbHet: 139, legtobbTisztaEdzesEgyNap: 3, leghosszabbKingSorozat: 11, leghosszabbHeroSorozat: 30, osszesPont: 2410 } },
+  { alnev: 'Hajlíthatatlan', heti: 96, rekordok: { leghosszabbSorozat: 18, legjobbHet: 124, legtobbTisztaEdzesEgyNap: 5, leghosszabbKingSorozat: 4, leghosszabbHeroSorozat: 9, osszesPont: 760 } },
+  { alnev: 'Reggeli Torna', heti: 88, rekordok: { leghosszabbSorozat: 27, legjobbHet: 117, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 2, leghosszabbHeroSorozat: 6, osszesPont: 1105 } },
+  { alnev: 'Laza Lumbál', heti: 71, rekordok: { leghosszabbSorozat: 12, legjobbHet: 98, legtobbTisztaEdzesEgyNap: 3, leghosszabbKingSorozat: 1, leghosszabbHeroSorozat: 4, osszesPont: 512 } },
+  { alnev: 'Plank Panni', heti: 63, rekordok: { leghosszabbSorozat: 22, legjobbHet: 105, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 5, leghosszabbHeroSorozat: 15, osszesPont: 874 } },
+  { alnev: 'Ülőmunkás', heti: 42, rekordok: { leghosszabbSorozat: 9, legjobbHet: 77, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 0, leghosszabbHeroSorozat: 2, osszesPont: 301 } },
+  { alnev: 'Kitartó Kata', heti: 25, rekordok: { leghosszabbSorozat: 15, legjobbHet: 88, legtobbTisztaEdzesEgyNap: 2, leghosszabbKingSorozat: 0, leghosszabbHeroSorozat: 3, osszesPont: 455 } },
   { alnev: 'Újrakezdő', heti: -8, rekordok: { leghosszabbSorozat: 4, legjobbHet: 39, legtobbTisztaEdzesEgyNap: 1, leghosszabbKingSorozat: 0, leghosszabbHeroSorozat: 0, osszesPont: 96 } },
 ]
 
