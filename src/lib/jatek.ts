@@ -11,7 +11,7 @@ import type { ChecklistEntry } from '../context/ChecklistContext'
 
 export type Track = 'teljesitmeny' | 'tunet'
 
-export type JatekIkon = 'pipa' | 'lang' | 'korona' | 'csillag' | 'gyemant' | 'trofea' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora'
+export type JatekIkon = 'pipa' | 'lang' | 'korona' | 'csillag' | 'gyemant' | 'trofea' | 'level' | 'sulyzo' | 'lepcso' | 'het' | 'javulas' | 'villam' | 'ora' | 'keljfel'
 
 export type Jelveny = {
   id: string
@@ -468,6 +468,19 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
       halad: nap ? undefined : { most: tmElo, cel: lepcso },
     })
   }
+  // keljfeljancsi: minden visszajavult tünetromlás külön jelvény; előre nem
+  // látszik a listában, csak ha megszerezte
+  keljfeljancsiNapok(entries).forEach((datum, i) => {
+    jelvenyek.push({
+      id: `keljfel-${i + 1}`,
+      track: 'tunet',
+      ikon: 'keljfel',
+      ertek: `${i + 1}.`,
+      cim: `${i + 1}. keljfeljancsi`,
+      leiras: 'Legalább 3 napig romlottak a tüneteid, utána visszajavultál a romlás előtti szintre.',
+      datum,
+    })
+  })
 
   const rekordok: Rekordok = {
     leghosszabbSorozat: maxSorozat,
@@ -526,6 +539,41 @@ export const REKORD_NEVEK: { kulcs: keyof Rekordok; cim: string; egyseg: string;
   { kulcs: 'osszesPont', cim: 'összes gyűjtött pont', egyseg: 'pont', ikon: 'trofea' },
 ]
 
+/** Keljfeljancsi (2026.12.07., Marci kérésére: "a tünetek közé kerül be,
+ * amikor egy következetes tünetromlás (időtartam és/vagy tünet erősség nőtt 3
+ * napon keresztül, vagy legalább ennyi ideig maradt a rossz állapotban, majd
+ * utána visszajavult a romlás előtti szintre). Annyi keljfeljancsit osztunk,
+ * ahányszor ez megismétlődik."). Marci döntései:
+ * - a romlás előtti szint: a romlás előtti 3 kitöltött nap átlaga, külön az
+ *   intenzitásra és az időtartamra;
+ * - romlott nap: az intenzitás VAGY az időtartam e fölött van; legalább 3
+ *   egymást követő kitöltött ilyen nap kell (a kitöltetlen napokat
+ *   átugorjuk);
+ * - visszajavulás: az első nap, amikor MINDKETTŐ legfeljebb a romlás előtti
+ *   szinten van — ezen a napon jár a jelvény.
+ * Visszaadja a visszajavulások napjait, időrendben. */
+export function keljfeljancsiNapok(entriesIn: ChecklistEntry[]): string[] {
+  const entries = [...entriesIn].sort((a, b) => (a.date < b.date ? -1 : 1))
+  const napok: string[] = []
+  let i = 3
+  while (i < entries.length) {
+    const elotte = entries.slice(i - 3, i)
+    const refInt = elotte.reduce((s, e) => s + e.symptomIntensity, 0) / 3
+    const refIdo = elotte.reduce((s, e) => s + e.symptomDurationHours, 0) / 3
+    const rosszabb = (e: ChecklistEntry) => e.symptomIntensity > refInt || e.symptomDurationHours > refIdo
+    if (!rosszabb(entries[i])) {
+      i++
+      continue
+    }
+    let j = i
+    while (j < entries.length && rosszabb(entries[j])) j++
+    // j: az első nem rosszabb (= mindkettő visszaállt) nap, ha van
+    if (j - i >= 3 && j < entries.length) napok.push(entries[j].date)
+    i = j + 1
+  }
+  return napok
+}
+
 /** a jelvény "értéke" az egyszerre szerzett jelvények sorrendjéhez (2026.12.04.,
  * Marci kérésére: a legértékesebb középen, nagyobban). Sorrend: koronás >
  * teljesítmény > tünet; egy csoporton belül a nehezebben elérhető előbb. */
@@ -547,6 +595,7 @@ export function jelvenyErtek(j: Pick<Jelveny, 'id' | 'track' | 'koronas'>): numb
     int: n / 5, // −25% → 5 … −75% → 15
     ido: n / 5,
     tm: n === 1 ? 2 : n, // 1., 3, 7, 14 … 90 tünetmentes nap
+    keljfel: 3 + n / 100, // a többszöri keljfeljancsi a későbbi előbb
   }
   return (j.koronas ? 1_000_000 : 0) + (j.track === 'teljesitmeny' ? 10_000 : 0) + (nehezseg[sor] ?? 0)
 }

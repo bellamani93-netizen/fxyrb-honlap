@@ -30,7 +30,7 @@ function elojel(n: number) {
 // alattuk a dátum nem kell, csak, ha rákattint"): kisebb pajzs, rövid
 // felirat, a még meg nem szerzetteknél vékony haladássáv; a dátum, a
 // haladás száma és az "új!" a leírásban látszik.
-type Kategoria = { kulcs: string; cim: string; illik: (id: string) => boolean }
+type Kategoria = { kulcs: string; cim: string; illik: (id: string) => boolean; /** csak a megszerzettek vannak benne: a számláló "2×", nem "2/2" */ csakMegszerzett?: boolean }
 const KATEGORIAK: Kategoria[] = [
   { kulcs: 'edzes', cim: 'edzés', illik: (id) => id === 'elso-edzes' || id.startsWith('tiszta-') },
   { kulcs: 'sorozat', cim: 'sorozatok', illik: (id) => id.startsWith('sorozat-') || id === 'tokeletes-het' },
@@ -40,6 +40,8 @@ const KATEGORIAK: Kategoria[] = [
   { kulcs: 'intenzitas', cim: 'intenzitás', illik: (id) => id === 'elso-javulas' || id.startsWith('int-') },
   { kulcs: 'idotartam', cim: 'időtartam', illik: (id) => id.startsWith('ido-') },
   { kulcs: 'tunetmentes', cim: 'tünetmentes napok', illik: (id) => id.startsWith('tm-') },
+  // csak a megszerzett keljfeljancsik vannak a listában (2026.12.07.)
+  { kulcs: 'keljfel', cim: 'keljfeljancsi', illik: (id) => id.startsWith('keljfel-'), csakMegszerzett: true },
 ]
 
 function kategoriakra(jelvenyek: Jelveny[]) {
@@ -69,6 +71,8 @@ function rovidCim(j: Jelveny): string {
     case 'int':
     case 'ido':
       return `−${szam}%`
+    case 'keljfel':
+      return `${szam}. alkalom`
     case 'tm':
       return j.koronas ? 'tünetem elmúlt' : szam === '1' ? 'első nap' : `${szam} nap`
   }
@@ -98,7 +102,7 @@ function JelvenyGomb({ j, aktiv, uj, haladas, onClick }: { j: Jelveny; aktiv: bo
 // egérrel a széleken nyilak segítenek, a szélek elhalványulása jelzi, hogy
 // van még jelvény. Induláskor a sor úgy áll, hogy a következő megszerezhető
 // jelvény látsszon.
-function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszolitas }: { cim: string; jelvenyek: Jelveny[]; ujak: Set<string>; kivalasztott: string | null; valaszt: (id: string | null) => void; nevMegszolitas: 'te' | 'o' }) {
+function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszolitas, csakMegszerzett }: { cim: string; jelvenyek: Jelveny[]; csakMegszerzett?: boolean; ujak: Set<string>; kivalasztott: string | null; valaszt: (id: string | null) => void; nevMegszolitas: 'te' | 'o' }) {
   const sorRef = useRef<HTMLDivElement>(null)
   const [szel, setSzel] = useState({ bal: false, jobb: false })
   const megszerzett = jelvenyek.filter((j) => j.datum).length
@@ -127,7 +131,7 @@ function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszoli
       <div className="jelveny-kategoria-fej">
         <h3 className="jelveny-kategoria-cim">{cim}</h3>
         <span className="jelveny-kategoria-db">
-          {megszerzett}/{jelvenyek.length}
+          {csakMegszerzett ? `${megszerzett}×` : `${megszerzett}/${jelvenyek.length}`}
         </span>
       </div>
       <div className={`jelveny-sor-keret ${szel.bal ? 'van-bal' : ''} ${szel.jobb ? 'van-jobb' : ''}`}>
@@ -190,7 +194,7 @@ function JelvenyRacs({ cim, jelvenyek, ujak, nevMegszolitas }: { cim: string; je
         </span>
       </div>
       {kategoriakra(jelvenyek).map((k) => (
-        <KategoriaSor key={k.kulcs} cim={k.cim} jelvenyek={k.jelvenyek} ujak={ujak} kivalasztott={kivalasztott} valaszt={setKivalasztott} nevMegszolitas={nevMegszolitas} />
+        <KategoriaSor key={k.kulcs} cim={k.cim} csakMegszerzett={k.csakMegszerzett} jelvenyek={k.jelvenyek} ujak={ujak} kivalasztott={kivalasztott} valaszt={setKivalasztott} nevMegszolitas={nevMegszolitas} />
       ))}
     </div>
   )

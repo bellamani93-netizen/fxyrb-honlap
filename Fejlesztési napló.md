@@ -3009,3 +3009,45 @@ Marci kérése: „a sorok legyenek kevésbé magasak, a feliratokat/ jelvényc�
   - minden kategória egy sor, nyilak nélkül, a kilógó csempe jelzi a folytatást;
   - a „napi 2×” már nem törik két sorba (az első változat „2× egy nap” volt).
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Új tünet-jelvény: keljfeljancsi
+
+Marci kérése: „Tegyünk még bele olyan jutalmat, hogy Kejlfeljancsi. Ez a tünetek közé kerül be, amikor egy következetes tünetromlást (időtartam és/vagy tünet erősség nőtt 3 napon keresztül, vagy legalább ennyi ideig maradt a rossz állapotban, majd utána visszajavult a romlás előtti szintre). Annyi keljfeljancsit osztunk, ahányszor ez megismétlődik. Előre nincs benne a listában, mint ahogy a köv. szintekre lépés sem, csak, ha sikerült elérni, akkor kerül be.”
+
+Marci döntései a pontosító kérdésekre:
+- A romlás előtti szint a romlás előtti 3 kitöltött nap átlaga.
+- Visszajavult, ha mindkettő (intenzitás és időtartam) visszaállt.
+- A kitöltetlen napokat átugorjuk.
+- Minden alkalom külön jelvény.
+
+Változások:
+- **Logika:** `keljfeljancsiNapok()` a `src/lib/jatek.ts`-ben.
+  - Viszonyítási alap: a romlás előtti 3 kitöltött nap átlaga, külön az intenzitásra és az időtartamra.
+  - Romlott nap: az intenzitás vagy az időtartam e fölött van. Legalább 3 ilyen kitöltött nap kell egymás után.
+  - A jelvény a visszajavulás napján jár: ez az első nap, amikor mindkettő legfeljebb a romlás előtti szinten van.
+  - Utána a keresés újraindul.
+- **Jelvény:**
+  - azonosító `keljfel-N`, cím „N. keljfeljancsi”, a pajzson „N.”;
+  - új ikon (kerek test, fej hegyes sapkával, felemelt karok);
+  - pont nem jár érte (tünet-jelvény);
+  - csak megszerzés után kerül a listába, és mint minden új jelvény, felugrik ünneplésre.
+- **Jelvényeim:**
+  - a tünetek kártyán új „keljfeljancsi” sor jelenik meg, de csak ha már van ilyen jelvény;
+  - a sorban a feliratok „1. alkalom”, „2. alkalom”…;
+  - a számláló „2×” (nem „2/2”, mert csak a megszerzettek látszanak).
+- Dokumentáció: `Játék – logika.md` (5.2 és 7.1).
+
+**Tesztelve böngészőben:**
+- **Számítás (tesztadatokkal), minden eset helyes:**
+  - 3 rosszabb nap és visszajavulás: 1 jelvény a visszajavulás napján;
+  - csak 2 rosszabb nap: nincs jelvény;
+  - csak az intenzitás állt vissza: még nincs, a jelvény akkor jár, amikor az időtartam is visszaáll;
+  - kimaradt nap a romlás közben: átugorja, megvan;
+  - két külön romlás: 2 jelvény;
+  - a romlás még tart: nincs jelvény.
+- **Jelvényeim panel (ugyanezekkel az adatokkal kirajzolva):**
+  - a tünetek kártyán a „keljfeljancsi” sorban „2×” és a két jelvény látszik;
+  - a 2.-ra kattintva: „2. keljfeljancsi új!”, a leírás és „megszerezve: 2026.11.14.”;
+  - asztalon világos, mobilon (375×812) sötét módban is rendben.
+- Péter demóadataiban nincs romlás, ezért nála nem jelenik meg.
+- **Összesítés:** `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

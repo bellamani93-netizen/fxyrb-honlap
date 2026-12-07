@@ -130,6 +130,10 @@ A javulást mindig az utolsó 7 nap átlagával mérjük az első checklist-naph
 - **Tünetmentes sorozat:** 3 / 7 / 14 tünetmentes nap egymás után, a „tünetem elmúlt” előtti lépcsők.
 - **„Tünetem elmúlt”:** **30** tünetmentes nap egymás után.
 - **Tartósan tünetmentes:** 60 / 90 tünetmentes nap egymás után.
+- **Keljfeljancsi** (2026.12.07., Marci): ha a tünetek következetesen romlottak, majd visszajavultak a romlás előtti szintre. Annyi keljfeljancsi jár, ahányszor ez megismétlődik; mindegyik külön jelvény („1. keljfeljancsi”, „2. keljfeljancsi”…). Előre nincs a listában, csak megszerzés után kerül be.
+  - **Romlás előtti szint:** a romlás előtti 3 kitöltött nap átlaga, külön az intenzitásra és az időtartamra.
+  - **Romlás:** legalább 3 egymást követő kitöltött nap, amikor az intenzitás és/vagy az időtartam e szint fölött van (akár tovább nő, akár ott marad). A kitöltetlen napokat átugorjuk.
+  - **Visszajavulás:** az első nap, amikor az intenzitás és az időtartam is legfeljebb a romlás előtti szinten van. A jelvény ezen a napon jár. Amíg a romlás tart, nincs jelvény.
 
 ## 6. Verseny
 
@@ -171,7 +175,7 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
   - **jelvényeim:**
     - fent a heti pont, az összes pont és a futó sorozat;
     - a jelvénytár két kártyán (teljesítmény, tünetek), a megszerzettek színesen, dátummal, a többi haladásjelzővel (pl. „6/7”, „55%/75%”);
-    - a kártyákon belül kategóriasorok (2026.12.07., Marci: „kategóriánként sorokba rakni”): teljesítmény: edzés, sorozatok (a tökéletes héttel), hero és king, legend szint, szintek és a cél; tünetek: intenzitás (az első javulással), időtartam, tünetmentes napok. Soronként balra a sor neve és a megszerzettek száma, jobbra a jelvények;
+    - a kártyákon belül kategóriasorok (2026.12.07., Marci: „kategóriánként sorokba rakni”): teljesítmény: edzés, sorozatok (a tökéletes héttel), hero és king, legend szint, szintek és a cél; tünetek: intenzitás (az első javulással), időtartam, tünetmentes napok, keljfeljancsi (csak ha már van; a számláló itt „2×”). Soronként balra a sor neve és a megszerzettek száma, jobbra a jelvények;
     - egy kategória = egy sor, telefonon is (2026.12.07., Marci): a sor nem törik, oldalra görgethető (telefonon húzással, egérrel a széleken nyilakkal), a szélek elhalványulnak, ha arra még van jelvény; induláskor a sor úgy áll, hogy a következő megszerezhető jelvény látsszon;
     - a jelvények alatt csak rövid felirat (pl. „7 nap”, „napi 2×”, „első hero”, „−25%”), a lépcső következő tagjánál vékony haladássáv; a teljes cím, a leírás, a dátum vagy a haladás száma („jelenleg 6/7”) és az „új!” kattintásra, a sor alatt jelenik meg;
     - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.

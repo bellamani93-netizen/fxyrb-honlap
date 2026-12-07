@@ -28,6 +28,8 @@ const IKON_PATH: Record<JatekIkon, string> = {
   javulas: 'M3 6.6l6.2 6.2 3.8-3.8 8 8 M15 17h6v-6',
   villam: 'M13.4 2.6 5.2 13.8h6.2l-1 7.6 8.4-11.2h-6.2z',
   ora: 'M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 1 0 0-17.6z M12 7.4V12l3.2 2.2',
+  // keljfeljancsi: kerek test, rajta fej hegyes sapkával, felemelt karok (2026.12.07.)
+  keljfel: 'M6.6 15.6a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0-10.8 0z M9.4 6.8a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0z M9.8 5.4 12 1.6l2.2 3.8 M7.4 12.6 4.6 10.2 M16.6 12.6l2.8-2.4',
 }
 
 export function JatekIkonSvg({ ikon, size = 24, strokeWidth = 2 }: { ikon: JatekIkon; size?: number; strokeWidth?: number }) {
