@@ -3229,7 +3229,7 @@ Marci kérése: „a díjak elnevezését kell finomhangolni. tedd ki listába i
   - minden szint legend (14.): „legend × 12”.
 - **Első tünetmentes nap** (20.): „1. tünetmentes”.
 - **Keljfeljancsi** (24.): a felirat minden alkalomnál „keljfeljancsi”. A sorszám a pajzson látszik.
-- **Első king** (10.): a felirat „king”. Marci a 11. sorra írta, de rákérdezésre a 10.-re gondolt („a 10.re”), a hero mintájára. A 7× king felirata maradt.
+- **Első king** (10.): a felirat „king”. Marci a 11. sorra írta, de rákérdezésre a 10.-re gondolt („a 10.re”), a hero mintájára. A 7× king felirata maradt. A teljes név is „első king napod” lett (Marci: „legyen”).
 - Érintett fájlok: `jatek.ts` (teljes nevek, leírás), `JelvenyekPanel.tsx` (feliratok), `Játék – logika.md` (5.1, 7.1).
 
 **Tesztelve böngészőben:**

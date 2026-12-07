@@ -115,7 +115,7 @@ A checklist kitöltése +2 pontot ér.
 - **Edzés:** első edzés; „2 edzés/nap” (egy nap 2-szer tünet nélkül); „3 edzés/nap” (egy nap 3-szor tünet nélkül). Leírásuk (Marci, 2026.12.07.): „Egy nap 2-szer / 3-szor tornáztál, végig korrekt kivitelezéssel.”
 - **Sorozat:** 3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap; a 168 napos „a teljes program minden napján” koronás.
 - **Hero:** első hero napod; 7 hero nap egymás után.
-- **King:** első king nap; 7 king nap egymás után.
+- **King:** első king napod; 7 king nap egymás után.
 - **Legend szint** (2026.12.07.):
   - **Feltétel:** egy teljes szint (a szint első 14 napja) minden napja legalább hero nap.
   - Kitöltetlen nap nem számít hero napnak. Ha az ügyfél 14 nap előtt lép tovább, az a szint nem lehet legend.
