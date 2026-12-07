@@ -2,10 +2,9 @@
 // szintlépés. Ezekhez külön lehetne gratuláló üzenet." — "írd meg").
 // TERVEZET: a szövegeket Marci javítja / jóváhagyja.
 //
-// A program 12 szint (az ügyféltől függően 12 vagy 13, térdfájdalomnál
-// kevesebb, ld. tornaSzintek.ts): 1–5. szint a 10 hetes együttműködés,
-// 6. szinttől a 14 hetes utánkövetés. Az utolsó és az utolsó előtti szint
-// üzenete ezért a tényleges szintszámhoz igazodik, a többi a szint számához.
+// A program 12 szint (Marci, 2026.12.07.: "fix 12"): 1–5. szint a 10 hetes
+// együttműködés, 6–12. szint a 14 hetes utánkövetés. Az utolsó és az utolsó
+// előtti szint üzenete a szintszámból adódik (11., 12.).
 
 const SZINTENKENT: Record<number, string> = {
   2: 'Túl vagy az első két héten! Az eleje a legnehezebb: kialakítani a napi rutint. Ez most megvan, innen építkezünk tovább.',

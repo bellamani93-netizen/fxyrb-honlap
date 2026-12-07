@@ -14,7 +14,8 @@ A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyez
 **Cél (Marci):** „végig a 12 szinten keresztül, vagyis a 10 hét együttműködés és a 14 hét utánkövetés alatt végig motiváltan tartsuk.”
 
 - **12 szint, szintenként 2 hét, összesen 24 hét.** Az 1–5. szint a 10 hetes együttműködés (konzultációkkal), a 6. szinttől a 14 hetes utánkövetés (önállóan).
-- A szintek száma a prototípusban ügyfélfüggő: a tornaszint-sorrend szerint 12 vagy 13, térdfájdalomnál kevesebb. Az idővonal és az üzenetek a tényleges szintszámhoz igazodnak.
+- A játékban és az idővonalon a program **mindenkinél fixen 12 szint** (Marci, 2026.12.07.: „fix 12”).
+  - A tornaszint-sorrend a checklistben továbbra is ügyfélfüggő: 12 vagy 13 szint, térdfájdalomnál kevesebb. Ld. 8. pont.
 - A legnagyobb lemorzsolódási veszély a 6. szinttől van, ezért a jutalmak a vége felé erősödnek:
   - a szintlépés pontja a szint számával nő;
   - a legend szint minden szinten újra megszerezhető;
@@ -198,6 +199,9 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 ## 8. Még nyitott
 
 - A szintlépési üzenetek szövege (tervezet, Marci javítja: `src/data/szintUzenetek.ts`).
-- 12 vagy 13 szint: a specifikáció 12 szintet (24 hetet) ír, a tornaszint-sorrend ügyféltől függően 12 vagy 13 szintes; az idővonal most a tényleges sorrend hosszát követi (Péternél 13).
+- A játék fixen 12 szintes (eldöntve), de a checklist tornaszint-sorrendje ügyféltől függően 12 vagy 13 szintes, térdfájdalomnál 10–11.
+  - 13 szintes sorrendnél a 13. szintre is lehet lépni: a játék ezt is szintlépésnek számolja, az idővonalon pedig mind a 12 szint lezártnak látszik.
+  - Rövidebb sorrendnél a 12. szint nem érhető el, így a „program teljesítve” sem.
+  - Hogy a checklist sorrendje is 12 szintes legyen, az szakmai döntés (melyik gyakorlat marad ki, vagy mi kerül be): Marcié.
 - A pontszámok végleges hangolása a kipróbálás után.
 - Végleges jelvény-ikonok (ha Marci sajátot ad).

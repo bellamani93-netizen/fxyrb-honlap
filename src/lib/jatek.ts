@@ -91,12 +91,15 @@ export type SzintAllapot = {
 }
 
 export type JatekOpciok = {
-  /** a program szintjeinek száma (ügyfélfüggő, ld. tornaSzintek.ts) */
+  /** a program szintjeinek száma (alapból PROGRAM_SZINTEK = 12) */
   szintekSzama?: number
   /** az ügyfél aktuális szintje — a magasabb (visszalépés előtti) szintek nem számítanak */
   aktualisSzint?: number
 }
 
+/** a program szintjeinek száma a játékban és az idővonalon: mindenkinél
+ * fixen 12 (2026.12.07., Marci: "fix 12"), 12 × 2 hét = 24 hét */
+export const PROGRAM_SZINTEK = 12
 /** az együttműködés szintjei (10 hét = 5 × 2 hét); utána utánkövetés */
 export const EGYUTTMUKODES_SZINTEK = 5
 export const SZINT_NAP = 14
@@ -231,7 +234,7 @@ function elo(sor: Map<string, number>, entries: ChecklistEntry[], ma: string) {
 }
 
 export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Record<number, string>, ma: string, opciok: JatekOpciok = {}): JatekAllapot {
-  const szintekSzama = opciok.szintekSzama ?? 12
+  const szintekSzama = opciok.szintekSzama ?? PROGRAM_SZINTEK
   const levelStartDates = Object.fromEntries(
     Object.entries(levelStartDatesIn).filter(([l]) => opciok.aktualisSzint === undefined || Number(l) <= opciok.aktualisSzint),
   ) as Record<number, string>

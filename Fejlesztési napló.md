@@ -2870,3 +2870,13 @@ Marci kérése: „a játék logikát dolgozzuk kicsit át. Az a cél, hogy vég
   - Utána a fülek, az idővonal és a szintlépés ünneplése is jól olvasható, nincs vízszintes túlcsordulás.
 - **Jelvényeim fül:** megjelenik az „első hero nap”, az „első king nap”, az „első legend szint” (0/14) és a „program teljesítve”.
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Játék: a program mindenkinél fixen 12 szint
+
+Marci döntése arra a kérdésre, hogy az idővonal a tényleges tornaszint-sorrendet (12 vagy 13) kövesse-e, vagy legyen mindenkinél 12: „fix 12”.
+
+- A játékban és az idővonalon a program mindenkinél 12 szint (24 hét: 1–5. együttműködés, 6–12. utánkövetés), új `PROGRAM_SZINTEK = 12` állandóval. Az ÜF- és a GYT-oldali számítás is ezt használja.
+- A szintlépési üzenetek ehhez igazodnak: a 11. az utolsó előtti, a 12. az utolsó szint.
+- **Változatlan:** a checklist tornaszint-sorrendje továbbra is ügyfélfüggő (12 vagy 13 szint, térdfájdalomnál kevesebb). Ennek az összehangolása szakmai döntés, nyitott kérdésként bekerült a `Játék – logika.md` 8. pontjába.
+
+**Tesztelve böngészőben:** Péterként (13 szintes sorrend) az idővonalon 1/12 szint és 2/24 hét látszik. A szakaszok: „1–5. szint · 10 hét” és „6–12. szint · 14 hét”, a 12. szint után a cél (várható: 2027.05.14.). A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

@@ -1,9 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useChecklist } from './ChecklistContext'
 import { LOGGED_IN_UF_ID } from '../data/initialClients'
-import { useClients } from './ClientsContext'
-import { suggestedSequence } from '../data/tornaSzintek'
-import { szamolJatek, type JatekAllapot, type Jelveny } from '../lib/jatek'
+import { PROGRAM_SZINTEK, szamolJatek, type JatekAllapot, type Jelveny } from '../lib/jatek'
 
 // Játék (2026.12.04., Marci kérésére) — a bejelentkezett ÜF pontjai és
 // jelvényei a checklistből számolva (ld. lib/jatek.ts), plusz:
@@ -59,10 +57,8 @@ function maISO() {
 
 export function JatekProvider({ children }: { children: ReactNode }) {
   const { getState } = useChecklist()
-  const { clients } = useClients()
-  const client = clients.find((c) => c.id === LOGGED_IN_UF_ID)
-  // a szintek száma ügyfélfüggő (12 vagy 13, térdfájdalomnál kevesebb), ld. tornaSzintek.ts
-  const szintekSzama = client ? suggestedSequence(client.variables).length : 12
+  // a játékban és az idővonalon a program mindenkinél fixen 12 szint (Marci, 2026.12.07.)
+  const szintekSzama = PROGRAM_SZINTEK
   const state = getState(LOGGED_IN_UF_ID)
   const allapot = useMemo(
     () => szamolJatek(state.entries, state.levelStartDates, maISO(), { szintekSzama, aktualisSzint: state.currentLevel }),

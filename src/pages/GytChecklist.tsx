@@ -38,7 +38,7 @@ export default function GytChecklist() {
   // játék (2026.12.04., Marci kérésére): "gyt ne kapjon értesítést, de lásson
   // rá a mérföldkövekre" — az ügyfél pontjai és jelvényei a checklist alatt,
   // csak olvashatóan, verseny nélkül
-  const jatek = useMemo(() => szamolJatek(state.entries, state.levelStartDates, new Date().toISOString().slice(0, 10), { szintekSzama: sequence.length, aktualisSzint: state.currentLevel }), [state.entries, state.levelStartDates, state.currentLevel, sequence.length])
+  const jatek = useMemo(() => szamolJatek(state.entries, state.levelStartDates, new Date().toISOString().slice(0, 10), { aktualisSzint: state.currentLevel }), [state.entries, state.levelStartDates, state.currentLevel])
 
   return (
     <section className="py-3 py-lg-5">
