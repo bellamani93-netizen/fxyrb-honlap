@@ -124,6 +124,19 @@ function Csatlakozas({ alapNev, onKesz, megse }: { alapNev: string; onKesz: (aln
   )
 }
 
+// serleg a dobogón (2026.12.07., Marci kérésére: "a heti versenyen legyen
+// serleg ikon, arany az 1. ezüst a 2. és bronz a 3.-nak") — kitöltött
+// kehely és talp, sötétebb körvonallal, hogy világos és sötét háttéren is
+// kivehető legyen
+function Serleg({ hely }: { hely: number }) {
+  return (
+    <svg className={`verseny-serleg verseny-serleg--${hely}`} width={hely === 1 ? 40 : 32} height={hely === 1 ? 40 : 32} viewBox="0 0 24 24" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path className="verseny-serleg-test" d="M8 4h8v5.2a4 4 0 0 1-8 0z M9.8 17h4.4v3.4H9.8z" />
+      <path fill="none" d="M8 6.2H5.2a3 3 0 0 0 2.9 3.6 M16 6.2h2.8a3 3 0 0 1-2.9 3.6 M12 13.2v3.8 M8.6 20.4h6.8" />
+    </svg>
+  )
+}
+
 export default function VersenyPanel() {
   const { allapot, verseny, setVerseny } = useJatek()
   const [atnevez, setAtnevez] = useState(false)
@@ -178,6 +191,7 @@ export default function VersenyPanel() {
             if (!r) return null
             return (
               <div key={r.alnev} role="listitem" className={`verseny-dobogo-hely verseny-dobogo-hely--${i + 1} ${r.sajat ? 'is-sajat' : ''}`}>
+                <Serleg hely={i + 1} />
                 <span className="verseny-dobogo-nev">
                   {r.alnev}
                   {r.sajat && ' (te)'}

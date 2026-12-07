@@ -2949,3 +2949,13 @@ Marci kérése: „a szintlépés ikonját pontosítsd, elcsúszott a nyíl, nem
 - Dokumentáció: `Játék – logika.md` (az 1. pont táblázata és a verseny fül leírása).
 
 **Tesztelve böngészőben:** a „2. szint” jelvény zárolt és megszerzett pajzson, 150 px-es (ünneplés) és 56 px-es (jelvénytár) méretben is: a nyíl és a lépcső jól elkülönül. A verseny fülön csatlakozás után a dobogó fölött „heti verseny” és „hétfőnként újraindul” látszik, asztalon világos, mobilon (375×812) sötét módban is. Az aktuális betöltésben nincs konzolhiba, `npm run build` hibamentes, a tesztadatokat (álnév is) töröltem a böngészőből.
+
+## 2026.12.07. — Heti verseny: serleg a dobogón
+
+Marci kérése: „a heti versenyen legyen serleg ikon, arany az 1. ezüst a 2. és bronz a 3.-nak”
+
+- A heti verseny dobogóján minden hely fölött, a név fölött egy serleg áll: arany az 1. helyen (40 px), ezüst a 2. és bronz a 3. helyen (32 px).
+- A kehely és a talp ki van töltve a fém színével. A körvonal világos módban a fém sötétebb, sötét módban világosabb árnyalata, így mindkét háttéren kivehető.
+- Dokumentáció: `Játék – logika.md` (a verseny fül leírása).
+
+**Tesztelve böngészőben:** csatlakozás után a dobogón a három serleg a helyes színekkel látszik, asztalon világos és sötét módban, valamint mobilon (375×812) sötét módban is. A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat (álnév is) töröltem a böngészőből.

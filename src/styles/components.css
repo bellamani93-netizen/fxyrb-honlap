@@ -5135,6 +5135,17 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 .verseny-dobogo-hely--2 .verseny-dobogo-oszlop { height: 4.5rem; }
 .verseny-dobogo-hely--3 .verseny-dobogo-oszlop { height: 3.25rem; }
 .verseny-dobogo-hely.is-sajat .verseny-dobogo-nev { color: var(--color-primary); }
+/* serleg a dobogón: arany / ezüst / bronz (2026.12.07.) */
+.verseny-serleg { flex: 0 0 auto; margin-bottom: 0.15rem; }
+.verseny-serleg--1 { stroke: #8A6410; }
+.verseny-serleg--1 .verseny-serleg-test { fill: #E8B931; }
+.verseny-serleg--2 { stroke: #5F6B78; }
+.verseny-serleg--2 .verseny-serleg-test { fill: #C9D0D7; }
+.verseny-serleg--3 { stroke: #7A4521; }
+.verseny-serleg--3 .verseny-serleg-test { fill: #CD8546; }
+[data-theme="dark"] .verseny-serleg--1 { stroke: #F5D873; }
+[data-theme="dark"] .verseny-serleg--2 { stroke: #E3E8ED; }
+[data-theme="dark"] .verseny-serleg--3 { stroke: #E7AA74; }
 .verseny-sajat-hely { text-align: center; }
 .verseny-kategoria { padding: 1rem 1rem 0.85rem; }
 .verseny-kategoria-fej { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
