@@ -166,7 +166,7 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 - **Címerpajzs alakú** (Marci döntése): klasszikus pajzs, egyenes tetővel és csúcsos aljjal. A csúcsjelvények („tünetem elmúlt”, 168 napos sorozat, „minden szint legend”, „program teljesítve”) **koronás, bástyás tetejű** pajzsot kapnak.
 - A pajzson felül az ikon (a jelvény fajtája), alatta a lépcső (pl. „7”, „king”, „−50%”).
 - **Térhatás: csiszolt piramis** (Marci döntése, 2026.12.07.): a megszerzett pajzs lapokra csiszolt. A peremen keskeny ferde keret fut (felül és bal oldalt világos, jobb oldalt sötét), a belső mező pedig három lapból álló alacsony piramis, a csúcsa a pajzs közepén. Fény balról felülről jön.
-- **Bevésett ikon és felirat:** az ikon és a lépcső egy „vájat”. A fény balról felülről jön, ezért a vájat bal felső szélén vastag sötét árnyék, a jobb alsón vastag világos élfény látszik. Ettől olyan, mintha bevésték volna.
+- **Bevésett ikon és felirat:** az ikon és a lépcső egy „vájat”, egyetlen rajzolatként. A mélységet egy SVG-szűrő adja. A fény balról felülről jön, ezért a vájat bal felső belső peremén árnyék látszik, csak a rajzolaton belül. A jobb alsó külső peremén világos élfény látszik, csak a rajzolaton kívül. Ettől olyan, mintha bevésték volna.
 - **Színek** (minden lap a pajzs saját színének árnyalata):
   - teljesítmény: lime pajzs, sötét olívzöld bevésés;
   - tünet: világos módban teal pajzs, fehér bevésés (mint korábban a fehér ikon); sötét módban menta pajzs, sötétzöld bevésés;

@@ -5063,17 +5063,17 @@ html[data-theme='dark'] .cap-today-label { color: var(--navy); }
 .jelveny-pajzs--teljesitmeny {
   --jp-fel: #F3F9A8; --jp-bal: #E4F06A; --jp-jobb: #8E9B16;
   --jp-kozep-fel: #D7E834; --jp-kozep-bal: #DFED55; --jp-kozep-jobb: #BCCB27;
-  --jp-vajat: #464E07; --jp-el: #FCFEE6; --jp-arnyek: #2C3104;
+  --jp-vajat: #5E6809; --jp-el: #FCFEE6; --jp-arnyek: #20240A;
 }
 .jelveny-pajzs--tunet {
   --jp-fel: #4FB3B3; --jp-bal: #1A8C8C; --jp-jobb: #003F3F;
   --jp-kozep-fel: #007373; --jp-kozep-bal: #0B7F7F; --jp-kozep-jobb: #005C5C;
-  --jp-vajat: #FFFFFF; --jp-el: #7FCFCF; --jp-arnyek: #002A2A;
+  --jp-vajat: #FFFFFF; --jp-el: #6CC6C6; --jp-arnyek: #4E8A8A;
 }
 html[data-theme='dark'] .jelveny-pajzs--tunet {
   --jp-fel: #B4EEE2; --jp-bal: #84DFCD; --jp-jobb: #2B8F7C;
   --jp-kozep-fel: #5FD3BC; --jp-kozep-bal: #72DAC5; --jp-kozep-jobb: #45B9A2;
-  --jp-vajat: #10403A; --jp-el: #F2FFFB; --jp-arnyek: #0A2B27;
+  --jp-vajat: #1B544C; --jp-el: #F2FFFB; --jp-arnyek: #04201C;
 }
 .jp-fel { fill: var(--jp-fel); }
 .jp-bal { fill: var(--jp-bal); }
@@ -5083,10 +5083,8 @@ html[data-theme='dark'] .jelveny-pajzs--tunet {
 .jp-kozep-jobb { fill: var(--jp-kozep-jobb); }
 .jelveny-pajzs--teljesitmeny .jelveny-pajzs-ikon, .jelveny-pajzs--tunet .jelveny-pajzs-ikon { stroke: var(--jp-vajat); }
 .jelveny-pajzs--teljesitmeny .jelveny-pajzs-ertek, .jelveny-pajzs--tunet .jelveny-pajzs-ertek { fill: var(--jp-vajat); }
-.jelveny-pajzs .jelveny-pajzs-ikon.is-el { stroke: var(--jp-el); }
-.jelveny-pajzs .jelveny-pajzs-ertek.is-el { fill: var(--jp-el); stroke: var(--jp-el); }
-.jelveny-pajzs .jelveny-pajzs-ikon.is-arnyek { stroke: var(--jp-arnyek); }
-.jelveny-pajzs .jelveny-pajzs-ertek.is-arnyek { fill: var(--jp-arnyek); stroke: var(--jp-arnyek); }
+.jelveny-pajzs .jp-szuro-el { flood-color: var(--jp-el); }
+.jelveny-pajzs .jp-szuro-arnyek { flood-color: var(--jp-arnyek); }
 .jelveny-pajzs--zarolt .jelveny-pajzs-keret { fill: none; stroke: var(--color-text-muted); stroke-width: 2; stroke-dasharray: 4 3; }
 .jelveny-pajzs--zarolt .jelveny-pajzs-ikon { stroke: var(--color-text-muted); }
 .jelveny-pajzs--zarolt .jelveny-pajzs-ertek { fill: var(--color-text-muted); }

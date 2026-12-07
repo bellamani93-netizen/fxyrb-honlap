@@ -3128,3 +3128,23 @@ Marci kérése: „világos módban fehér volt a felirat a zöld pajzson. Most 
 - Nagy (170 px) és kis (48 px) méretben a lime, a koronás és a teal pajzsot világos és sötét módban is megnéztem.
 - GYT-ként Rácz Gergelynél telefonon (375×812), világos módban a teljesítmény- és a tünet-jelvények sorában is olvasható. A teal pajzson fehér a felirat.
 - `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Jelvények: bevésés szűrővel, egyetlen rajzolatként
+
+Marci kérése: „a feliratok térbelisége még nem jó. Most úgy néz ki, mintha ugyanaz le lenne írva 3x kis fedéssel 3 különböző színnel egymásra.”
+
+- **Új bevésés:** a három eltolt másolat helyett az ikon és a felirat egyetlen rajzolat. A mélységet egy SVG-szűrő adja (`JelvenyPajzs.tsx`):
+  - **árnyék:** a vájat bal felső belső peremén, csak a rajzolaton belül, enyhén elmosva;
+  - **élfény:** a jobb alsó külső peremén, csak a rajzolaton kívül.
+  - Így nincs több kontúr egymáson, a betű és az ikon mélyedésnek látszik.
+- **Színek** (`--jp-vajat` / `--jp-arnyek` / `--jp-el` a szűrőhöz igazítva):
+  - lime: közepes olív vájat, sötét belső árnyék;
+  - teal: fehér vájat, szürkés-teal belső árnyék;
+  - menta: sötétzöld vájat, még sötétebb árnyék.
+  - A szűrő színeit a CSS adja (`flood-color`), témánként.
+- Dokumentáció: `Játék – logika.md` (7.0).
+
+**Tesztelve böngészőben:**
+- Nagyon nagy (360 px), nagy (170 px) és kis (48 px) méretben a lime, a koronás és a teal pajzsot világos és sötét módban is megnéztem.
+- Egy rajzolatnak látszik, mélyedésként. A kis méretben is olvasható.
+- `npm run build` hibamentes.

@@ -69,35 +69,18 @@ export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: 
   const fs = jelveny.ertek.length <= 2 ? 15 : jelveny.ertek.length <= 3 ? 13 : 11
   const korvonal = jelveny.koronas ? PAJZS_KORONAS : PAJZS
   // bevésés (2026.12.07., Marci: "Az ikonok és feliratok olyanok legyenek,
-  // mintha bevésés lenne a pajzson"; utána: "Legyen mindenhol vastagabb a
-  // fény-árnyék hatás az ikonok körül"): a fény balról felülről jön, így a
-  // vájat bal felső falán árnyék, a jobb alsón élfény látszik. Mindkettő
-  // egy-egy eltolt, a vájatnál vastagabb rajzolat a vájat alatt.
-  type Reteg = 'arnyek' | 'el' | 'fo'
-  const ELTOLAS: Record<Reteg, [number, number]> = { arnyek: [-0.8, -0.9], el: [0.9, 1.0], fo: [0, 0] }
-  const retegOsztaly = (r: Reteg) => (r === 'fo' ? '' : ` is-${r}`)
-  const ikon = (r: Reteg) => (
-    <g
-      transform={`translate(${19 + ELTOLAS[r][0]} ${iy + ELTOLAS[r][1]}) scale(1.0833)`}
-      className={`jelveny-pajzs-ikon${retegOsztaly(r)}`}
-      fill="none"
-      strokeWidth={r === 'fo' ? 1.9 : 2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+  // mintha bevésés lenne a pajzson" … "Legyen mindenhol vastagabb a
+  // fény-árnyék hatás" … "Most úgy néz ki, mintha ugyanaz le lenne írva 3x"):
+  // az ikon és a felirat egyetlen rajzolat, egy SVG-szűrő adja a mélységet.
+  // A fény balról felülről jön: a vájat bal felső belső peremén árnyék (csak
+  // a rajzolaton belül), a jobb alsó külső peremén élfény (csak azon kívül).
+  const ikon = (
+    <g transform={`translate(19 ${iy}) scale(1.0833)`} className="jelveny-pajzs-ikon" fill="none" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
       <path d={IKON_PATH[jelveny.ikon]} />
     </g>
   )
-  const felirat = (r: Reteg) => (
-    <text
-      x={32 + ELTOLAS[r][0]}
-      y={ty + ELTOLAS[r][1]}
-      textAnchor="middle"
-      className={`jelveny-pajzs-ertek${retegOsztaly(r)}`}
-      fontSize={fs}
-      strokeWidth={r === 'fo' ? undefined : 0.7}
-      strokeLinejoin="round"
-    >
+  const felirat = (
+    <text x={32} y={ty} textAnchor="middle" className="jelveny-pajzs-ertek" fontSize={fs}>
       {jelveny.ertek}
     </text>
   )
@@ -109,6 +92,22 @@ export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: 
             <clipPath id={vagas}>
               <path d={korvonal} />
             </clipPath>
+            <filter id={`${vagas}-v`} x="-20%" y="-20%" width="140%" height="140%">
+              <feOffset in="SourceAlpha" dx={0.75} dy={0.85} result="le" />
+              <feComposite in="SourceAlpha" in2="le" operator="out" result="belsoPerem" />
+              <feGaussianBlur in="belsoPerem" stdDeviation={0.25} result="belsoElmos" />
+              <feFlood className="jp-szuro-arnyek" />
+              <feComposite in2="belsoElmos" operator="in" />
+              <feComposite in2="SourceAlpha" operator="in" result="arnyek" />
+              <feComposite in="le" in2="SourceAlpha" operator="out" result="kulsoPerem" />
+              <feFlood className="jp-szuro-el" />
+              <feComposite in2="kulsoPerem" operator="in" result="el" />
+              <feMerge>
+                <feMergeNode in="el" />
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="arnyek" />
+              </feMerge>
+            </filter>
           </defs>
           <g clipPath={`url(#${vagas})`}>
             <path className="jp-jobb" d={korvonal} />
@@ -118,16 +117,18 @@ export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: 
             <path className="jp-kozep-bal" d={LAP_KOZEP_BAL} />
             <path className="jp-kozep-jobb" d={LAP_KOZEP_JOBB} />
           </g>
-          {ikon('arnyek')}
-          {felirat('arnyek')}
-          {ikon('el')}
-          {felirat('el')}
+          <g filter={`url(#${vagas}-v)`}>
+            {ikon}
+            {felirat}
+          </g>
         </>
       ) : (
-        <path className="jelveny-pajzs-keret" d={jelveny.koronas ? PAJZS_KORONAS_KERET : PAJZS_KERET} />
+        <>
+          <path className="jelveny-pajzs-keret" d={jelveny.koronas ? PAJZS_KORONAS_KERET : PAJZS_KERET} />
+          {ikon}
+          {felirat}
+        </>
       )}
-      {ikon('fo')}
-      {felirat('fo')}
     </svg>
   )
 }
