@@ -2921,3 +2921,21 @@ Marci kérése: „az idővonal részt kicsit takarítsuk, túl sok az infó (ne
 - Péterként az 1. szinten (ahol a demóadatok miatt már nem lehet legend) az aktuális szint csak a napokat, az edzésnapot és a pontot mutatja, legend-sor nélkül.
 - Szintlépés után a 2. szintnél „legend esély: 0/14 hero nap” látszik. Üzenet sehol nincs az idővonalon.
 - A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Idővonal: 12 szint, az utánkövetés a 7. szinttől, külön fejléc
+
+Marci kérése: „az idővonalon sem kell a 13. szint. Az utánkövetés a 7. szinttől indul, hiszen a 6. alkalmon még személyesen betanítja a gyt a 6. szintet. az idővonal fölötti feliratok összezavaróak, olyan, mintha a skála felirata lenne, ezt vizuálisan különítsd el.”
+
+- **13. szint:** az idővonalon nem jelenik meg; megszűnt az „extra” szakasz, és a fejlécben sem áll „extra”. A játékban (jelvény, szintlépési üzenet) a 13. szint továbbra is extra.
+- **Szakaszok:** együttműködés az 1–6. szint, utánkövetés a 7–12. szint (`EGYUTTMUKODES_SZINTEK = 6`). A szakaszok leírása: „1–6. szint · konzultációkkal”, „7–12. szint · önállóan”. A hetek számát kivettem belőle, mert a 6. szinttel együtt már nem a 10 hetes együttműködésről szól. A haladássáv jelölője a 6. szint végére került.
+- **Fejléc:** a szint, a hét és a legend szint külön, színezett csempékbe került. Alattuk, vonallal elválasztva, „a program haladása” felirat százalékkal, a sáv, és a sáv alatt a két szakasz neve a saját része alatt. A jobb felső „együttműködés” felirat megszűnt, mert a sáv alatt már látszik.
+- **Szintlépési üzenet-tervezetek** az új felosztáshoz igazítva (`src/data/szintUzenetek.ts`):
+  - 5.: „Még két szint, és önállóan folytatod…”;
+  - 6.: az együttműködés utolsó, személyesen betanított szintje;
+  - 7.: „Mostantól önállóan folytatod…”;
+  - 8.: „Megvan az első önálló szinted!”;
+  - 9.: „Négy hónapja tartod a ritmust…”;
+  - 10.: „Túl vagy a program háromnegyedén…”.
+- Dokumentáció: `Játék – logika.md` (0. és 7.1).
+
+**Tesztelve böngészőben:** Péterként (13 szintes sorrend) az idővonalon az együttműködés az 1–6., az utánkövetés a 7–12. szintet mutatja, utána a cél; 13. szint nincs. A fejlécben a három szám külön csempében van, alattuk „a program haladása 6%”, a sáv, és alatta „együttműködés” / „utánkövetés” a megfelelő rész alatt. Világos módban asztalon, sötét módban mobilon (375×812) is rendben: mobilon a két sorba törő „legend szint” felirat mellett a számok egy vonalban maradnak. Az aktuális betöltésben nincs konzolhiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

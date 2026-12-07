@@ -69,7 +69,7 @@ export type JatekAllapot = {
 export type SzintAllapot = {
   szint: number
   allapot: 'kesz' | 'aktualis' | 'jovo'
-  /** együttműködés (1–5. szint, 10 hét), utánkövetés (6–12. szint) vagy
+  /** együttműködés (1–6. szint), utánkövetés (7–12. szint) vagy
    * extra (a 13. szint, ha az ügyfél tornaszint-sorrendje 13 szintes) */
   szakasz: 'egyuttmukodes' | 'utankovetes' | 'extra'
   /** kezdőnap; jövőbeli szintnél a várható (2 hetente) */
@@ -104,8 +104,10 @@ export type JatekOpciok = {
 /** a program szintjeinek száma a játékban és az idővonalon: mindenkinél
  * fixen 12 (2026.12.07., Marci: "fix 12"), 12 × 2 hét = 24 hét */
 export const PROGRAM_SZINTEK = 12
-/** az együttműködés szintjei (10 hét = 5 × 2 hét); utána utánkövetés */
-export const EGYUTTMUKODES_SZINTEK = 5
+/** az együttműködés szintjei az idővonalon: 1–6. szint — a 6. szintet a
+ * gyógytornász a 6. alkalmon még személyesen tanítja be, az utánkövetés a
+ * 7. szinttől indul (2026.12.07., Marci) */
+export const EGYUTTMUKODES_SZINTEK = 6
 export const SZINT_NAP = 14
 /** legend szint bónusza */
 export const LEGEND_PONT = 100

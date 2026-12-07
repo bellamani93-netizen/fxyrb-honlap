@@ -17,9 +17,14 @@ import { JatekIkonSvg } from './JelvenyPajzs'
 // csak a szintlépéskor látszanak, itt nem; a legend-esély csak addig látszik,
 // amíg még elérhető.
 // A jövőbeli szintek gyakorlatát nem áruljuk el előre.
-// A program mindenkinél 12 szint; ha az ügyfél tornaszint-sorrendje 13
-// szintes, a 13. szint külön "extra" szakaszként a cél után jelenik meg
-// (Marci, 2026.12.07.).
+// A program mindenkinél 12 szint; a 13. szint (ha az ügyfél tornaszint-
+// sorrendje 13 szintes) az idővonalon nem jelenik meg (Marci, 2026.12.07.:
+// "az idővonalon sem kell a 13. szint").
+// Az együttműködés az 1–6. szint, az utánkövetés a 7. szinttől indul ("a 6.
+// alkalmon még személyesen betanítja a gyt a 6. szintet").
+// A fejléc számai külön csempékben, a program haladássávja alatta, saját
+// felirattal és a két szakasz nevével (Marci: "az idővonal fölötti feliratok
+// összezavaróak, olyan, mintha a skála felirata lenne").
 
 function formatDatum(iso: string) {
   const [y, m, d] = iso.split('-')
@@ -106,53 +111,61 @@ export default function IdovonalPanel() {
   const { clients } = useClients()
   const client = clients.find((c) => c.id === LOGGED_IN_UF_ID)
   const sorrend = client ? suggestedSequence(client.variables) : []
-  const szintek = allapot.szintek
+  // a 13. (extra) szint nem kerül az idővonalra
+  const szintek = allapot.szintek.filter((sz) => sz.szakasz !== 'extra')
   const aktualis = szintek.find((sz) => sz.allapot === 'aktualis')
   const elso = szintek[0]
+  const osszNap = szintekSzama * SZINT_NAP
   const osszHet = szintekSzama * 2
   const ma = new Date().toISOString().slice(0, 10)
-  const elteltNap = elso && elso.allapot !== 'jovo' ? Math.min(szintekSzama * SZINT_NAP, Math.round((Date.parse(ma) - Date.parse(elso.kezdet)) / 86400000) + 1) : 0
+  const elteltNap = elso && elso.allapot !== 'jovo' ? Math.min(osszNap, Math.round((Date.parse(ma) - Date.parse(elso.kezdet)) / 86400000) + 1) : 0
   const het = Math.min(osszHet, Math.max(1, Math.ceil(elteltNap / 7)))
+  const szazalek = Math.min(100, Math.round((elteltNap / osszNap) * 100))
+  const egyuttmukodesArany = (EGYUTTMUKODES_SZINTEK / szintekSzama) * 100
   const program = allapot.jelvenyek.find((j) => j.id === 'program')
-  const utolso = szintek.filter((sz) => sz.szakasz !== 'extra').pop()
+  const utolso = szintek[szintek.length - 1]
   const legendDb = szintek.filter((sz) => sz.legend).length
 
   const szakaszok: { kulcs: SzintAllapot['szakasz']; cim: string; leiras: string }[] = [
-    { kulcs: 'egyuttmukodes', cim: 'együttműködés', leiras: `1–${EGYUTTMUKODES_SZINTEK}. szint · ${EGYUTTMUKODES_SZINTEK * 2} hét, konzultációkkal` },
-    { kulcs: 'utankovetes', cim: 'utánkövetés', leiras: `${EGYUTTMUKODES_SZINTEK + 1}–${szintekSzama}. szint · ${(szintekSzama - EGYUTTMUKODES_SZINTEK) * 2} hét, önállóan` },
-    ...(szintek.some((sz) => sz.szakasz === 'extra') ? [{ kulcs: 'extra' as const, cim: 'extra', leiras: 'a program után, ráadásként' }] : []),
+    { kulcs: 'egyuttmukodes', cim: 'együttműködés', leiras: `1–${EGYUTTMUKODES_SZINTEK}. szint · konzultációkkal` },
+    { kulcs: 'utankovetes', cim: 'utánkövetés', leiras: `${EGYUTTMUKODES_SZINTEK + 1}–${szintekSzama}. szint · önállóan` },
   ]
 
   return (
     <div className="idovonal-panel">
       <div className="card-fyb mb-3">
-        <div className="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
-          <h2 className="h6 mb-0">a programod</h2>
-          {aktualis && (
-            <span className="small" style={{ color: 'var(--color-text-muted)' }}>
-              {aktualis.szakasz === 'egyuttmukodes' ? 'együttműködés' : aktualis.szakasz === 'utankovetes' ? 'utánkövetés' : 'extra szint'}
-            </span>
-          )}
-        </div>
+        <h2 className="h6 mb-0">a programod</h2>
         <div className="idovonal-osszegzo">
-          <div>
+          <div className="idovonal-stat">
             <span className="jatek-stat-cimke">szint</span>
-            <span className="idovonal-nagy">{aktualis?.szakasz === 'extra' ? 'extra' : `${aktualis?.szint ?? szintekSzama}/${szintekSzama}`}</span>
+            <span className="idovonal-nagy">
+              {aktualis?.szint ?? szintekSzama}/{szintekSzama}
+            </span>
           </div>
-          <div>
+          <div className="idovonal-stat">
             <span className="jatek-stat-cimke">hét</span>
             <span className="idovonal-nagy">
               {het}/{osszHet}
             </span>
           </div>
-          <div>
+          <div className="idovonal-stat">
             <span className="jatek-stat-cimke">legend szint</span>
             <span className="idovonal-nagy">{legendDb}</span>
           </div>
         </div>
-        <div className="idovonal-halad idovonal-halad--program" role="progressbar" aria-valuemin={0} aria-valuemax={szintekSzama * SZINT_NAP} aria-valuenow={elteltNap} aria-label="a program haladása">
-          <span style={{ width: `${Math.min(100, (elteltNap / (szintekSzama * SZINT_NAP)) * 100)}%` }} />
-          <i style={{ left: `${(EGYUTTMUKODES_SZINTEK / szintekSzama) * 100}%` }} title="az együttműködés vége" />
+        <div className="idovonal-program">
+          <div className="idovonal-program-fej">
+            <span>a program haladása</span>
+            <strong>{szazalek}%</strong>
+          </div>
+          <div className="idovonal-halad idovonal-halad--program" role="progressbar" aria-valuemin={0} aria-valuemax={osszNap} aria-valuenow={elteltNap} aria-label="a program haladása">
+            <span style={{ width: `${szazalek}%` }} />
+            <i style={{ left: `${egyuttmukodesArany}%` }} />
+          </div>
+          <div className="idovonal-program-szakaszok" aria-hidden="true">
+            <span style={{ width: `${egyuttmukodesArany}%` }}>együttműködés</span>
+            <span>utánkövetés</span>
+          </div>
         </div>
       </div>
 

@@ -13,19 +13,19 @@ A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyez
 
 **Cél (Marci):** „végig a 12 szinten keresztül, vagyis a 10 hét együttműködés és a 14 hét utánkövetés alatt végig motiváltan tartsuk.”
 
-- **12 szint, szintenként 2 hét, összesen 24 hét.** Az 1–5. szint a 10 hetes együttműködés (konzultációkkal), a 6. szinttől a 14 hetes utánkövetés (önállóan).
+- **12 szint, szintenként 2 hét, összesen 24 hét.** Az 1–6. szint az együttműködés (konzultációkkal), a 7. szinttől az utánkövetés (önállóan). A 6. szintet a gyógytornász a 6. alkalmon még személyesen tanítja be, ezért az idővonalon az együttműködéshez tartozik (Marci, 2026.12.07.: „Az utánkövetés a 7. szinttől indul, hiszen a 6. alkalmon még személyesen betanítja a gyt a 6. szintet.”).
 - A program **mindenkinél 12 szint** (Marci, 2026.12.07.: „fix 12” és „mindenkinél 12 szint az együttműködés. a 13. az csak extra.”).
   - Ha az ügyfél tornaszint-sorrendje 13 szintes, a 13. szint **extra**.
-  - Az idővonalon a cél után külön „extra” szakaszban jelenik meg, a szintlépésnek saját üzenete van („Ez már ráadás!…”), a jelvénye „13. szint (extra)”.
+  - Az idővonalon nem jelenik meg (Marci, 2026.12.07.: „az idővonalon sem kell a 13. szint”). A szintlépésnek saját üzenete van („Ez már ráadás!…”), a jelvénye „13. szint (extra)”.
   - A „program teljesítve” a 12. szinthez kötött; a legend-lépcsők is a 12 programszintet számolják.
   - A rövidebb (pl. térdfájdalom miatti) sorrend pótlása meg van oldva (Marci, 2026.12.07.). A játék logikája szempontjából mindenki 12 szinten megy végig.
-- A legnagyobb lemorzsolódási veszély a 6. szinttől van, ezért a jutalmak a vége felé erősödnek:
+- A legnagyobb lemorzsolódási veszély az önálló folytatástól (7. szint) van, ezért a jutalmak a vége felé erősödnek:
   - a szintlépés pontja a szint számával nő;
   - a legend szint minden szinten újra megszerezhető;
   - a sorozat csúcsa a teljes program;
   - a program végén záró jelvény és üzenet jár.
 - **Szintlépés:** minden szintlépéskor saját gratuláló üzenet (tervezet: `src/data/szintUzenetek.ts`, Marci javítja), alatta a most lezárt szint számokban: edzésnapok, tünet nélküli edzések, átlagos nem hajolás, pont.
-  - Kiemelt üzenetek: a 6. szint (önálló folytatás), az utolsó előtti és az utolsó szint, valamint a program vége.
+  - Kiemelt üzenetek: a 6. szint (az együttműködés utolsó, személyesen betanított szintje), a 7. szint (önálló folytatás), az utolsó előtti és az utolsó szint, valamint a program vége.
 - **Idővonal:** az eredményeim oldalon külön fül, ahol a program végig követhető (ld. 7.1).
 
 ## 1. Alapelv: két külön pálya
@@ -176,8 +176,8 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
     - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.
   - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), heti dobogó a saját helyezéssel, örök ranglisták a rekordokra. Az örök ranglistán minden kategória külön dobozban van, a dobozon a kategória jelvényével (2026.12.04., Marci). Mindegyik az első 5 nevet mutatja; ha az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és helyezése. A többi név nem látszik, nincs görgetés. Az álnév módosítható, a versenyből ki lehet lépni.
   - **idővonal** (2026.12.07., Marci: „legyen egy idővonal, ahol követni is tudja”):
-    - **Fent:** hányadik szint és hét a programból, a legend szintek száma, és a program haladássávja jelöléssel az együttműködés végénél.
-    - **Alatta két szakasz:** együttműködés (1–5. szint) és utánkövetés (6. szinttől), a végén a cél.
+    - **Fent:** külön csempékben hányadik szint és hét a programból, valamint a legend szintek száma. Alattuk, vonallal elválasztva, „a program haladása” százalékkal és a haladássáv, jelöléssel az együttműködés végénél; a sáv alatt a két szakasz neve (Marci, 2026.12.07.: a számok korábban úgy hatottak, mintha a sáv skálájának feliratai lennének).
+    - **Alatta két szakasz:** együttműködés (1–6. szint) és utánkövetés (7–12. szint), a végén a cél. A 13. (extra) szint nem jelenik meg.
     - **Lezárt szint:** pipa, dátumok, edzésnapok, tünet nélküli edzések, átlagos nem hajolás, pont, jelvények és a legend-jelölés.
     - **Aktuális szint:** „most itt tartasz”, a szint napjai haladássávval, edzésnap, pont és a legend-esély (pl. „legend esély: 5/14 hero nap”), de csak amíg még elérhető. Ha már nem lehet meg, nem írjuk ki (Marci, 2026.12.07.).
     - **Jövőbeli szint:** csak a várható időpont, a gyakorlatot nem árulja el előre.

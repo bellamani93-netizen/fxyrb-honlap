@@ -2,20 +2,22 @@
 // szintlépés. Ezekhez külön lehetne gratuláló üzenet." — "írd meg").
 // TERVEZET: a szövegeket Marci javítja / jóváhagyja.
 //
-// A program 12 szint (Marci, 2026.12.07.: "fix 12"): 1–5. szint a 10 hetes
-// együttműködés, 6–12. szint a 14 hetes utánkövetés. Az utolsó és az utolsó
-// előtti szint üzenete a szintszámból adódik (11., 12.). A 13. szint (ha az
-// ügyfél tornaszint-sorrendje 13 szintes) csak extra, saját üzenettel.
+// A program 12 szint (Marci, 2026.12.07.: "fix 12"): 1–6. szint az
+// együttműködés (a 6. szintet a gyógytornász a 6. alkalmon még személyesen
+// tanítja be), a 7. szinttől az utánkövetés. Az utolsó és az utolsó előtti
+// szint üzenete a szintszámból adódik (11., 12.). A 13. szint (ha az ügyfél
+// tornaszint-sorrendje 13 szintes) csak extra, saját üzenettel.
 
 const SZINTENKENT: Record<number, string> = {
   2: 'Túl vagy az első két héten! Az eleje a legnehezebb: kialakítani a napi rutint. Ez most megvan, innen építkezünk tovább.',
   3: 'Egy hónapja csinálod. A napi torna lassan a napod természetes része lesz, és pont ez a cél.',
   4: 'Félúton jársz az együttműködésben. Amit eddig felépítettél, az a te kitartásod eredménye.',
-  5: 'Elkezdődött az együttműködés utolsó szintje. Használd ki a konzultációkat: kérdezz bátran mindent, amit később egyedül is tudni szeretnél.',
-  6: 'Mostantól önállóan folytatod, és ez nagy lépés. A gyógytornászod az utánkövetés alatt is látja a checklistedet, kérdést pedig bármikor küldhetsz.',
-  7: 'Megvan az első önálló szinted! Bebizonyítottad, hogy egyedül is megy.',
-  8: 'Négy hónapja tartod a ritmust. Sokaknál ilyenkor alábbhagy a lendület, nálad nem.',
-  9: 'Túl vagy a program kétharmadán. Minden rögzített nap számít.',
+  5: 'Még két szint, és önállóan folytatod. Használd ki a konzultációkat: kérdezz bátran mindent, amit később egyedül is tudni szeretnél.',
+  6: 'Az együttműködés utolsó szintje: ezt még a gyógytornászod tanítja be személyesen. Ha van még kérdésed, most tedd fel.',
+  7: 'Mostantól önállóan folytatod, és ez nagy lépés. A gyógytornászod az utánkövetés alatt is látja a checklistedet, kérdést pedig bármikor küldhetsz.',
+  8: 'Megvan az első önálló szinted! Bebizonyítottad, hogy egyedül is megy.',
+  9: 'Négy hónapja tartod a ritmust. Sokaknál ilyenkor alábbhagy a lendület, nálad nem.',
+  10: 'Túl vagy a program háromnegyedén. Minden rögzített nap számít.',
 }
 
 /** a szintre lépéskor megjelenő gratuláló üzenet */
