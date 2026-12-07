@@ -69,22 +69,35 @@ export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: 
   const fs = jelveny.ertek.length <= 2 ? 15 : jelveny.ertek.length <= 3 ? 13 : 11
   const korvonal = jelveny.koronas ? PAJZS_KORONAS : PAJZS
   // bevésés (2026.12.07., Marci: "Az ikonok és feliratok olyanok legyenek,
-  // mintha bevésés lenne a pajzson"): a vájat a pajzsnál sötétebb, alatta
-  // jobbra-lefelé egy vékony világos él — a vájat alsó falán megcsillanó fény
-  const ikon = (el: boolean) => (
+  // mintha bevésés lenne a pajzson"; utána: "Legyen mindenhol vastagabb a
+  // fény-árnyék hatás az ikonok körül"): a fény balról felülről jön, így a
+  // vájat bal felső falán árnyék, a jobb alsón élfény látszik. Mindkettő
+  // egy-egy eltolt, a vájatnál vastagabb rajzolat a vájat alatt.
+  type Reteg = 'arnyek' | 'el' | 'fo'
+  const ELTOLAS: Record<Reteg, [number, number]> = { arnyek: [-0.8, -0.9], el: [0.9, 1.0], fo: [0, 0] }
+  const retegOsztaly = (r: Reteg) => (r === 'fo' ? '' : ` is-${r}`)
+  const ikon = (r: Reteg) => (
     <g
-      transform={`translate(${19 + (el ? 0.6 : 0)} ${iy + (el ? 0.7 : 0)}) scale(1.0833)`}
-      className={`jelveny-pajzs-ikon${el ? ' is-el' : ''}`}
+      transform={`translate(${19 + ELTOLAS[r][0]} ${iy + ELTOLAS[r][1]}) scale(1.0833)`}
+      className={`jelveny-pajzs-ikon${retegOsztaly(r)}`}
       fill="none"
-      strokeWidth={1.9}
+      strokeWidth={r === 'fo' ? 1.9 : 2.5}
       strokeLinecap="round"
       strokeLinejoin="round"
     >
       <path d={IKON_PATH[jelveny.ikon]} />
     </g>
   )
-  const felirat = (el: boolean) => (
-    <text x={32 + (el ? 0.6 : 0)} y={ty + (el ? 0.7 : 0)} textAnchor="middle" className={`jelveny-pajzs-ertek${el ? ' is-el' : ''}`} fontSize={fs}>
+  const felirat = (r: Reteg) => (
+    <text
+      x={32 + ELTOLAS[r][0]}
+      y={ty + ELTOLAS[r][1]}
+      textAnchor="middle"
+      className={`jelveny-pajzs-ertek${retegOsztaly(r)}`}
+      fontSize={fs}
+      strokeWidth={r === 'fo' ? undefined : 0.7}
+      strokeLinejoin="round"
+    >
       {jelveny.ertek}
     </text>
   )
@@ -105,14 +118,16 @@ export default function JelvenyPajzs({ jelveny, size = 64, megvan }: { jelveny: 
             <path className="jp-kozep-bal" d={LAP_KOZEP_BAL} />
             <path className="jp-kozep-jobb" d={LAP_KOZEP_JOBB} />
           </g>
-          {ikon(true)}
-          {felirat(true)}
+          {ikon('arnyek')}
+          {felirat('arnyek')}
+          {ikon('el')}
+          {felirat('el')}
         </>
       ) : (
         <path className="jelveny-pajzs-keret" d={jelveny.koronas ? PAJZS_KORONAS_KERET : PAJZS_KERET} />
       )}
-      {ikon(false)}
-      {felirat(false)}
+      {ikon('fo')}
+      {felirat('fo')}
     </svg>
   )
 }

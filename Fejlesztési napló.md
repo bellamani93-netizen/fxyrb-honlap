@@ -3112,3 +3112,19 @@ Marci kérése (a jelvények térbeliségéről kért 3×5 design-ötlet után):
 - Ügyfélként (tesztadatokkal) a jelvényeim fülön a sorokban (48 px) és a kattintásra nyíló részletben is olvasható. Mobilon (375×812) sötét módban is rendben.
 - GYT-ként Rácz Gergelynél a tünet-pajzsok (intenzitás, időtartam, keljfeljancsi) világos módban asztali nézetben, sötét módban mobilon is jól olvashatók.
 - `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Jelvények: fehér felirat a teal pajzson, vastagabb bevésés
+
+Marci kérése: „világos módban fehér volt a felirat a zöld pajzson. Most is legyen fehér. Legyen mindenhol vastagabb a fény-árnyék hatás az ikonok körül”
+
+- **Teal pajzs (világos mód):** az ikon és a felirat újra fehér. A pajzs lapjai visszakapták az eredeti, sötétebb teal árnyalatokat, hogy a fehér jól olvasható legyen.
+- **Vastagabb fény-árnyék** (minden pajzson):
+  - Az ikon és a felirat mostantól három rétegből áll. Felül van a vájat, alatta a bal felső falon egy sötét árnyék, a jobb alsón egy világos élfény (a fény balról felülről jön).
+  - Az árnyék és az élfény nagyobb eltolással és vastagabb vonallal rajzolódik, mint korábban az élfény egyedül.
+  - Új CSS-változó: `--jp-arnyek` (lime, teal és menta pajzsonként).
+- Dokumentáció: `Játék – logika.md` (7.0).
+
+**Tesztelve böngészőben:**
+- Nagy (170 px) és kis (48 px) méretben a lime, a koronás és a teal pajzsot világos és sötét módban is megnéztem.
+- GYT-ként Rácz Gergelynél telefonon (375×812), világos módban a teljesítmény- és a tünet-jelvények sorában is olvasható. A teal pajzson fehér a felirat.
+- `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
