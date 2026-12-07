@@ -107,6 +107,8 @@ function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszoli
   const [szel, setSzel] = useState({ bal: false, jobb: false })
   const megszerzett = jelvenyek.filter((j) => j.datum).length
   const kiv = jelvenyek.find((j) => j.id === kivalasztott)
+  // a GYT csak a nem tegező leírást látja (a többi az ügyfélnek szól)
+  const leirassal = !!kiv && (nevMegszolitas === 'te' || !!kiv.semleges)
 
   function frissit() {
     const el = sorRef.current
@@ -168,12 +170,12 @@ function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszoli
               {ujak.has(kiv.id) && <span className="jelveny-reszlet-uj"> új!</span>}
             </div>
             <div className="small" style={{ color: 'var(--color-text-muted)' }}>
-              {nevMegszolitas === 'te' ? kiv.leiras : ''}
+              {leirassal ? kiv.leiras : ''}
               {kiv.datum
-                ? `${nevMegszolitas === 'te' ? ' — ' : ''}megszerezve: ${formatDatum(kiv.datum)}`
+                ? `${leirassal ? ' — ' : ''}megszerezve: ${formatDatum(kiv.datum)}`
                 : kiv.halad
-                  ? `${nevMegszolitas === 'te' ? ' — ' : ''}jelenleg ${Math.max(0, kiv.halad.most)}${kiv.halad.egyseg ?? ''}/${kiv.halad.cel}${kiv.halad.egyseg ?? ''}`
-                  : `${nevMegszolitas === 'te' ? ' — ' : ''}még nincs meg`}
+                  ? `${leirassal ? ' — ' : ''}jelenleg ${Math.max(0, kiv.halad.most)}${kiv.halad.egyseg ?? ''}/${kiv.halad.cel}${kiv.halad.egyseg ?? ''}`
+                  : `${leirassal ? ' — ' : ''}még nincs meg`}
             </div>
           </div>
         </div>

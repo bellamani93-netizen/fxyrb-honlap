@@ -3073,3 +3073,24 @@ Marci kérése: „csinálj olyan ügyfelet, akinél van már 2 szintnyi lassú 
   - a jelvények között a „keljfeljancsi” sorban „1×” áll, kattintásra „megszerezve: 2026.12.04.”;
   - pontosan 1 keljfeljancsi jött ki, a rövid visszaesésekért nem járt.
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Keljfeljancsi: dőlő ikon és magyarázat
+
+Marci kérése: „az ikonon módosíts a keljfeljancsi dőljön 30 fokban jobbra és egy balra nyíl mutassa az ívet, amerre fel fog állni. Magyarázat is legyen, ha lekattintom: Keljfeljancsi-díj: sikerült kimászni egy gödörből tünetromlás után. Ez is a játék része!”
+
+- **Ikon** (`keljfel`, `JelvenyPajzs.tsx`):
+  - A figura a test közepe körül 30 fokban jobbra dől, így a talppontja a helyén marad. Alatta rövid vízszintes talajvonal van.
+  - A fej közvetlenül a testen ül, rajta hegyes sapka; ebből látszik a dőlés iránya.
+  - Fölötte jobbról balra futó ív, a végén balra mutató nyílheggyel: erre áll fel.
+  - Az első dőlő változat túlságosan a ♂ jelre hasonlított, ezért került bele a talajvonal, és ezért ül a fej közvetlenül a testen. A felemelt karok kis méretben füleknek látszottak, ezért kimaradtak.
+  - Sapka nélkül a dőlés alig látszott, ezért a sapka maradt.
+- **Leírás:** „Keljfeljancsi-díj: sikerült kimászni egy gödörből tünetromlás után. Ez is a játék része!”
+  - Kattintásra a jelvény alatt jelenik meg, a megszerzés dátumával.
+  - A GYT-nézetben is látszik (új `semleges` jelölés a jelvényen), mert nem tegező szöveg. A többi jelvénynél a GYT továbbra is csak a dátumot látja.
+- Dokumentáció: `Játék – logika.md` (5.2).
+
+**Tesztelve böngészőben:**
+- Az ikont nagyban (300 px), a pajzson ünneplési (150 px) és jelvénytári méretben is megnéztem.
+- Ügyfél-nézetben (tesztadatokkal) és GYT-ként Rácz Gergelynél is: kattintásra „1. keljfeljancsi — Keljfeljancsi-díj: … Ez is a játék része! — megszerezve: 2026.12.04.” jelenik meg.
+- GYT-ként a 3 napos sorozat jelvényénél továbbra is csak a dátum látszik.
+- Mobilon (375×812) sötét módban is rendben. `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

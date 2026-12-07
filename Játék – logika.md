@@ -134,6 +134,8 @@ A javulást mindig az utolsó 7 nap átlagával mérjük az első checklist-naph
   - **Romlás előtti szint:** a romlás előtti 3 kitöltött nap átlaga, külön az intenzitásra és az időtartamra.
   - **Romlás:** legalább 3 egymást követő kitöltött nap, amikor az intenzitás és/vagy az időtartam e szint fölött van (akár tovább nő, akár ott marad). A kitöltetlen napokat átugorjuk.
   - **Visszajavulás:** az első nap, amikor az intenzitás és az időtartam is legfeljebb a romlás előtti szinten van. A jelvény ezen a napon jár. Amíg a romlás tart, nincs jelvény.
+  - **Leírás** (kattintásra; Marci szövege): „Keljfeljancsi-díj: sikerült kimászni egy gödörből tünetromlás után. Ez is a játék része!” Mivel nem tegező, a GYT-nézetben is látszik (a többi jelvénynél a GYT csak a dátumot látja).
+  - **Ikon:** a talajon álló figura (kerek test, fej hegyes sapkával) 30 fokban jobbra dől, fölötte balra mutató ív jelzi, amerre fel fog állni.
 
 ## 6. Verseny
 

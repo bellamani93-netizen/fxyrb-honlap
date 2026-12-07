@@ -23,6 +23,8 @@ export type Jelveny = {
   leiras: string
   /** koronás pajzs — a csúcsjelvények */
   koronas?: boolean
+  /** a leírás nem tegező, ezért a GYT-nézetben is látszik (pl. keljfeljancsi) */
+  semleges?: boolean
   /** lépcsős sorozat (pl. 3/7/14 napos) azonosítója — a jelvénytár
    * sorozatonként csak a megszerzetteket és a következőt mutatja alapból */
   sor?: string
@@ -477,7 +479,9 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
       ikon: 'keljfel',
       ertek: `${i + 1}.`,
       cim: `${i + 1}. keljfeljancsi`,
-      leiras: 'Legalább 3 napig romlottak a tüneteid, utána visszajavultál a romlás előtti szintre.',
+      // Marci szövege (2026.12.07.)
+      leiras: 'Keljfeljancsi-díj: sikerült kimászni egy gödörből tünetromlás után. Ez is a játék része!',
+      semleges: true,
       datum,
     })
   })
