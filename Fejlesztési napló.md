@@ -3148,3 +3148,23 @@ Marci kérése: „a feliratok térbelisége még nem jó. Most úgy néz ki, mi
 - Nagyon nagy (360 px), nagy (170 px) és kis (48 px) méretben a lime, a koronás és a teal pajzsot világos és sötét módban is megnéztem.
 - Egy rajzolatnak látszik, mélyedésként. A kis méretben is olvasható.
 - `npm run build` hibamentes.
+
+## 2026.12.07. — Jelvényeim: világosodás ráhúzáskor, a kiválasztott jelvény megnő és a dobozhoz kapcsolódik
+
+Marci kérése: „amikor a jelvényeimben ráhúzom az egeret, akkor legyen a jelvény is világosabb. Amikor rákattintok, akkor ne 2x legyen látható a jelvény egymás alatt, hanem az eredeti nőjön meg 20%-ot, és kapcsolódjon hozzá a szövegdoboz.”
+
+- **Ráhúzás:** a pajzs kicsit világosabb lesz (`brightness`), sötét módban egy árnyalattal erősebben. Csak egérrel, érintőképernyőn nem ragad be.
+- **Kiválasztás** (`JelvenyekPanel.tsx`, `components.css`):
+  - A kiválasztott csempe pajzsa 20%-kal megnő (48 → 57,6 px), rövid átmenettel.
+  - A leírás-dobozból kikerült a második (kis) pajzs; a dobozban csak a cím, a leírás és a dátum / haladás van.
+  - A csempe és a doboz egy színű; a csempe alja szögletes, és egy „híd” köti a doboz tetejéhez, így fülként kapcsolódnak.
+  - A híd helyét a csempe tényleges helyéből számoljuk, görgetéskor és átméretezéskor is követi. Ha a csempe kigörgetődik a sorból, a híd eltűnik.
+- Dokumentáció: `Játék – logika.md` (7.1).
+
+**Tesztelve böngészőben:**
+- Ügyfélként (tesztadatokkal) asztali nézetben, világos módban:
+  - a ráhúzott jelvény világosabb (ellenőrizve a számított stílusban is);
+  - a sor elején és közepén lévő jelvényt kiválasztva a pajzs megnő, a csempe fülként kapcsolódik a dobozhoz.
+- Mobilon (375×812), sötét módban ugyanez rendben.
+  - Az első próbánál a felirat-igazítás miatt a jelvények lecsúsztak a sorokban, ezt visszaállítottam.
+- `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

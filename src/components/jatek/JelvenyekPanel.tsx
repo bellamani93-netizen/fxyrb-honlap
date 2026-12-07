@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import JelvenyPajzs, { JatekIkonSvg } from './JelvenyPajzs'
 import { REKORD_NEVEK, hetKezdete, type JatekAllapot, type Jelveny, type NapiPont } from '../../lib/jatek'
 
@@ -96,6 +96,11 @@ function JelvenyGomb({ j, aktiv, uj, haladas, onClick }: { j: Jelveny; aktiv: bo
   )
 }
 
+// Kiválasztás (2026.12.07., Marci: "amikor rákattintok, akkor ne 2x legyen
+// látható a jelvény egymás alatt, hanem az eredeti nőjön meg 20%-ot, és
+// kapcsolódjon hozzá a szövegdoboz"): a kiválasztott csempe pajzsa 20%-kal
+// nagyobb, a csempe és az alatta lévő leírás-doboz egy színű, egy "híd" köti
+// össze őket. Ha a csempe kigörgetődik a sorból, a híd eltűnik.
 // Egy kategória = egy sor, telefonon is (2026.12.07., Marci: "telefon
 // módban is marad az egy fajta = 1 sor elv, és oldalra seperve lehet
 // hozzáférni a többihez"): a sor nem törik, oldalra görgethető (húzással);
@@ -104,7 +109,12 @@ function JelvenyGomb({ j, aktiv, uj, haladas, onClick }: { j: Jelveny; aktiv: bo
 // jelvény látsszon.
 function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszolitas, csakMegszerzett }: { cim: string; jelvenyek: Jelveny[]; csakMegszerzett?: boolean; ujak: Set<string>; kivalasztott: string | null; valaszt: (id: string | null) => void; nevMegszolitas: 'te' | 'o' }) {
   const sorRef = useRef<HTMLDivElement>(null)
+  const reszletRef = useRef<HTMLDivElement>(null)
   const [szel, setSzel] = useState({ bal: false, jobb: false })
+  // a kiválasztott csempe és a leírás-doboz közti "híd" helye (a dobozhoz képest)
+  const [kapocs, setKapocs] = useState<{ left: number; width: number; top: number; height: number } | null>(null)
+  const kivRef = useRef(kivalasztott)
+  kivRef.current = kivalasztott
   const megszerzett = jelvenyek.filter((j) => j.datum).length
   const kiv = jelvenyek.find((j) => j.id === kivalasztott)
   // a GYT csak a nem tegező leírást látja (a többi az ügyfélnek szól)
@@ -114,14 +124,33 @@ function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszoli
     const el = sorRef.current
     if (!el) return
     setSzel({ bal: el.scrollLeft > 2, jobb: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 })
+    meriKapocs()
   }
+  function meriKapocs() {
+    const sor = sorRef.current
+    const doboz = reszletRef.current
+    const i = jelvenyek.findIndex((j) => j.id === kivRef.current)
+    const csempe = sor && i >= 0 ? (sor.children[i] as HTMLElement | undefined) : undefined
+    if (!sor || !doboz || !csempe) return setKapocs(null)
+    const s = sor.getBoundingClientRect()
+    const c = csempe.getBoundingClientRect()
+    const d = doboz.getBoundingClientRect()
+    // ha a csempe kigörgetett a sorból, nincs híd
+    const bal = Math.max(c.left, s.left)
+    const jobb = Math.min(c.right, s.right)
+    if (jobb - bal < c.width * 0.5) return setKapocs(null)
+    setKapocs({ left: bal - d.left, width: jobb - bal, top: c.bottom - d.top - 1, height: d.top - c.bottom + 2 })
+  }
+  useLayoutEffect(() => {
+    meriKapocs()
+  }, [kivalasztott]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const el = sorRef.current
     if (!el) return
     const kov = Array.from(el.children)[jelvenyek.findIndex((j) => !j.datum)] as HTMLElement | undefined
     if (kov && kov.offsetLeft + kov.offsetWidth > el.clientWidth) el.scrollLeft = kov.offsetLeft - el.clientWidth + kov.offsetWidth * 1.5
     frissit()
-    const ro = new ResizeObserver(frissit)
+    const ro = new ResizeObserver(() => frissit())
     ro.observe(el)
     return () => ro.disconnect()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -162,8 +191,8 @@ function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszoli
         )}
       </div>
       {kiv && (
-        <div className="jelveny-reszlet" role="status">
-          <JelvenyPajzs jelveny={kiv} megvan={!!kiv.datum} size={44} />
+        <div ref={reszletRef} className="jelveny-reszlet" role="status">
+          {kapocs && <span className="jelveny-reszlet-kapocs" style={kapocs} aria-hidden="true" />}
           <div>
             <div className="fw-bold">
               {kiv.cim}

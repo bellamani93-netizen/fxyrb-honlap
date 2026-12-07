@@ -5162,6 +5162,18 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 /* nyilak csak egérrel; érintőképernyőn húzással lapoz */
 @media (hover: hover) and (pointer: fine) { .jelveny-sor-nyil { display: inline-flex; } }
 .jelveny-reszlet-uj { color: var(--lime-text); font-size: 0.8rem; }
+/* hover és kiválasztás (2026.12.07., Marci: "amikor ráhúzom az egeret,
+   akkor legyen a jelvény is világosabb" … "az eredeti nőjön meg 20%-ot, és
+   kapcsolódjon hozzá a szövegdoboz") */
+.jelveny-sor .jelveny-elem .jelveny-pajzs { width: 48px; height: 55.5px; transition: width 0.18s ease, height 0.18s ease, filter 0.15s ease; }
+.jelveny-sor .jelveny-elem.is-active .jelveny-pajzs { width: 57.6px; height: 66.6px; }
+@media (hover: hover) {
+  .jelveny-elem:hover .jelveny-pajzs { filter: brightness(1.1) saturate(1.05); }
+  html[data-theme='dark'] .jelveny-elem:hover .jelveny-pajzs { filter: brightness(1.15); }
+}
+.jelveny-sor .jelveny-elem.is-active { border-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.jelveny-kategoria > .jelveny-reszlet { position: relative; margin-top: 0.15rem; }
+.jelveny-reszlet-kapocs { position: absolute; background-color: var(--color-bg-alt); pointer-events: none; }
 
 .jatek-napok, .jatek-rekordok { list-style: none; padding: 0; margin: 0; }
 .jatek-napok li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.5rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid var(--color-border); }
