@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import JelvenyPajzs, { JatekIkonSvg } from './JelvenyPajzs'
 import { REKORD_NEVEK, hetKezdete, type JatekAllapot, type Jelveny, type NapiPont } from '../../lib/jatek'
 
@@ -25,8 +25,11 @@ function elojel(n: number) {
 // vizuálisan jobban rendszerezni. Most csak ott van egy kupacban minden, jó
 // lenne kategóriánként sorokba rakni."): a két kártyán belül tematikus sorok,
 // soronként a sor neve és a megszerzettek száma, mellette a jelvények. A
-// lépcsős sorozatok még rejtett tagjait a sor végén egy "+N további" csempe
-// nyitja ki; a kiválasztott jelvény leírása a saját sora alatt jelenik meg.
+// kiválasztott jelvény leírása a saját sora alatt jelenik meg.
+// Alacsonyabb sorok (2026.12.07., Marci: "a sorok legyenek kevésbé magasak …
+// alattuk a dátum nem kell, csak, ha rákattint"): kisebb pajzs, rövid
+// felirat, a még meg nem szerzetteknél vékony haladássáv; a dátum, a
+// haladás száma és az "új!" a leírásban látszik.
 type Kategoria = { kulcs: string; cim: string; illik: (id: string) => boolean }
 const KATEGORIAK: Kategoria[] = [
   { kulcs: 'edzes', cim: 'edzés', illik: (id) => id === 'elso-edzes' || id.startsWith('tiszta-') },
@@ -46,41 +49,79 @@ function kategoriakra(jelvenyek: Jelveny[]) {
   return sorok
 }
 
-function JelvenyGomb({ j, aktiv, uj, onClick }: { j: Jelveny; aktiv: boolean; uj: boolean; onClick: () => void }) {
+/** rövid felirat a sorban — a sor neve már elmondja a többit; a teljes cím
+ * a leírásban, az ünneplésnél és a versenyben marad (2026.12.07., Marci:
+ * "a feliratokat/ jelvénycímeket egyszerűsítsük") */
+function rovidCim(j: Jelveny): string {
+  const [elotag, szam] = [j.id.replace(/-[^-]*$/, ''), j.id.split('-').pop() ?? '']
+  switch (elotag) {
+    case 'tiszta':
+      return `napi ${szam}×`
+    case 'sorozat':
+      return `${szam} nap`
+    case 'hero':
+    case 'king':
+      return szam === '1' ? `első ${elotag}` : `${szam}× ${elotag}`
+    case 'legend':
+      return j.koronas ? 'minden szint' : `${szam} szint`
+    case 'szint':
+      return `${szam}. szint`
+    case 'int':
+    case 'ido':
+      return `−${szam}%`
+    case 'tm':
+      return j.koronas ? 'tünetem elmúlt' : szam === '1' ? 'első nap' : `${szam} nap`
+  }
+  if (j.id === 'program') return 'a cél'
+  return j.cim
+}
+
+function JelvenyGomb({ j, aktiv, uj, haladas, onClick }: { j: Jelveny; aktiv: boolean; uj: boolean; haladas: boolean; onClick: () => void }) {
   return (
-    <button type="button" className={`jelveny-elem ${aktiv ? 'is-active' : ''} ${uj ? 'is-uj' : ''}`} onClick={onClick} aria-expanded={aktiv}>
-      <JelvenyPajzs jelveny={j} megvan={!!j.datum} size={56} />
-      <span className="jelveny-elem-cim">{j.cim}</span>
-      {j.datum ? (
-        <span className="jelveny-elem-sub">{uj ? 'új!' : formatDatum(j.datum)}</span>
-      ) : j.halad ? (
-        <span className="jelveny-elem-halad" aria-label={`haladás: ${Math.max(0, j.halad.most)}${j.halad.egyseg ?? ''} / ${j.halad.cel}${j.halad.egyseg ?? ''}`}>
-          <span className="jelveny-elem-halad-sav">
-            <span style={{ width: `${Math.min(100, (Math.max(0, j.halad.most) / j.halad.cel) * 100)}%` }} />
-          </span>
-          <span className="jelveny-elem-sub">
-            {Math.max(0, j.halad.most)}
-            {j.halad.egyseg}/{j.halad.cel}
-            {j.halad.egyseg}
-          </span>
+    <button type="button" className={`jelveny-elem ${aktiv ? 'is-active' : ''} ${uj ? 'is-uj' : ''}`} onClick={onClick} aria-expanded={aktiv} aria-label={`${j.cim}${j.datum ? '' : ', még nincs meg'}${uj ? ', új' : ''}`}>
+      <JelvenyPajzs jelveny={j} megvan={!!j.datum} size={48} />
+      <span className="jelveny-elem-cim" aria-hidden="true">
+        {rovidCim(j)}
+      </span>
+      {haladas && j.halad && (
+        <span className="jelveny-elem-halad-sav" aria-hidden="true">
+          <span style={{ width: `${Math.min(100, (Math.max(0, j.halad.most) / j.halad.cel) * 100)}%` }} />
         </span>
-      ) : (
-        <span className="jelveny-elem-sub">még nincs meg</span>
       )}
     </button>
   )
 }
 
+// Egy kategória = egy sor, telefonon is (2026.12.07., Marci: "telefon
+// módban is marad az egy fajta = 1 sor elv, és oldalra seperve lehet
+// hozzáférni a többihez"): a sor nem törik, oldalra görgethető (húzással);
+// egérrel a széleken nyilak segítenek, a szélek elhalványulása jelzi, hogy
+// van még jelvény. Induláskor a sor úgy áll, hogy a következő megszerezhető
+// jelvény látsszon.
 function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszolitas }: { cim: string; jelvenyek: Jelveny[]; ujak: Set<string>; kivalasztott: string | null; valaszt: (id: string | null) => void; nevMegszolitas: 'te' | 'o' }) {
-  const [mind, setMind] = useState(false)
+  const sorRef = useRef<HTMLDivElement>(null)
+  const [szel, setSzel] = useState({ bal: false, jobb: false })
   const megszerzett = jelvenyek.filter((j) => j.datum).length
-  // lépcsős sorozatból alapból csak a megszerzettek és a következő látszik
-  const latszo = jelvenyek.filter((j, i) => {
-    if (mind || j.datum || !j.sor) return true
-    return !jelvenyek.slice(0, i).some((k) => k.sor === j.sor && !k.datum)
-  })
-  const rejtett = jelvenyek.length - latszo.length
   const kiv = jelvenyek.find((j) => j.id === kivalasztott)
+
+  function frissit() {
+    const el = sorRef.current
+    if (!el) return
+    setSzel({ bal: el.scrollLeft > 2, jobb: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 })
+  }
+  useEffect(() => {
+    const el = sorRef.current
+    if (!el) return
+    const kov = Array.from(el.children)[jelvenyek.findIndex((j) => !j.datum)] as HTMLElement | undefined
+    if (kov && kov.offsetLeft + kov.offsetWidth > el.clientWidth) el.scrollLeft = kov.offsetLeft - el.clientWidth + kov.offsetWidth * 1.5
+    frissit()
+    const ro = new ResizeObserver(frissit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const lapoz = (irany: 1 | -1) => sorRef.current?.scrollBy({ left: irany * sorRef.current.clientWidth * 0.8, behavior: 'smooth' })
+
   return (
     <div className="jelveny-kategoria">
       <div className="jelveny-kategoria-fej">
@@ -89,14 +130,28 @@ function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszoli
           {megszerzett}/{jelvenyek.length}
         </span>
       </div>
-      <div className="jelveny-racs">
-        {latszo.map((j) => (
-          <JelvenyGomb key={j.id} j={j} aktiv={kivalasztott === j.id} uj={ujak.has(j.id)} onClick={() => valaszt(kivalasztott === j.id ? null : j.id)} />
-        ))}
-        {(rejtett > 0 || mind) && (
-          <button type="button" className="jelveny-elem jelveny-tobb" onClick={() => setMind(!mind)} aria-expanded={mind} aria-label={mind ? `kevesebb mutatása: ${cim}` : `további ${rejtett} jelvény mutatása: ${cim}`}>
-            <span className="jelveny-tobb-szam" aria-hidden="true">{mind ? '−' : `+${rejtett}`}</span>
-            <span className="jelveny-elem-sub" aria-hidden="true">{mind ? 'kevesebb' : 'további'}</span>
+      <div className={`jelveny-sor-keret ${szel.bal ? 'van-bal' : ''} ${szel.jobb ? 'van-jobb' : ''}`}>
+        {szel.bal && (
+          <button type="button" className="jelveny-sor-nyil is-bal" onClick={() => lapoz(-1)} aria-label={`${cim}: korábbi jelvények`}>
+            ‹
+          </button>
+        )}
+        <div ref={sorRef} className="jelveny-sor" onScroll={frissit}>
+          {jelvenyek.map((j, i) => (
+            <JelvenyGomb
+              key={j.id}
+              j={j}
+              aktiv={kivalasztott === j.id}
+              uj={ujak.has(j.id)}
+              // haladássáv csak a lépcső következő tagján (a többin ugyanaz lenne)
+              haladas={!j.datum && (!j.sor || !jelvenyek.slice(0, i).some((k) => k.sor === j.sor && !k.datum))}
+              onClick={() => valaszt(kivalasztott === j.id ? null : j.id)}
+            />
+          ))}
+        </div>
+        {szel.jobb && (
+          <button type="button" className="jelveny-sor-nyil is-jobb" onClick={() => lapoz(1)} aria-label={`${cim}: további jelvények`}>
+            ›
           </button>
         )}
       </div>
@@ -104,10 +159,17 @@ function KategoriaSor({ cim, jelvenyek, ujak, kivalasztott, valaszt, nevMegszoli
         <div className="jelveny-reszlet" role="status">
           <JelvenyPajzs jelveny={kiv} megvan={!!kiv.datum} size={44} />
           <div>
-            <div className="fw-bold">{kiv.cim}</div>
+            <div className="fw-bold">
+              {kiv.cim}
+              {ujak.has(kiv.id) && <span className="jelveny-reszlet-uj"> új!</span>}
+            </div>
             <div className="small" style={{ color: 'var(--color-text-muted)' }}>
               {nevMegszolitas === 'te' ? kiv.leiras : ''}
-              {kiv.datum ? `${nevMegszolitas === 'te' ? ' — ' : 'megszerezve: '}${formatDatum(kiv.datum)}` : kiv.halad ? `${nevMegszolitas === 'te' ? ' — ' : ''}jelenleg ${Math.max(0, kiv.halad.most)}${kiv.halad.egyseg ?? ''}/${kiv.halad.cel}${kiv.halad.egyseg ?? ''}` : nevMegszolitas === 'te' ? '' : 'még nincs meg'}
+              {kiv.datum
+                ? `${nevMegszolitas === 'te' ? ' — ' : ''}megszerezve: ${formatDatum(kiv.datum)}`
+                : kiv.halad
+                  ? `${nevMegszolitas === 'te' ? ' — ' : ''}jelenleg ${Math.max(0, kiv.halad.most)}${kiv.halad.egyseg ?? ''}/${kiv.halad.cel}${kiv.halad.egyseg ?? ''}`
+                  : `${nevMegszolitas === 'te' ? ' — ' : ''}még nincs meg`}
             </div>
           </div>
         </div>

@@ -171,9 +171,9 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
   - **jelvényeim:**
     - fent a heti pont, az összes pont és a futó sorozat;
     - a jelvénytár két kártyán (teljesítmény, tünetek), a megszerzettek színesen, dátummal, a többi haladásjelzővel (pl. „6/7”, „55%/75%”);
-    - a kártyákon belül kategóriasorok (2026.12.07., Marci: „kategóriánként sorokba rakni”): teljesítmény: edzés, sorozatok (a tökéletes héttel), hero és king, legend szint, szintek és a cél; tünetek: intenzitás (az első javulással), időtartam, tünetmentes napok. Soronként balra a sor neve és a megszerzettek száma, jobbra a jelvények, egymás alatt igazított oszlopokban;
-    - lépcsős sorozatból alapból csak a megszerzettek és a következő látszik, a többit a sor végén a „+N további” csempe nyitja ki;
-    - egy jelvényre kattintva a leírása a saját sora alatt jelenik meg;
+    - a kártyákon belül kategóriasorok (2026.12.07., Marci: „kategóriánként sorokba rakni”): teljesítmény: edzés, sorozatok (a tökéletes héttel), hero és king, legend szint, szintek és a cél; tünetek: intenzitás (az első javulással), időtartam, tünetmentes napok. Soronként balra a sor neve és a megszerzettek száma, jobbra a jelvények;
+    - egy kategória = egy sor, telefonon is (2026.12.07., Marci): a sor nem törik, oldalra görgethető (telefonon húzással, egérrel a széleken nyilakkal), a szélek elhalványulnak, ha arra még van jelvény; induláskor a sor úgy áll, hogy a következő megszerezhető jelvény látsszon;
+    - a jelvények alatt csak rövid felirat (pl. „7 nap”, „napi 2×”, „első hero”, „−25%”), a lépcső következő tagjánál vékony haladássáv; a teljes cím, a leírás, a dátum vagy a haladás száma („jelenleg 6/7”) és az „új!” kattintásra, a sor alatt jelenik meg;
     - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.
   - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), „heti verseny” dobogóval és a saját helyezéssel („hétfőnként újraindul”, 2026.12.07., Marci; a dobogón serleg: arany az 1., ezüst a 2., bronz a 3. helyen), örök ranglisták a rekordokra. Az örök ranglistán minden kategória külön dobozban van, a dobozon a kategória jelvényével (2026.12.04., Marci). Mindegyik az első 5 nevet mutatja; ha az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és helyezése. A többi név nem látszik, nincs görgetés. Az álnév módosítható, a versenyből ki lehet lépni.
   - **idővonal** (2026.12.07., Marci: „legyen egy idővonal, ahol követni is tudja”):

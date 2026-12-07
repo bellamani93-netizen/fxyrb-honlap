@@ -2974,3 +2974,38 @@ Marci kérése: „A jelvényeim-et kéne vizuálisan jobban redszerezni. Most c
 - Dokumentáció: `Játék – logika.md` (1. pont, jelvényeim).
 
 **Tesztelve böngészőben:** Péterként asztalon világos módban a sorok rendben, az oszlopok egymás alatt vannak. A „+13 további” (akkor még közös hero/king/legend sor) kinyitotta a sort, ezért ezt utána két sorra bontottam: hero és king (4), illetve legend szint (12). A 7 napos sorozatra kattintva a leírás a sorozatok sora alatt jelent meg. Mobilon (375×812) sötét módban a sor neve és száma a jelvények fölött van; a tünetek kártyán intenzitás 3/4, időtartam 3/3, tünetmentes napok 1/7. A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Jelvényeim: alacsonyabb, oldalra görgethető sorok
+
+Marci kérése: „a sorok legyenek kevésbé magasak, a feliratokat/ jelvénycímeket egyszerűsítsük, alattuk a dátum nem kell, csak, ha rákattint, telefon módban is marad az egy fajta= 1sor elv, és oldalra seperve lehet hozzáférni a többihez”
+
+- **Alacsonyabb sorok:**
+  - kisebb pajzs (56 helyett 48 px) és kisebb térközök;
+  - a jelvény alatt csak egy rövid felirat van, a lépcső következő tagjánál egy vékony haladássáv;
+  - eltűnt a dátum, a „6/7” és a „még nincs meg” felirat.
+- **Rövid feliratok** a sorokban; a sor neve már elmondja a többit:
+  - edzés: „első edzés”, „napi 2×”, „napi 3×”;
+  - sorozatok: „3 nap” … „168 nap”, „tökéletes hét”;
+  - hero és king: „első hero”, „7× hero”, „első king”, „7× king”;
+  - legend: „1 szint” … „minden szint”;
+  - szintek: „2. szint”, „a cél”;
+  - tünetek: „első javulás”, „−25%”, „első nap”, „3 nap”, „tünetem elmúlt”.
+  - A teljes cím a leírásban, az ünneplésnél és a versenyben marad.
+- **Kattintásra** a sor alatt megjelenik a teljes cím, a leírás, valamint „megszerezve: dátum” vagy „jelenleg 6/7”, illetve „még nincs meg”. Új jelvénynél a cím mellett „új!” áll; a csempén a lime keret jelzi.
+- **Egy kategória = egy sor, telefonon is:**
+  - a sor nem törik, oldalra görgethető (telefonon húzással);
+  - egérrel a széleken kerek nyilak lapoznak;
+  - a széleken halványítás jelzi, hogy arra van még jelvény;
+  - telefonon az utolsó látható csempe félig kilóg.
+  - A „+N további” csempe megszűnt, minden jelvény a sorában van. Induláskor a sor úgy áll, hogy a következő megszerezhető jelvény látsszon.
+- Dokumentáció: `Játék – logika.md` (1. pont, jelvényeim).
+
+**Tesztelve böngészőben:**
+- **Asztal, világos mód:**
+  - a sorok alacsonyabbak, a feliratok egy sorosak;
+  - a sorozatok és a legend sor jobb szélén nyíl van, amely a sor végéig görget;
+  - a „3 nap”-ra kattintva a sor alatt „3 napos sorozat … — megszerezve: 2026.12.03.” jelent meg.
+- **Mobil (375×812), sötét mód:**
+  - minden kategória egy sor, nyilak nélkül, a kilógó csempe jelzi a folytatást;
+  - a „napi 2×” már nem törik két sorba (az első változat „2× egy nap” volt).
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
