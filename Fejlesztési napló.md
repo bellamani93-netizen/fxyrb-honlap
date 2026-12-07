@@ -3051,3 +3051,25 @@ Változások:
   - asztalon világos, mobilon (375×812) sötét módban is rendben.
 - Péter demóadataiban nincs romlás, ezért nála nem jelenik meg.
 - **Összesítés:** `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Demó-ügyfél a keljfeljancsihoz: Rácz Gergely
+
+Marci kérése: „csinálj olyan ügyfelet, akinél van már 2 szintnyi lassú javulás, majd a 3. szint elején romlás, utána javulás, hogy lássam a keljfeljancsit”. A kérdésemre a gyógytornász-nézetet választotta, mert ügyfélként a demóban mindig Péter adatai látszanak.
+
+- **Új ügyfél:** Rácz Gergely (`gergely`, `src/data/initialClients.ts`).
+  - Kollé Gábor ügyfele, befizetett, 5 hete kezdte; konzultációk 3 hete és 1 hete.
+  - Az 1–2. szint lezárt, most a 3. szinten van.
+  - A kapacitása így 7/8; Gergely a párhuzamos kapacitás idővonalán is megjelenik.
+- **Checklist** (`DEMO_SEED_GERGELY`, `src/context/ChecklistContext.tsx`). 35 napnyi kitöltés, a mai nap üres, a dátumok a mai naphoz képest relatívak.
+  - **1. szint:** intenzitás 7 → 5, időtartam 4 → 2 óra, a nem hajolás 40 → 55%. Egy egynapos visszaesés van benne.
+  - **2. szint:** intenzitás 5 → 3, időtartam 2 → 1 óra. Egy kétnapos visszaesés van benne (6/3 óra). Ezekért szándékosan nem jár keljfeljancsi, mert 3 napnál rövidebbek.
+  - **3. szint:** az első 4 napon romlás (5–6-os intenzitás, 2–3 óra), 3 napja visszajavul (3 / 1 óra), utána tovább javul (2 / fél óra). Az 1. keljfeljancsi 3 napja jár.
+- Dokumentáció: `Fiókok és hozzáférések.md` (hol található a demó-ügyfél).
+
+**Tesztelve böngészőben:**
+- **Lista és kapacitás:** Kollé Gáborként az ügyfeleim listáján („összes ügyfél” szűrővel) Rácz Gergely megjelenik. A párhuzamos kapacitás fülön is ott van, hiba nélkül.
+- **Checklist-oldal:**
+  - a „teljes időszak” diagramon látszik a két szintnyi lassú javulás, a két kis visszaesés és a 3. szint eleji romlás;
+  - a jelvények között a „keljfeljancsi” sorban „1×” áll, kattintásra „megszerezve: 2026.12.04.”;
+  - pontosan 1 keljfeljancsi jött ki, a rövid visszaesésekért nem járt.
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

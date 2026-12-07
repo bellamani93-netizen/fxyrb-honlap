@@ -9,6 +9,7 @@ A FixYourBack felület (UI-terv / prototípus) összes felhasználói szerepkör
 - **Nincs backend és nincs valódi hitelesítés.** A belépés egy böngészőbeli (localStorage) munkamenet-jelölő, a jelszót nem ellenőrzi semmi. A szerepkörök jelenleg a **menüt** és a **kezdőoldalt** határozzák meg.
 - **Nincs szerepkör-alapú útvonalvédelem.** Aki ismeri egy másik szerepkör útvonalát (pl. `/gyt/ugyfelek`, `/admin/blog`), azt közvetlen címmel megnyithatja. Az egyetlen valódi kapu az ÜF-nél az állapotfelmérő (lásd 3. fejezet), a GYT-nél az ügyfélválasztás (lásd 5. fejezet).
 - **Az ÜF-oldal egyetlen demó-ügyfélre épül:** "Péter" (`peter`), akit a "kollega@kollega.hu" GYT-hez (Kollé Gábor / a felületen "Judit") rendeltünk. A GYT-oldal a hozzá rendelt ügyfeleket látja.
+- **Keljfeljancsi-demó (2026.12.07.):** "Rácz Gergely" (`gergely`), szintén Kollé Gáboré. 5 hete kezdte, most a 3. szinten van, előre kitöltött checklisttel. Két szinten át lassan javult, a 3. szint elején 4 napig romlott, majd visszajavult, ezért 1 keljfeljancsija van. Csak GYT-ként látható: ügyfeleim → „összes ügyfél” szűrő → Rácz Gergely → checklist (a jelvényei a diagramok alatt).
 - **Az adatok tárolása:** nagy részük csak a böngésző memóriájában él (oldalfrissítéskor elvész), néhány a localStorage-ban marad (lásd 9. fejezet). Éles működéshez backend és valódi jogosultságkezelés kell (lásd 10. fejezet).
 
 ---

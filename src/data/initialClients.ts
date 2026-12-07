@@ -165,6 +165,30 @@ export const initialClients: Client[] = [
       { num: 13, video: null },
     ],
   },
+  // keljfeljancsi-demó (2026.12.07., Marci kérésére: "csinálj olyan
+  // ügyfelet, akinél van már 2 szintnyi lassú javulás, majd a 3. szint elején
+  // romlás, utána javulás, hogy lássam a keljfeljancsit") — a checklistje a
+  // ChecklistContext.tsx DEMO_SEED_GERGELY-ben; a GYT checklist-oldalán
+  // látszanak a jelvényei
+  {
+    id: 'gergely',
+    name: 'Rácz Gergely',
+    email: 'racz.gergely@pelda.hu',
+    phone: '+36 30 678 9012',
+    paid: true,
+    startTime: `${rel(-35)}T10:00`,
+    assignedGytId: 'kollegabor',
+    demoConsultationDates: [rel(-21), rel(-7)],
+    mode: 'kozben',
+    variables: DEFAULT_VARIABLES,
+    levels: [
+      { num: 1, state: 'lezart', video: codeLabel('S01') },
+      { num: 2, state: 'lezart', video: codeLabel('S02') },
+      { num: 3, state: 'nyitva' },
+      { num: 4, state: 'zarolt' },
+      { num: 5, state: 'zarolt' },
+    ],
+  },
   {
     id: 'gabor',
     name: 'Kovács Gábor',

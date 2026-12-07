@@ -156,6 +156,45 @@ const DEMO_SEED_PETER: ChecklistClientState = {
   ],
 }
 
+/** Rácz Gergely (`id: 'gergely'`) keljfeljancsi-demója (2026.12.07., Marci
+ * kérésére): 2 szintnyi lassú javulás (közben egy 1 és egy 2 napos kis
+ * visszaeséssel, amiért még nem jár keljfeljancsi), majd a 3. szint elején 4
+ * napos romlás és visszajavulás — ezen a napon (3 napja) jár az 1.
+ * keljfeljancsi. A dátumok a MAI naphoz képest relatívak, a mai nap üres.
+ * Sorok: [hány napja, szint, intenzitás, időtartam (óra), edzések, nem hajolás %] */
+const GERGELY_NAPOK: [number, number, number, number, SymptomDuringExercise[], number][] = [
+  // 1. szint: lassú javulás, egy 1 napos visszaeséssel
+  [35, 1, 7, 4, ['fajdalom'], 40], [34, 1, 7, 4, ['fajdalom'], 40], [33, 1, 7, 4, ['izomlaz'], 42], [32, 1, 6, 3, ['izomlaz'], 44],
+  [31, 1, 7, 4, ['fajdalom'], 42], [30, 1, 6, 3, ['izomlaz'], 45], [29, 1, 6, 3, [], 46], [28, 1, 6, 3, ['izomlaz'], 48],
+  [27, 1, 6, 3, ['izomlaz'], 48], [26, 1, 5, 3, ['izomlaz'], 50], [25, 1, 6, 3, ['izomlaz'], 50], [24, 1, 5, 2, ['nem'], 52],
+  [23, 1, 5, 2, ['izomlaz'], 54], [22, 1, 5, 2, ['nem'], 55],
+  // 2. szint: tovább javul, egy 2 napos visszaeséssel
+  [21, 2, 5, 2, ['izomlaz'], 55], [20, 2, 5, 2, ['nem'], 57], [19, 2, 4, 2, ['nem'], 58], [18, 2, 4, 2, ['izomlaz'], 60],
+  [17, 2, 6, 3, ['fajdalom'], 56], [16, 2, 6, 3, ['huzodas'], 57], [15, 2, 4, 2, ['nem'], 61], [14, 2, 4, 2, ['nem'], 62],
+  [13, 2, 4, 1, [], 63], [12, 2, 4, 1, ['nem'], 64], [11, 2, 3, 1, ['nem'], 66], [10, 2, 3, 1, ['nem', 'izomlaz'], 68],
+  [9, 2, 3, 1, ['nem'], 70], [8, 2, 3, 1, ['nem'], 72],
+  // 3. szint: romlás az elején (4 nap), majd visszajavulás és további javulás
+  [7, 3, 5, 2, ['fajdalom'], 62], [6, 3, 6, 3, ['fajdalom'], 58], [5, 3, 6, 3, ['huzodas'], 60], [4, 3, 4, 2, ['izomlaz'], 64],
+  [3, 3, 3, 1, ['nem'], 70], [2, 3, 3, 0.5, ['nem', 'nem'], 74], [1, 3, 2, 0.5, ['nem', 'nem'], 78],
+]
+
+const DEMO_SEED_GERGELY: ChecklistClientState = {
+  currentLevel: 3,
+  levelStartDate: daysAgoISO(7),
+  levelStartDates: { 1: daysAgoISO(35), 2: daysAgoISO(21), 3: daysAgoISO(7) },
+  holdOverrides: {},
+  entries: GERGELY_NAPOK.map(([n, level, symptomIntensity, symptomDurationHours, workouts, loadOptimization]) => ({
+    date: daysAgoISO(n),
+    level,
+    trained: workouts.length > 0,
+    workouts,
+    symptomDurationHours,
+    symptomIntensity,
+    loadOptimization,
+    savedAt: `${daysAgoISO(n)}T18:00:00.000Z`,
+  })),
+}
+
 /** a "javasolt" megtartás-idő (mp) — a szint kezdő dátuma óta eltelt napok
  * száma alapján, `HOLD_STEP_DAYS`-enként +`HOLD_STEP_SECONDS`,
  * `maxHoldSeconds()`-ig (magas vérnyomásnál alacsonyabb felső korlát). Ez
@@ -211,7 +250,7 @@ export function useChecklist() {
 }
 
 export function ChecklistProvider({ children }: { children: ReactNode }) {
-  const [stateByClient, setStateByClient] = useState<Record<string, ChecklistClientState>>({ peter: DEMO_SEED_PETER })
+  const [stateByClient, setStateByClient] = useState<Record<string, ChecklistClientState>>({ peter: DEMO_SEED_PETER, gergely: DEMO_SEED_GERGELY })
 
   function getState(clientId: string): ChecklistClientState {
     return stateByClient[clientId] ?? emptyState()
