@@ -3189,3 +3189,27 @@ Marci kérése: „az adott szint gratuláló üzenete mindig a szint végén je
 **Tesztelve böngészőben:**
 - A dev-szerveren a modult betöltve minden szintlépéshez (2.–13.) és a program végéhez lekértem az üzenetet. Mindegyik a lezárt szint szövegét adja, a 12. után az extra szinté a „ráadás”.
 - `npm run build` hibamentes.
+
+## 2026.12.07. — Pontozás finomhangolása: laposabb bónuszok, a bónusz nem számít a heti pontba, king +15
+
+Marci kérése: „pontozás finomhangolása.” A számolt példák után: „az 1. 2. pont rendben. a 3. 4 pontot finomítsuk. Mit javasolsz?” A javaslatomra: „ok”.
+
+- **A bónusz csak az összes pontba számít** (`jatek.ts`), a heti pontba és a legjobb hét rekordjába nem. Ide tartozik a sorozat-mérföldkő, a szintlépés és a legend szint. Így a heti verseny tisztán a napi teljesítményről szól.
+  - A „pontjaid a héten” listán (`JelvenyekPanel.tsx`) a nap végösszege bónusz nélküli, a bónusz külön látszik: „bónusz +20 (az összes pontba)”.
+- **Laposabb bónusz-skála:**
+  - sorozat-mérföldkő: 3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap → 10 / 20 / 30 / 40 / 50 / 60 / 70 / 80 / 100 (korábban a napok kétszerese, 6 … 336);
+  - szintlépés: 25 + 5 × szint, azaz 35 … 85 (korábban 40 + 10 × szint, 60 … 160);
+  - legend szint: +100, nem változott, így mindig többet ér egy szintlépésnél.
+- **King nap:** +20 → **+15** a nem hajolásra. Egy king nap (3 edzés, 97%) 44 helyett 39 pont, egy végig king hét 308 helyett 273.
+- Nem változott: a tünetes edzés −6 és a 90% / 91% közti ugrás (Marci: „az 1. 2. pont rendben”).
+- Dokumentáció: `Játék – logika.md` (4.2, 4.4, 8).
+
+**Tesztelve böngészőben:**
+- A dev-szerveren a pontszámítást egy 7 napos, végig king hettel futtattam:
+  - napi 39 pont;
+  - a 3 és 7 napos sorozat bónusza 10 + 20;
+  - heti pont 273, a bónusz nélkül; ugyanennyi a legjobb hét rekordja;
+  - összes pont 303.
+- Szintlépés: 2. szint 35, 12. szint 85.
+- `npm run build` hibamentes.
+- A „pontjaid a héten” listát nem tudtam valódi adattal megnézni, mert ma hétfő, és a demó-ügyfeleknek még nincs ezen a héten rögzített napja.

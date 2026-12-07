@@ -86,11 +86,11 @@ A cél, hogy minél közelebb legyen a 100%-hoz.
 | 80–89% | jó | +4 |
 | 90%, vagy 90% fölött, ha aznap nem volt tünet nélküli edzés | nagyon jó | +6 |
 | 91–100% **és** aznap legalább 1 tünet nélküli edzés | **hero** | +10 |
-| 96–100% **és** aznap legalább 3 tünet nélküli edzés | **king** | +20 |
+| 96–100% **és** aznap legalább 3 tünet nélküli edzés | **king** | +15 (2026.12.07.; korábban +20) |
 
 **Fokozatok érték szerint növekvő sorrendben: hero → king → legend** (2026.12.07., Marci; a korábbi hero és king definíció megcserélve).
 - A hero és a king **napi** fokozat. Mindkettőbe csak a tünet nélküli edzés számít.
-- A king nap egyben hero nap is, és a hero-sorozatba is beleszámít, de pontot csak egyszer kap: +20.
+- A king nap egyben hero nap is, és a hero-sorozatba is beleszámít, de pontot csak egyszer kap: +15.
 - A **legend** egy teljes **szintre** szól (ld. 4.4 és 5.1).
 
 ### 4.3 Kitöltés
@@ -99,9 +99,10 @@ A checklist kitöltése +2 pontot ér.
 
 ### 4.4 Bónuszok
 
-- **Sorozat-mérföldkő** (3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap; a 168 = a teljes program, 2026.12.07.): jelvény és egyszeri bónuszpont, a napok kétszerese.
-- **Szintlépés** (2 hetente): jelvény, gratuláló üzenet és **a szint számával növekvő** bónuszpont, 40 + 10 × szint. Így a 2. szint 60, a 3. szint 70 … a 12. szint 160 pontot ér (2026.12.07.; korábban fix +50).
-- **Legend szint:** +100 pont (2026.12.07.).
+- **A bónusz csak az összes pontba számít, a heti pontba nem** (2026.12.07. pontozás-hangolás, hogy a nagy bónuszok ne döntsék el a heti versenyt). Így a legjobb heti pontszám rekordjába sem számít. A „pontjaid a héten” listán a bónusz külön látszik („az összes pontba”), a nap végösszege bónusz nélkül értendő.
+- **Sorozat-mérföldkő** (3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap; a 168 = a teljes program): jelvény és egyszeri bónuszpont: 10 / 20 / 30 / 40 / 50 / 60 / 70 / 80 / 100 (2026.12.07.; korábban a napok kétszerese).
+- **Szintlépés** (2 hetente): jelvény, gratuláló üzenet és **a szint számával növekvő** bónuszpont, 25 + 5 × szint. Így a 2. szint 35, a 3. szint 40 … a 12. szint 85 pontot ér (2026.12.07.; korábban 40 + 10 × szint).
+- **Legend szint:** +100 pont, mindig több, mint egy szintlépés.
 
 ### 4.5 Negatív pont
 
@@ -216,5 +217,5 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 ## 8. Még nyitott
 
 - A szintlépési üzenetek szövege (tervezet, Marci javítja: `src/data/szintUzenetek.ts`).
-- A pontszámok végleges hangolása a kipróbálás után.
+- A pontszámok végleges hangolása a kipróbálás után (első hangolás: 2026.12.07.).
 - Végleges jelvény-ikonok (ha Marci sajátot ad).

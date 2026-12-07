@@ -246,9 +246,10 @@ function HetiPontok({ napok, ma }: { napok: NapiPont[]; ma: string }) {
             <span className={n.nemHajolas < 0 ? 'is-minusz' : ''}>nem hajolás {elojel(n.nemHajolas)}
               {n.kiemelt && ` (${n.kiemelt})`}
             </span>
-            {n.bonusz !== 0 && <span className="is-bonusz">bónusz {elojel(n.bonusz)}</span>}
+            {/* a bónusz csak az összes pontba számít, a heti pontba nem (2026.12.07.) */}
+            {n.bonusz !== 0 && <span className="is-bonusz">bónusz {elojel(n.bonusz)} (az összes pontba)</span>}
           </span>
-          <span className={`jatek-napok-osszes ${n.osszes < 0 ? 'is-minusz' : ''}`}>{elojel(n.osszes)}</span>
+          <span className={`jatek-napok-osszes ${n.osszes - n.bonusz < 0 ? 'is-minusz' : ''}`}>{elojel(n.osszes - n.bonusz)}</span>
         </li>
       ))}
     </ul>

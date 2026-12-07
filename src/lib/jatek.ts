@@ -120,12 +120,19 @@ export const PONT = {
   elsoTisztaEdzes: 10,
   tovabbiTisztaEdzes: 6,
   tunetesEdzes: -6,
-  /** szintlépés: a szint számával nő (2. szint 60, 3. szint 70 … 12. szint 160) */
-  szintlepesAlap: 40,
-  szintlepesSzorzo: 10,
-  /** sorozat-mérföldkő bónusza: napok × ennyi */
-  sorozatSzorzo: 2,
+  /** szintlépés: a szint számával nő (2. szint 35, 3. szint 40 … 12. szint 85;
+   * 2026.12.07. pontozás-hangolás, korábban 40 + 10 × szint) */
+  szintlepesAlap: 25,
+  szintlepesSzorzo: 5,
+  /** king nap a nem hajolásra (2026.12.07.: +20 → +15, mert a 3 tünet
+   * nélküli edzés már magában is sok pontot ér) */
+  king: 15,
+  hero: 10,
 } as const
+
+/** sorozat-mérföldkövek bónusza (2026.12.07. pontozás-hangolás: laposabb
+ * skála, korábban a napok kétszerese, 6 … 336) */
+export const SOROZAT_BONUSZ: Record<number, number> = { 3: 10, 7: 20, 14: 30, 21: 40, 30: 50, 60: 60, 90: 70, 120: 80, 168: 100 }
 
 /** a programhoz igazítva (2026.12.07., Marci): 12 szint × 2 hét = 168 nap a csúcs */
 export const SOROZAT_LEPCSOK = [3, 7, 14, 21, 30, 60, 90, 120, 168]
@@ -157,10 +164,10 @@ export function isKingNap(e: ChecklistEntry) {
 }
 
 /** nem hajolás: 50% alatt kifejezetten rossz … 90% nagyon jó; 90% fölött
- * edzés nélkül szintén "nagyon jó" (+6), hero napon +10, king napon +20 */
+ * edzés nélkül szintén "nagyon jó" (+6), hero napon +10, king napon +15 */
 export function nemHajolasPont(e: ChecklistEntry): number {
-  if (isKingNap(e)) return 20
-  if (isHeroNap(e)) return 10
+  if (isKingNap(e)) return PONT.king
+  if (isHeroNap(e)) return PONT.hero
   const szazalek = e.loadOptimization
   if (szazalek >= 90) return 6
   if (szazalek >= 80) return 4
@@ -258,7 +265,7 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
   const maxSorozat = Math.max(0, ...edzesSor.values())
   for (const lepcso of SOROZAT_LEPCSOK) {
     const elso = entries.find((e) => (edzesSor.get(e.date) ?? 0) >= lepcso)
-    if (elso) addBonusz(elso.date, lepcso * PONT.sorozatSzorzo)
+    if (elso) addBonusz(elso.date, SOROZAT_BONUSZ[lepcso])
     jelvenyek.push({
       id: `sorozat-${lepcso}`,
       sor: 'sorozat',
@@ -372,8 +379,11 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
   napok.sort((a, b) => (a.date < b.date ? -1 : 1))
 
   const osszesPont = napok.reduce((s, n) => s + n.osszes, 0)
+  // a heti pontba (és a legjobb hét rekordjába) a bónusz nem számít, csak a
+  // napi teljesítmény; az összes pontba igen (2026.12.07. pontozás-hangolás:
+  // "a nagy bónuszok ne döntsék el a heti versenyt")
   const hetek = new Map<string, number>()
-  for (const n of napok) hetek.set(hetKezdete(n.date), (hetek.get(hetKezdete(n.date)) ?? 0) + n.osszes)
+  for (const n of napok) hetek.set(hetKezdete(n.date), (hetek.get(hetKezdete(n.date)) ?? 0) + n.osszes - n.bonusz)
   const hetiPont = hetek.get(hetKezdete(ma)) ?? 0
 
   // --- edzés-jelvények ---
@@ -528,7 +538,7 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
   return { napok, hetiPont, osszesPont, sorozat, rekordok, jelvenyek, szintek: szintAllapotok }
 }
 
-/** szintlépés pontja: 2. szint 60, 3. szint 70 … 12. szint 160 */
+/** szintlépés pontja: 2. szint 35, 3. szint 40 … 12. szint 85 */
 export function szintlepesPont(szint: number) {
   return PONT.szintlepesAlap + PONT.szintlepesSzorzo * szint
 }
