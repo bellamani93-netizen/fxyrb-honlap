@@ -3168,3 +3168,24 @@ Marci kérése: „amikor a jelvényeimben ráhúzom az egeret, akkor legyen a j
 - Mobilon (375×812), sötét módban ugyanez rendben.
   - Az első próbánál a felirat-igazítás miatt a jelvények lecsúsztak a sorokban, ezt visszaállítottam.
 - `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Szintlépési üzenetek: a lezárt szinthez tartoznak
+
+Marci kérése: „az adott szint gratuláló üzenete mindig a szint végén jelenik meg: 5. alkalommal szólunk neki, hogy a következő szintet még a gyt tanítja be személyesen, kérdezzen. a 6. szint után jegyezzük meg, hogy túl van az első önálló szintjén, ha segítség kell, az "utánkövetés" menüben tegye fel a kérdést és csoportos konzultáción megválaszoljuk. 12. üzenet már gratuláció, hiszen végigért a 12 szinten”
+
+- **Új logika** (`szintUzenetek.ts`): az üzenetek a lezárt szint számához tartoznak (`szintVegeUzenet(lezartSzint)`). Az ünneplés a szintlépés jelvényénél az előző szint üzenetét mutatja.
+- **Szövegek** (az N. szint végén):
+  - 1–3: változatlan („Túl vagy az első két héten!…”, „Egy hónapja csinálod…”, „Félúton jársz az együttműködésben…”).
+  - 4: „Még két személyes alkalom van hátra. Használd ki őket…” (a korábbi „Még két szint, és önállóan folytatod” már nem lett volna pontos).
+  - 5 (Marci): „A következő szintet még a gyógytornászod tanítja be személyesen. Ha van kérdésed, most tedd fel!”
+  - 6 (Marci): „Túl vagy az első önálló szinteden! Ha segítségre van szükséged, az „utánkövetés” menüben tedd fel a kérdésed, és a csoportos konzultáción megválaszoljuk.”
+  - 7: új tervezet: „Már a második önálló szinted is megvan. A napi rutin a tiéd, egyedül is tartod.”
+  - 8–9: változatlan („Négy hónapja…”, „…háromnegyedén…”).
+  - 10–11: a szint végére igazítva („Jön az utolsó előtti szint…”, „Már csak egy szint van hátra!…”).
+  - 12 = program vége (Marci): „Végigértél mind a(z) 12 szinten! Hónapokon át, nap mint nap kitartottál…”
+  - A korábbi „Mostantól önállóan folytatod” és „Megvan az első önálló szinted” kimaradt; a 6. szint végi üzenet váltja ki őket.
+- Dokumentáció: `Játék – logika.md` (szintlépés).
+
+**Tesztelve böngészőben:**
+- A dev-szerveren a modult betöltve minden szintlépéshez (2.–13.) és a program végéhez lekértem az üzenetet. Mindegyik a lezárt szint szövegét adja, a 12. után az extra szinté a „ráadás”.
+- `npm run build` hibamentes.

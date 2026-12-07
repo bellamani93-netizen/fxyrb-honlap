@@ -25,7 +25,12 @@ A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyez
   - a sorozat csúcsa a teljes program;
   - a program végén záró jelvény és üzenet jár.
 - **Szintlépés:** minden szintlépéskor saját gratuláló üzenet (tervezet: `src/data/szintUzenetek.ts`, Marci javítja), alatta a most lezárt szint számokban: edzésnapok, tünet nélküli edzések, átlagos nem hajolás, pont.
-  - Kiemelt üzenetek: a 6. szint (az együttműködés utolsó, személyesen betanított szintje), a 7. szint (önálló folytatás), az utolsó előtti és az utolsó szint, valamint a program vége.
+  - **Az üzenet a lezárt szinthez tartozik** (Marci, 2026.12.07.: „az adott szint gratuláló üzenete mindig a szint végén jelenik meg”). Az N. üzenet az N. szint végén, a következő szintre lépéskor jelenik meg.
+  - Kiemelt üzenetek:
+    - az 5. szint végén: a következő szintet még a gyógytornász tanítja be személyesen, most kérdezzen;
+    - a 6. szint végén: túl van az első önálló szintjén; segítséget az „utánkövetés” menüben kérhet, a csoportos konzultáción válaszolunk;
+    - a 12. szint vége egyben a program vége, ott a záróüzenet a gratuláció.
+  - Az extra 13. szintre lépéskor („Ez már ráadás!…”) csak annál jár üzenet, akinek 13 szintes a sorrendje.
 - **Idővonal:** az eredményeim oldalon külön fül, ahol a program végig követhető (ld. 7.1).
 
 ## 1. Alapelv: két külön pálya

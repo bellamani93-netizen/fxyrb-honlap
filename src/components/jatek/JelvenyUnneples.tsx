@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useJatek } from '../../context/JatekContext'
 import { jelvenyErtek, type Jelveny, type SzintAllapot } from '../../lib/jatek'
-import { programVegeUzenet, szintlepesUzenet } from '../../data/szintUzenetek'
+import { programVegeUzenet, szintVegeUzenet } from '../../data/szintUzenetek'
 import JelvenyPajzs from './JelvenyPajzs'
 
 // Új jelvény ünneplése (2026.12.04., Marci kérésére): "az épp elért jelvény
@@ -167,7 +167,7 @@ export default function JelvenyUnneples() {
   const szintLepes = egyetlen && /^szint-\d+$/.test(egyetlen.id) ? Number(egyetlen.id.slice(6)) : null
   const lezart = szintLepes ? allapot.szintek.find((sz) => sz.szint === szintLepes - 1) : undefined
   const programVege = egyetlen?.id === 'program'
-  const uzenet = szintLepes ? szintlepesUzenet(szintLepes, szintekSzama) : programVege ? programVegeUzenet(szintekSzama) : null
+  const uzenet = szintLepes ? szintVegeUzenet(szintLepes - 1, szintekSzama) : programVege ? programVegeUzenet(szintekSzama) : null
   const programSorok: [string, string][] = programVege
     ? [
         ['edzésnap', String(allapot.szintek.reduce((s, sz) => s + sz.edzesnap, 0))],
