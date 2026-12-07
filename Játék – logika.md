@@ -179,9 +179,9 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
     - **Fent:** hányadik szint és hét a programból, a legend szintek száma, és a program haladássávja jelöléssel az együttműködés végénél.
     - **Alatta két szakasz:** együttműködés (1–5. szint) és utánkövetés (6. szinttől), a végén a cél.
     - **Lezárt szint:** pipa, dátumok, edzésnapok, tünet nélküli edzések, átlagos nem hajolás, pont, jelvények és a legend-jelölés.
-    - **Aktuális szint:** „most itt tartasz”, a szint napjai haladássávval, edzésnap, pont és a legend-esély (pl. „5/14 hero nap”, vagy hogy ezen a szinten már nem lesz legend).
+    - **Aktuális szint:** „most itt tartasz”, a szint napjai haladássávval, edzésnap, pont és a legend-esély (pl. „legend esély: 5/14 hero nap”), de csak amíg még elérhető. Ha már nem lehet meg, nem írjuk ki (Marci, 2026.12.07.).
     - **Jövőbeli szint:** csak a várható időpont, a gyakorlatot nem árulja el előre.
-    - A szintlépéskor kapott üzenet minden elért szintnél visszaolvasható.
+    - A gratuláló üzenetek csak a szintlépéskor és a program végén jelennek meg, az idővonalon utólag nem (Marci, 2026.12.07.: „túl sok az infó”).
   - A **rekordokért nincs külön jelvény**: a rekordok a jelvényeim fülön és az örök ranglistán látszanak, így nem ugrik fel minden új csúcsnál újabb jelvény.
 - **Új jelvény:**
   - a checklist mentése után a képernyő közepén ugrik fel, erősen elsötétített háttér előtt, és **addig marad, amíg az ügyfél rá vagy mellé nem kattint** (Enter / szóköz / Esc is jó); utána összezsugorodva „berepül” az eredményeim menüpontba (2026.12.04., Marci: az eredeti 1 mp-es automatikus továbblépés helyett);

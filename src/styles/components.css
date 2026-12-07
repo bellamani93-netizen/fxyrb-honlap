@@ -5275,9 +5275,6 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 .idovonal-szamok { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.84rem; }
 .idovonal-legend-esely { display: flex; align-items: flex-start; gap: 0.35rem; font-size: 0.84rem; margin: 0.45rem 0 0; color: var(--color-text-muted); }
 .idovonal-legend-esely svg { flex: 0 0 auto; margin-top: 0.15rem; color: var(--color-primary); }
-.idovonal-uzenet { margin-top: 0.4rem; font-size: 0.84rem; }
-.idovonal-uzenet summary { cursor: pointer; color: var(--color-primary); font-weight: 600; width: fit-content; }
-.idovonal-uzenet p, .idovonal-uzenet-szoveg { margin: 0.35rem 0 0; padding: 0.55rem 0.75rem; border-left: 3px solid var(--lime); background-color: rgba(var(--color-primary-rgb), 0.06); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.86rem; }
 @media (max-width: 575.98px) {
   .idovonal-nagy { font-size: 1.2rem; }
   .idovonal-szamok { gap: 0.15rem 0.75rem; }

@@ -2,7 +2,6 @@ import { useJatek } from '../../context/JatekContext'
 import { useClients } from '../../context/ClientsContext'
 import { LOGGED_IN_UF_ID } from '../../data/initialClients'
 import { EXERCISES, suggestedSequence } from '../../data/tornaSzintek'
-import { programVegeUzenet, szintlepesUzenet } from '../../data/szintUzenetek'
 import { EGYUTTMUKODES_SZINTEK, SZINT_NAP, type SzintAllapot } from '../../lib/jatek'
 import { JatekIkonSvg } from './JelvenyPajzs'
 
@@ -12,7 +11,11 @@ import { JatekIkonSvg } from './JelvenyPajzs'
 // tudja"). A program szintjei sorban, két szakaszra bontva (együttműködés /
 // utánkövetés): a lezárt szintek számai és legend-jelölése, az aktuális szint
 // haladása és legend-esélye, a jövőbeli szintek várható időpontja, a végén a
-// cél. A szintlépéskor kapott gratuláló üzenet itt is visszaolvasható.
+// cél.
+// Takarítás (2026.12.07., Marci: "túl sok az infó (ne írjuk ki utólag se az
+// üzenetet, se azt, hogy nem lett meg a legend szint)"): a gratuláló üzenetek
+// csak a szintlépéskor látszanak, itt nem; a legend-esély csak addig látszik,
+// amíg még elérhető.
 // A jövőbeli szintek gyakorlatát nem áruljuk el előre.
 // A program mindenkinél 12 szint; ha az ügyfél tornaszint-sorrendje 13
 // szintes, a 13. szint külön "extra" szakaszként a cél után jelenik meg
@@ -23,7 +26,7 @@ function formatDatum(iso: string) {
   return `${y}.${m}.${d}.`
 }
 
-function SzintElem({ sz, gyakorlat, szintekSzama }: { sz: SzintAllapot; gyakorlat?: string; szintekSzama: number }) {
+function SzintElem({ sz, gyakorlat }: { sz: SzintAllapot; gyakorlat?: string }) {
   const jovo = sz.allapot === 'jovo'
   return (
     <li className={`idovonal-elem is-${sz.allapot}`} aria-current={sz.allapot === 'aktualis' ? 'step' : undefined}>
@@ -64,12 +67,9 @@ function SzintElem({ sz, gyakorlat, szintekSzama }: { sz: SzintAllapot; gyakorla
                 pont: <strong>{sz.pont}</strong>
               </li>
             </ul>
-            {sz.legendHalad && !sz.legend && (
+            {sz.legendHalad && !sz.legend && !sz.legendHalad.elveszett && (
               <p className="idovonal-legend-esely">
-                <JatekIkonSvg ikon="gyemant" size={14} />{' '}
-                {sz.legendHalad.elveszett
-                  ? 'Ezen a szinten már nem lesz legend: a következő szinten újra próbálhatod.'
-                  : `legend szint: ${sz.legendHalad.most}/${SZINT_NAP} hero nap. Ha a szint minden napja hero nap, legend szint lesz.`}
+                <JatekIkonSvg ikon="gyemant" size={14} /> legend esély: {sz.legendHalad.most}/{SZINT_NAP} hero nap
               </p>
             )}
           </>
@@ -95,13 +95,6 @@ function SzintElem({ sz, gyakorlat, szintekSzama }: { sz: SzintAllapot; gyakorla
               jelvény: <strong>{sz.jelvenyDb}</strong>
             </li>
           </ul>
-        )}
-
-        {!jovo && sz.szint > 1 && (
-          <details className="idovonal-uzenet">
-            <summary>a szintlépéskor kapott üzenet</summary>
-            <p>{szintlepesUzenet(sz.szint, szintekSzama)}</p>
-          </details>
         )}
       </div>
     </li>
@@ -177,7 +170,7 @@ export default function IdovonalPanel() {
             {szintek
               .filter((sz) => sz.szakasz === szk.kulcs)
               .map((sz) => (
-                <SzintElem key={sz.szint} sz={sz} gyakorlat={sorrend[sz.szint - 1] ? EXERCISES[sorrend[sz.szint - 1]].name : undefined} szintekSzama={szintekSzama} />
+                <SzintElem key={sz.szint} sz={sz} gyakorlat={sorrend[sz.szint - 1] ? EXERCISES[sorrend[sz.szint - 1]].name : undefined} />
               ))}
             {szk.kulcs === 'utankovetes' && utolso && (
               <li className={`idovonal-elem idovonal-cel ${program?.datum ? 'is-kesz' : 'is-jovo'}`}>
@@ -187,7 +180,6 @@ export default function IdovonalPanel() {
                 <div className="idovonal-tartalom">
                   <h3 className="idovonal-cim">cél: a program vége</h3>
                   <div className="idovonal-datum">{program?.datum ? `teljesítve: ${formatDatum(program.datum)}` : `várható: ${formatDatum(utolso.veg)}`}</div>
-                  {program?.datum && <p className="idovonal-uzenet-szoveg">{programVegeUzenet(szintekSzama)}</p>}
                 </div>
               </li>
             )}

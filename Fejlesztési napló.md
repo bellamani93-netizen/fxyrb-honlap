@@ -2908,3 +2908,16 @@ Marci válasza a térdfájdalom miatt rövidebb (10–11 szintes) tornaszint-sor
 - A nyitott kérdést töröltem a `Játék – logika.md` 8. pontjából, a 0. pontba pedig bekerült, hogy mindenki 12 szinten megy végig.
 
 **Tesztelve böngészőben:** nem kellett, mert csak a dokumentáció változott.
+
+## 2026.12.07. — Idővonal: kevesebb információ
+
+Marci kérése: „az idővonal részt kicsit takarítsuk, túl sok az infó (ne írjuk ki utólag se az üzenetet, se azt, hogy nem lett meg a legend szint)”
+
+- Az idővonalon megszűnt a „szintlépéskor kapott üzenet” lenyitható rész. A gratuláló üzenetek csak a szintlépéskor, illetve a program végén jelennek meg. A cél sorában teljesítés után sincs záróüzenet.
+- A legend-esély csak addig látszik, amíg még elérhető, rövidebben: „legend esély: 5/14 hero nap”. Ha az adott szinten már nem lehet meg, semmi nem jelenik meg róla.
+- Dokumentáció: `Játék – logika.md` (7.1) és `Fiókok és hozzáférések.md` (eredményeim).
+
+**Tesztelve böngészőben:**
+- Péterként az 1. szinten (ahol a demóadatok miatt már nem lehet legend) az aktuális szint csak a napokat, az edzésnapot és a pontot mutatja, legend-sor nélkül.
+- Szintlépés után a 2. szintnél „legend esély: 0/14 hero nap” látszik. Üzenet sehol nincs az idővonalon.
+- A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
