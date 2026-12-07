@@ -5105,7 +5105,17 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 .jelveny-elem-halad { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; width: 100%; }
 .jelveny-elem-halad-sav { display: block; width: 70%; height: 4px; border-radius: var(--radius-pill); background-color: var(--color-bg-alt); overflow: hidden; }
 .jelveny-elem-halad-sav > span { display: block; height: 100%; border-radius: inherit; background-color: var(--color-primary); }
-.jelveny-reszlet { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--color-border); }
+.jelveny-reszlet { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.6rem; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); background-color: var(--color-bg-alt); }
+/* kategóriasorok (2026.12.07.): balra a sor neve és száma, jobbra a jelvények */
+.jelveny-kategoria { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--color-border); }
+.jelveny-kategoria:last-child { padding-bottom: 0; }
+.jelveny-kategoria > .jelveny-reszlet { grid-column: 2; }
+.jelveny-kategoria-fej { display: flex; flex-direction: column; gap: 0.1rem; padding-top: 0.6rem; }
+.jelveny-kategoria-cim { font-size: 0.9rem; font-weight: 700; margin: 0; }
+.jelveny-kategoria-db { font-size: 0.75rem; color: var(--color-text-muted); }
+.jelveny-kategoria .jelveny-racs { grid-template-columns: repeat(auto-fill, 6.6rem); }
+.jelveny-tobb { align-self: start; justify-content: center; gap: 0; height: 4.05rem; margin: 0.6rem 0.6rem 0; padding: 0; border: 1px dashed var(--color-border); }
+.jelveny-tobb-szam { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; color: var(--color-primary); }
 
 .jatek-napok, .jatek-rekordok { list-style: none; padding: 0; margin: 0; }
 .jatek-napok li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.5rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid var(--color-border); }
@@ -5240,6 +5250,10 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
   .jatek-stat-ertek { font-size: 1.25rem; white-space: nowrap; gap: 0.2rem; }
   .jatek-stat-ertek svg { width: 18px; height: 18px; }
   .jelveny-racs { grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); }
+  .jelveny-kategoria { grid-template-columns: minmax(0, 1fr); }
+  .jelveny-kategoria .jelveny-racs { grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); }
+  .jelveny-kategoria > .jelveny-reszlet { grid-column: 1; }
+  .jelveny-kategoria-fej { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 0 0 0.4rem; }
 }
 
 /* ===== játék: idővonal (2026.12.07., Marci kérésére) ===== */

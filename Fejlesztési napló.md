@@ -2959,3 +2959,18 @@ Marci kérése: „a heti versenyen legyen serleg ikon, arany az 1. ezüst a 2. 
 - Dokumentáció: `Játék – logika.md` (a verseny fül leírása).
 
 **Tesztelve böngészőben:** csatlakozás után a dobogón a három serleg a helyes színekkel látszik, asztalon világos és sötét módban, valamint mobilon (375×812) sötét módban is. A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat (álnév is) töröltem a böngészőből.
+
+## 2026.12.07. — Jelvényeim: kategóriasorok
+
+Marci kérése: „A jelvényeim-et kéne vizuálisan jobban redszerezni. Most csak ott van egy kupacban minden, jó lenne kategóriánként sorokba rakni. (vagy máshogy rendezni, rád bízom)”
+
+- A két kártyán (teljesítmény, tünetek) belül a jelvények tematikus sorokba kerültek, a sorokat vékony vonal választja el:
+  - **teljesítmény:** edzés · sorozatok (a tökéletes héttel) · hero és king · legend szint · szintek és a cél;
+  - **tünetek:** intenzitás (az első javulással) · időtartam · tünetmentes napok.
+- Soronként balra a sor neve és a megszerzettek száma (pl. „1/10”), jobbra a jelvények fix szélességű oszlopokban, így a sorok egymás alatt igazodnak. Telefonon a sor neve és száma a jelvények fölött, egy sorban van.
+- A lépcsős sorozatok rejtett tagjait a kártya alján lévő „további jelvények mutatása” link helyett a sor végén egy szaggatott keretes „+N további” csempe nyitja ki, és „kevesebb”-re zárja vissza.
+- A kiválasztott jelvény leírása a saját sora alatt jelenik meg, egy halvány dobozban (korábban a kártya legalján volt).
+- A gyógytornász checklist-oldalán ugyanez a nézet látszik.
+- Dokumentáció: `Játék – logika.md` (1. pont, jelvényeim).
+
+**Tesztelve böngészőben:** Péterként asztalon világos módban a sorok rendben, az oszlopok egymás alatt vannak. A „+13 további” (akkor még közös hero/king/legend sor) kinyitotta a sort, ezért ezt utána két sorra bontottam: hero és king (4), illetve legend szint (12). A 7 napos sorozatra kattintva a leírás a sorozatok sora alatt jelent meg. Mobilon (375×812) sötét módban a sor neve és száma a jelvények fölött van; a tünetek kártyán intenzitás 3/4, időtartam 3/3, tünetmentes napok 1/7. A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
