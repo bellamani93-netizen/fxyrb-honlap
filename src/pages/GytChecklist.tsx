@@ -5,7 +5,7 @@ import { useChecklist, getHoldSecondsForDay } from '../context/ChecklistContext'
 import { suggestedSequence, codeLabel } from '../data/tornaSzintek'
 import { ChecklistCharts } from './Checklist'
 import JelvenyekPanel from '../components/jatek/JelvenyekPanel'
-import { szamolJatek } from '../lib/jatek'
+import { PROGRAM_SZINTEK, szamolJatek } from '../lib/jatek'
 
 // GYT-oldali "checklist" nézet (2026.09.23., Marci kérésére, 5. fázis):
 // "A gyt erre rálát, és szinthez kötött" — a Projekt specifikáció szerint
@@ -38,7 +38,7 @@ export default function GytChecklist() {
   // játék (2026.12.04., Marci kérésére): "gyt ne kapjon értesítést, de lásson
   // rá a mérföldkövekre" — az ügyfél pontjai és jelvényei a checklist alatt,
   // csak olvashatóan, verseny nélkül
-  const jatek = useMemo(() => szamolJatek(state.entries, state.levelStartDates, new Date().toISOString().slice(0, 10), { aktualisSzint: state.currentLevel }), [state.entries, state.levelStartDates, state.currentLevel])
+  const jatek = useMemo(() => szamolJatek(state.entries, state.levelStartDates, new Date().toISOString().slice(0, 10), { aktualisSzint: state.currentLevel, extraSzintek: Math.max(0, sequence.length - PROGRAM_SZINTEK) }), [state.entries, state.levelStartDates, state.currentLevel, sequence.length])
 
   return (
     <section className="py-3 py-lg-5">

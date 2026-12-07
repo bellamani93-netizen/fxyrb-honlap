@@ -69,8 +69,9 @@ export type JatekAllapot = {
 export type SzintAllapot = {
   szint: number
   allapot: 'kesz' | 'aktualis' | 'jovo'
-  /** együttműködés (1–5. szint, 10 hét) vagy utánkövetés (6. szinttől) */
-  szakasz: 'egyuttmukodes' | 'utankovetes'
+  /** együttműködés (1–5. szint, 10 hét), utánkövetés (6–12. szint) vagy
+   * extra (a 13. szint, ha az ügyfél tornaszint-sorrendje 13 szintes) */
+  szakasz: 'egyuttmukodes' | 'utankovetes' | 'extra'
   /** kezdőnap; jövőbeli szintnél a várható (2 hetente) */
   kezdet: string
   /** utolsó nap; aktuális és jövőbeli szintnél a várható (kezdet + 13 nap) */
@@ -93,6 +94,9 @@ export type SzintAllapot = {
 export type JatekOpciok = {
   /** a program szintjeinek száma (alapból PROGRAM_SZINTEK = 12) */
   szintekSzama?: number
+  /** a programon túli extra szintek száma (13 szintes tornaszint-sorrendnél 1;
+   * Marci, 2026.12.07.: "mindenkinél 12 szint az együttműködés. a 13. az csak extra.") */
+  extraSzintek?: number
   /** az ügyfél aktuális szintje — a magasabb (visszalépés előtti) szintek nem számítanak */
   aktualisSzint?: number
 }
@@ -235,6 +239,7 @@ function elo(sor: Map<string, number>, entries: ChecklistEntry[], ma: string) {
 
 export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Record<number, string>, ma: string, opciok: JatekOpciok = {}): JatekAllapot {
   const szintekSzama = opciok.szintekSzama ?? PROGRAM_SZINTEK
+  const osszesSzint = szintekSzama + Math.max(0, opciok.extraSzintek ?? 0)
   const levelStartDates = Object.fromEntries(
     Object.entries(levelStartDatesIn).filter(([l]) => opciok.aktualisSzint === undefined || Number(l) <= opciok.aktualisSzint),
   ) as Record<number, string>
@@ -269,10 +274,11 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
   for (const l of szintek) {
     const d = levelStartDates[l]
     addBonusz(d, szintlepesPont(l))
-    jelvenyek.push({ id: `szint-${l}`, sor: 'szint', track: 'teljesitmeny', ikon: 'lepcso', ertek: `${l}.`, cim: `${l}. szint`, leiras: `Feljutottál a(z) ${l}. tornaszintre.`, datum: d })
+    const extra = l > szintekSzama
+    jelvenyek.push({ id: `szint-${l}`, sor: 'szint', track: 'teljesitmeny', ikon: 'lepcso', ertek: `${l}.`, cim: extra ? `${l}. szint (extra)` : `${l}. szint`, leiras: extra ? `Feljutottál az extra ${l}. tornaszintre.` : `Feljutottál a(z) ${l}. tornaszintre.`, datum: d })
   }
   const kovSzint = (szintek[szintek.length - 1] ?? 1) + 1
-  if (kovSzint <= szintekSzama) {
+  if (kovSzint <= osszesSzint) {
     jelvenyek.push({ id: `szint-${kovSzint}`, sor: 'szint', track: 'teljesitmeny', ikon: 'lepcso', ertek: `${kovSzint}.`, cim: `${kovSzint}. szint`, leiras: `Feljutsz a(z) ${kovSzint}. tornaszintre.`, datum: null })
   }
 
@@ -297,7 +303,8 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
       addBonusz(napjai[SZINT_NAP - 1], LEGEND_PONT)
     }
   }
-  const legendSor = [...legendDatum.values()].sort()
+  // a legend-lépcsők a program szintjeit számolják (az extra szint legendje az idővonalon látszik)
+  const legendSor = [...legendDatum.entries()].filter(([l]) => l <= szintekSzama).map(([, d]) => d).sort()
   const aktSzint = szintSzamok[szintSzamok.length - 1] ?? 1
   const legendHaladas = (() => {
     const kezd = levelStartDates[aktSzint]
@@ -472,7 +479,7 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
   // --- idővonal ---
   const aktKezd = levelStartDates[aktSzint] ?? entries[0]?.date ?? ma
   const szintAllapotok: SzintAllapot[] = []
-  for (let l = 1; l <= szintekSzama; l++) {
+  for (let l = 1; l <= osszesSzint; l++) {
     const tenyleges = levelStartDates[l]
     const allapot: SzintAllapot['allapot'] = l < aktSzint ? 'kesz' : l === aktSzint ? 'aktualis' : 'jovo'
     const kezdet = tenyleges ?? isoFromNum(dayNum(aktKezd) + (l - aktSzint) * SZINT_NAP)
@@ -485,7 +492,7 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
     szintAllapotok.push({
       szint: l,
       allapot,
-      szakasz: l <= EGYUTTMUKODES_SZINTEK ? 'egyuttmukodes' : 'utankovetes',
+      szakasz: l <= EGYUTTMUKODES_SZINTEK ? 'egyuttmukodes' : l <= szintekSzama ? 'utankovetes' : 'extra',
       kezdet,
       veg,
       nap: allapot === 'jovo' ? 0 : Math.max(0, dayNum(vegSzamolt) - dayNum(kezdet) + 1),

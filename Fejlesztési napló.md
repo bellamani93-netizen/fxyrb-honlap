@@ -2880,3 +2880,22 @@ Marci döntése arra a kérdésre, hogy az idővonal a tényleges tornaszint-sor
 - **Változatlan:** a checklist tornaszint-sorrendje továbbra is ügyfélfüggő (12 vagy 13 szint, térdfájdalomnál kevesebb). Ennek az összehangolása szakmai döntés, nyitott kérdésként bekerült a `Játék – logika.md` 8. pontjába.
 
 **Tesztelve böngészőben:** Péterként (13 szintes sorrend) az idővonalon 1/12 szint és 2/24 hét látszik. A szakaszok: „1–5. szint · 10 hét” és „6–12. szint · 14 hét”, a 12. szint után a cél (várható: 2027.05.14.). A konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Játék: a 13. szint extra
+
+Marci pontosítása: „mindenkinél 12 szint az együttműködés. a 13. az csak extra.”
+
+- A program továbbra is mindenkinél 12 szint. Ha az ügyfél tornaszint-sorrendje 13 szintes, a 13. szint extra.
+  - **Idővonal:** a cél után külön „extra” szakaszban jelenik meg („a program után, ráadásként”). Amíg az ügyfél ezen a szinten van, a fejlécben a szint helyén „extra” áll.
+  - **Szintlépés a 13. szintre:** a jelvény „13. szint (extra)”, saját üzenettel: „Ez már ráadás! A program 12 szintje mögötted van, ez az extra szint a plusz kihívás.” (A korábbi általános szöveg itt „0 szint van hátra”-t írt volna.)
+  - A „program teljesítve” a 12. szinthez kötött. A legend-lépcsők is a 12 programszintet számolják; az extra szint legend-jelölése az idővonalon látszik.
+- A térdfájdalom miatt rövidebb (10–11 szintes) sorrend kérdése nyitva maradt a `Játék – logika.md` 8. pontjában.
+
+**Tesztelve böngészőben:**
+- **Számítás:**
+  - 13. szinten a 11–12. szint lezárt (utánkövetés), a 13. aktuális (extra);
+  - a jelvény neve „13. szint (extra)”;
+  - a „program teljesítve” a 12. szint 14. napján jár;
+  - az üzenetek: 10. „Már csak 3 szint van hátra…”, 11. utolsó előtti, 12. utolsó, 13. extra.
+- **Péterként (13 szintes sorrend):** az idővonalon 1/12 szint, 2/24 hét, és a cél után az „extra” szakasz a 13. szint várható dátumával.
+- **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

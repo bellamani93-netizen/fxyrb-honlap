@@ -14,8 +14,10 @@ A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyez
 **Cél (Marci):** „végig a 12 szinten keresztül, vagyis a 10 hét együttműködés és a 14 hét utánkövetés alatt végig motiváltan tartsuk.”
 
 - **12 szint, szintenként 2 hét, összesen 24 hét.** Az 1–5. szint a 10 hetes együttműködés (konzultációkkal), a 6. szinttől a 14 hetes utánkövetés (önállóan).
-- A játékban és az idővonalon a program **mindenkinél fixen 12 szint** (Marci, 2026.12.07.: „fix 12”).
-  - A tornaszint-sorrend a checklistben továbbra is ügyfélfüggő: 12 vagy 13 szint, térdfájdalomnál kevesebb. Ld. 8. pont.
+- A program **mindenkinél 12 szint** (Marci, 2026.12.07.: „fix 12” és „mindenkinél 12 szint az együttműködés. a 13. az csak extra.”).
+  - Ha az ügyfél tornaszint-sorrendje 13 szintes, a 13. szint **extra**.
+  - Az idővonalon a cél után külön „extra” szakaszban jelenik meg, a szintlépésnek saját üzenete van („Ez már ráadás!…”), a jelvénye „13. szint (extra)”.
+  - A „program teljesítve” a 12. szinthez kötött; a legend-lépcsők is a 12 programszintet számolják.
 - A legnagyobb lemorzsolódási veszély a 6. szinttől van, ezért a jutalmak a vége felé erősödnek:
   - a szintlépés pontja a szint számával nő;
   - a legend szint minden szinten újra megszerezhető;
@@ -199,9 +201,6 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 ## 8. Még nyitott
 
 - A szintlépési üzenetek szövege (tervezet, Marci javítja: `src/data/szintUzenetek.ts`).
-- A játék fixen 12 szintes (eldöntve), de a checklist tornaszint-sorrendje ügyféltől függően 12 vagy 13 szintes, térdfájdalomnál 10–11.
-  - 13 szintes sorrendnél a 13. szintre is lehet lépni: a játék ezt is szintlépésnek számolja, az idővonalon pedig mind a 12 szint lezártnak látszik.
-  - Rövidebb sorrendnél a 12. szint nem érhető el, így a „program teljesítve” sem.
-  - Hogy a checklist sorrendje is 12 szintes legyen, az szakmai döntés (melyik gyakorlat marad ki, vagy mi kerül be): Marcié.
+- Térdfájdalomnál a tornaszint-sorrend a négykézláb gyakorlatok kiszűrése miatt rövidebb (10–11 szint), így a 12. szint és a „program teljesítve” nem érhető el. Hogy ilyenkor mi pótolja a hiányzó szinteket, az szakmai döntés: Marcié.
 - A pontszámok végleges hangolása a kipróbálás után.
 - Végleges jelvény-ikonok (ha Marci sajátot ad).

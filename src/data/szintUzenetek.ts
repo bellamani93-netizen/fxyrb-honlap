@@ -4,7 +4,8 @@
 //
 // A program 12 szint (Marci, 2026.12.07.: "fix 12"): 1–5. szint a 10 hetes
 // együttműködés, 6–12. szint a 14 hetes utánkövetés. Az utolsó és az utolsó
-// előtti szint üzenete a szintszámból adódik (11., 12.).
+// előtti szint üzenete a szintszámból adódik (11., 12.). A 13. szint (ha az
+// ügyfél tornaszint-sorrendje 13 szintes) csak extra, saját üzenettel.
 
 const SZINTENKENT: Record<number, string> = {
   2: 'Túl vagy az első két héten! Az eleje a legnehezebb: kialakítani a napi rutint. Ez most megvan, innen építkezünk tovább.',
@@ -19,6 +20,7 @@ const SZINTENKENT: Record<number, string> = {
 
 /** a szintre lépéskor megjelenő gratuláló üzenet */
 export function szintlepesUzenet(szint: number, szintekSzama: number): string {
+  if (szint > szintekSzama) return 'Ez már ráadás! A program 12 szintje mögötted van, ez az extra szint a plusz kihívás.'
   if (szint === szintekSzama) return 'Elérted az utolsó szintet! Ez a két hét a befejezésé: hozd ki belőle a legtöbbet.'
   if (szint === szintekSzama - 1 && szint > 6) return 'Az utolsó előtti szintnél jársz. Hajrá, a cél már látszik!'
   if (SZINTENKENT[szint]) return SZINTENKENT[szint]

@@ -14,6 +14,9 @@ import { JatekIkonSvg } from './JelvenyPajzs'
 // haladása és legend-esélye, a jövőbeli szintek várható időpontja, a végén a
 // cél. A szintlépéskor kapott gratuláló üzenet itt is visszaolvasható.
 // A jövőbeli szintek gyakorlatát nem áruljuk el előre.
+// A program mindenkinél 12 szint; ha az ügyfél tornaszint-sorrendje 13
+// szintes, a 13. szint külön "extra" szakaszként a cél után jelenik meg
+// (Marci, 2026.12.07.).
 
 function formatDatum(iso: string) {
   const [y, m, d] = iso.split('-')
@@ -118,12 +121,13 @@ export default function IdovonalPanel() {
   const elteltNap = elso && elso.allapot !== 'jovo' ? Math.min(szintekSzama * SZINT_NAP, Math.round((Date.parse(ma) - Date.parse(elso.kezdet)) / 86400000) + 1) : 0
   const het = Math.min(osszHet, Math.max(1, Math.ceil(elteltNap / 7)))
   const program = allapot.jelvenyek.find((j) => j.id === 'program')
-  const utolso = szintek[szintek.length - 1]
+  const utolso = szintek.filter((sz) => sz.szakasz !== 'extra').pop()
   const legendDb = szintek.filter((sz) => sz.legend).length
 
   const szakaszok: { kulcs: SzintAllapot['szakasz']; cim: string; leiras: string }[] = [
     { kulcs: 'egyuttmukodes', cim: 'együttműködés', leiras: `1–${EGYUTTMUKODES_SZINTEK}. szint · ${EGYUTTMUKODES_SZINTEK * 2} hét, konzultációkkal` },
     { kulcs: 'utankovetes', cim: 'utánkövetés', leiras: `${EGYUTTMUKODES_SZINTEK + 1}–${szintekSzama}. szint · ${(szintekSzama - EGYUTTMUKODES_SZINTEK) * 2} hét, önállóan` },
+    ...(szintek.some((sz) => sz.szakasz === 'extra') ? [{ kulcs: 'extra' as const, cim: 'extra', leiras: 'a program után, ráadásként' }] : []),
   ]
 
   return (
@@ -133,16 +137,14 @@ export default function IdovonalPanel() {
           <h2 className="h6 mb-0">a programod</h2>
           {aktualis && (
             <span className="small" style={{ color: 'var(--color-text-muted)' }}>
-              {aktualis.szakasz === 'egyuttmukodes' ? 'együttműködés' : 'utánkövetés'}
+              {aktualis.szakasz === 'egyuttmukodes' ? 'együttműködés' : aktualis.szakasz === 'utankovetes' ? 'utánkövetés' : 'extra szint'}
             </span>
           )}
         </div>
         <div className="idovonal-osszegzo">
           <div>
             <span className="jatek-stat-cimke">szint</span>
-            <span className="idovonal-nagy">
-              {aktualis?.szint ?? szintekSzama}/{szintekSzama}
-            </span>
+            <span className="idovonal-nagy">{aktualis?.szakasz === 'extra' ? 'extra' : `${aktualis?.szint ?? szintekSzama}/${szintekSzama}`}</span>
           </div>
           <div>
             <span className="jatek-stat-cimke">hét</span>

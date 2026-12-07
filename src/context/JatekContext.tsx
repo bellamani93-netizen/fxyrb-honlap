@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useChecklist } from './ChecklistContext'
 import { LOGGED_IN_UF_ID } from '../data/initialClients'
+import { useClients } from './ClientsContext'
+import { suggestedSequence } from '../data/tornaSzintek'
 import { PROGRAM_SZINTEK, szamolJatek, type JatekAllapot, type Jelveny } from '../lib/jatek'
 
 // Játék (2026.12.04., Marci kérésére) — a bejelentkezett ÜF pontjai és
@@ -59,10 +61,14 @@ export function JatekProvider({ children }: { children: ReactNode }) {
   const { getState } = useChecklist()
   // a játékban és az idővonalon a program mindenkinél fixen 12 szint (Marci, 2026.12.07.)
   const szintekSzama = PROGRAM_SZINTEK
+  // 13 szintes tornaszint-sorrendnél a 13. szint extra (Marci, 2026.12.07.)
+  const { clients } = useClients()
+  const client = clients.find((c) => c.id === LOGGED_IN_UF_ID)
+  const extraSzintek = client ? Math.max(0, suggestedSequence(client.variables).length - PROGRAM_SZINTEK) : 0
   const state = getState(LOGGED_IN_UF_ID)
   const allapot = useMemo(
-    () => szamolJatek(state.entries, state.levelStartDates, maISO(), { szintekSzama, aktualisSzint: state.currentLevel }),
-    [state.entries, state.levelStartDates, state.currentLevel, szintekSzama],
+    () => szamolJatek(state.entries, state.levelStartDates, maISO(), { szintekSzama, extraSzintek, aktualisSzint: state.currentLevel }),
+    [state.entries, state.levelStartDates, state.currentLevel, szintekSzama, extraSzintek],
   )
   const megszerzett = useMemo(() => allapot.jelvenyek.filter((j) => j.datum), [allapot])
 
