@@ -18,6 +18,7 @@ A pontértékek kiinduló javaslatok, de az arányaik (melyik ér többet) egyez
   - Ha az ügyfél tornaszint-sorrendje 13 szintes, a 13. szint **extra**.
   - Az idővonalon a cél után külön „extra” szakaszban jelenik meg, a szintlépésnek saját üzenete van („Ez már ráadás!…”), a jelvénye „13. szint (extra)”.
   - A „program teljesítve” a 12. szinthez kötött; a legend-lépcsők is a 12 programszintet számolják.
+  - A rövidebb (pl. térdfájdalom miatti) sorrend pótlása meg van oldva (Marci, 2026.12.07.). A játék logikája szempontjából mindenki 12 szinten megy végig.
 - A legnagyobb lemorzsolódási veszély a 6. szinttől van, ezért a jutalmak a vége felé erősödnek:
   - a szintlépés pontja a szint számával nő;
   - a legend szint minden szinten újra megszerezhető;
@@ -201,6 +202,5 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
 ## 8. Még nyitott
 
 - A szintlépési üzenetek szövege (tervezet, Marci javítja: `src/data/szintUzenetek.ts`).
-- Térdfájdalomnál a tornaszint-sorrend a négykézláb gyakorlatok kiszűrése miatt rövidebb (10–11 szint), így a 12. szint és a „program teljesítve” nem érhető el. Hogy ilyenkor mi pótolja a hiányzó szinteket, az szakmai döntés: Marcié.
 - A pontszámok végleges hangolása a kipróbálás után.
 - Végleges jelvény-ikonok (ha Marci sajátot ad).

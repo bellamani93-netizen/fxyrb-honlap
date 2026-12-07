@@ -2899,3 +2899,12 @@ Marci pontosítása: „mindenkinél 12 szint az együttműködés. a 13. az csa
   - az üzenetek: 10. „Már csak 3 szint van hátra…”, 11. utolsó előtti, 12. utolsó, 13. extra.
 - **Péterként (13 szintes sorrend):** az idővonalon 1/12 szint, 2/24 hét, és a cél után az „extra” szakasz a 13. szint várható dátumával.
 - **Összesítés:** a konzolban nincs hiba, `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.07. — Játék: a rövidebb sorrend kérdése lezárva
+
+Marci válasza a térdfájdalom miatt rövidebb (10–11 szintes) tornaszint-sorrend kérdésére: „a pótlás már megoldott, a játék logikához elég annyi, hogy mindenki 12 szinten megy végig.”
+
+- Kódváltozás nincs: a játék és az idővonal eddig is mindenkinél 12 szinttel számolt.
+- A nyitott kérdést töröltem a `Játék – logika.md` 8. pontjából, a 0. pontba pedig bekerült, hogy mindenki 12 szinten megy végig.
+
+**Tesztelve böngészőben:** nem kellett, mert csak a dokumentáció változott.
