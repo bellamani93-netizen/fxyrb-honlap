@@ -3213,3 +3213,26 @@ Marci kérése: „pontozás finomhangolása.” A számolt példák után: „a
 - Szintlépés: 2. szint 35, 12. szint 85.
 - `npm run build` hibamentes.
 - A „pontjaid a héten” listát nem tudtam valódi adattal megnézni, mert ma hétfő, és a demó-ügyfeleknek még nincs ezen a héten rögzített napja.
+
+## 2026.12.07. — Díjak elnevezése: Marci javításai
+
+Marci kérése: „a díjak elnevezését kell finomhangolni. tedd ki listába ikonnal, névvel, mondom mit korrigáljunk.” Kitettem a díjak listáját sorszámozva (pajzs, felirat, teljes név, leírás). Erre írta a javításokat:
+
+- **2/24 és 3/24** (2–3. sor):
+  - felirat: „2/24”, „3/24”;
+  - teljes név: „2 edzés/nap”, „3 edzés/nap”;
+  - leírás: „Egy nap 2-szer tornáztál, végig korrekt kivitelezéssel.” A 3-asnál „3-szor”.
+- **Első hero** (8.): a felirat „hero”, a teljes név „első hero napod”.
+- **Legend:**
+  - első legend szint (12.): „legend”;
+  - a további legend szintek (13.): „2. legend”, „3. legend” … „11. legend”, ahányadik legend szint;
+  - minden szint legend (14.): „legend × 12”.
+- **Első tünetmentes nap** (20.): „1. tünetmentes”.
+- **Keljfeljancsi** (24.): a felirat minden alkalomnál „keljfeljancsi”. A sorszám a pajzson látszik.
+- **7× king** (11.): Marci a „king” feliratot írta. Nem írtam át, mert nem egyértelmű, hogy a 7× king-re vagy az első king-re (10.) gondolt; rákérdeztem.
+- Érintett fájlok: `jatek.ts` (teljes nevek, leírás), `JelvenyekPanel.tsx` (feliratok), `Játék – logika.md` (5.1, 7.1).
+
+**Tesztelve böngészőben:**
+- GYT-ként Rácz Gergelynél a jelvénysorok minden felirata és teljes neve a javítás szerint jelenik meg.
+- Mobilon (375×812) egyik felirat sem lóg ki; az „1. tünetmentes” két sorba törik.
+- `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.

@@ -392,7 +392,7 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
     { id: 'elso-edzes', track: 'teljesitmeny', ikon: 'sulyzo', ertek: '1.', cim: 'első edzés', leiras: 'Rögzítetted az első edzésedet.', datum: elsoEdzes?.date ?? null },
     ...[2, 3].map((db) => {
       const nap = entries.find((e) => e.workouts.filter(isTisztaEdzes).length >= db)
-      return { id: `tiszta-${db}`, sor: 'tiszta', track: 'teljesitmeny' as const, ikon: 'sulyzo' as const, ertek: `${db}×`, cim: `${db}× egy nap, tünet nélkül`, leiras: `Egy napon ${db}-szor tornáztál, és egyik edzés közben sem volt tüneted.`, datum: nap?.date ?? null }
+      return { id: `tiszta-${db}`, sor: 'tiszta', track: 'teljesitmeny' as const, ikon: 'sulyzo' as const, ertek: `${db}×`, cim: `${db} edzés/nap`, leiras: `Egy nap ${db}-${db === 3 ? 'szor' : 'szer'} tornáztál, végig korrekt kivitelezéssel.`, datum: nap?.date ?? null }
     }),
   )
 
@@ -404,7 +404,7 @@ export function szamolJatek(entriesIn: ChecklistEntry[], levelStartDatesIn: Reco
   const elsoKing = entries.find(isKingNap)
   const king7 = entries.find((e) => (kingSor.get(e.date) ?? 0) >= 7)
   jelvenyek.push(
-    { id: 'hero-1', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: 'hero', cim: 'első hero nap', leiras: 'Egy napon 90% fölé vitted a nem hajolást, és tünet nélkül tornáztál.', datum: elsoHero?.date ?? null },
+    { id: 'hero-1', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: 'hero', cim: 'első hero napod', leiras: 'Egy napon 90% fölé vitted a nem hajolást, és tünet nélkül tornáztál.', datum: elsoHero?.date ?? null },
     { id: 'hero-7', sor: 'hero', track: 'teljesitmeny', ikon: 'csillag', ertek: '×7', cim: '7 hero nap egymás után', leiras: '7 egymást követő napon 90% fölött volt a nem hajolás, és mindegyik nap tünet nélkül tornáztál.', datum: hero7?.date ?? null, halad: hero7 ? undefined : { most: elo(heroSor, entries, ma), cel: 7 } },
     { id: 'king-1', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: 'king', cim: 'első king nap', leiras: 'Egy napon 95% fölé vitted a nem hajolást, és legalább 3-szor tornáztál tünet nélkül.', datum: elsoKing?.date ?? null },
     { id: 'king-7', sor: 'king', track: 'teljesitmeny', ikon: 'korona', ertek: '×7', cim: '7 king nap egymás után', leiras: '7 egymást követő napon 95% fölött volt a nem hajolás, és mindegyik nap legalább 3-szor tornáztál tünet nélkül.', datum: king7?.date ?? null, halad: king7 ? undefined : { most: elo(kingSor, entries, ma), cel: 7 } },

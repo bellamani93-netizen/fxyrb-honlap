@@ -112,9 +112,9 @@ A checklist kitöltése +2 pontot ér.
 
 ### 5.1 Teljesítmény-jelvények
 
-- **Edzés:** első edzés; első nap 2× tünet nélkül; első nap 3× tünet nélkül.
+- **Edzés:** első edzés; „2 edzés/nap” (egy nap 2-szer tünet nélkül); „3 edzés/nap” (egy nap 3-szor tünet nélkül). Leírásuk (Marci, 2026.12.07.): „Egy nap 2-szer / 3-szor tornáztál, végig korrekt kivitelezéssel.”
 - **Sorozat:** 3 / 7 / 14 / 21 / 30 / 60 / 90 / 120 / 168 nap; a 168 napos „a teljes program minden napján” koronás.
-- **Hero:** első hero nap; 7 hero nap egymás után.
+- **Hero:** első hero napod; 7 hero nap egymás után.
 - **King:** első king nap; 7 king nap egymás után.
 - **Legend szint** (2026.12.07.):
   - **Feltétel:** egy teljes szint (a szint első 14 napja) minden napja legalább hero nap.
@@ -187,7 +187,7 @@ A pontok csak a dicsőséget szolgálják, semmire nem válthatók be.
     - a jelvénytár két kártyán (teljesítmény, tünetek), a megszerzettek színesen, dátummal, a többi haladásjelzővel (pl. „6/7”, „55%/75%”);
     - a kártyákon belül kategóriasorok (2026.12.07., Marci: „kategóriánként sorokba rakni”): teljesítmény: edzés, sorozatok (a tökéletes héttel), hero és king, legend szint, szintek és a cél; tünetek: intenzitás (az első javulással), időtartam, tünetmentes napok, keljfeljancsi (csak ha már van; a számláló itt „2×”). Soronként balra a sor neve és a megszerzettek száma, jobbra a jelvények;
     - egy kategória = egy sor, telefonon is (2026.12.07., Marci): a sor nem törik, oldalra görgethető (telefonon húzással, egérrel a széleken nyilakkal), a szélek elhalványulnak, ha arra még van jelvény; induláskor a sor úgy áll, hogy a következő megszerezhető jelvény látsszon;
-    - a jelvények alatt csak rövid felirat (pl. „7 nap”, „napi 2×”, „első hero”, „−25%”), a lépcső következő tagjánál vékony haladássáv; a teljes cím, a leírás, a dátum vagy a haladás száma („jelenleg 6/7”) és az „új!” kattintásra, a sor alatt jelenik meg. A kiválasztott jelvény 20%-kal megnő, a csempéje és a leírás-doboz egy színű, fülként kapcsolódnak (a jelvény nem jelenik meg még egyszer a dobozban). Egérrel ráhúzva a jelvény kicsit világosabb;
+    - a jelvények alatt csak rövid felirat (pl. „7 nap”, „2/24”, „hero”, „2. legend”, „legend × 12”, „1. tünetmentes”, „keljfeljancsi”, „−25%”; Marci javítása, 2026.12.07.), a lépcső következő tagjánál vékony haladássáv; a teljes cím, a leírás, a dátum vagy a haladás száma („jelenleg 6/7”) és az „új!” kattintásra, a sor alatt jelenik meg. A kiválasztott jelvény 20%-kal megnő, a csempéje és a leírás-doboz egy színű, fülként kapcsolódnak (a jelvény nem jelenik meg még egyszer a dobozban). Egérrel ráhúzva a jelvény kicsit világosabb;
     - alul a heti pontok naponta, tételesen (kitöltés, edzés, nem hajolás, bónusz), mellette a rekordok.
   - **verseny:** csatlakozás álnévvel (3–20 karakter, foglalt álnév nem választható), „heti verseny” dobogóval és a saját helyezéssel („hétfőnként újraindul”, 2026.12.07., Marci; a dobogón serleg: arany az 1., ezüst a 2., bronz a 3. helyen), örök ranglisták a rekordokra. Az örök ranglistán minden kategória külön dobozban van, a dobozon a kategória jelvényével (2026.12.04., Marci). Mindegyik az első 5 nevet mutatja; ha az ügyfél nincs köztük, alattuk egy külön sorban a saját értéke és helyezése. A többi név nem látszik, nincs görgetés. Az álnév módosítható, a versenyből ki lehet lépni.
   - **idővonal** (2026.12.07., Marci: „legyen egy idővonal, ahol követni is tudja”):

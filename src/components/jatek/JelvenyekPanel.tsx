@@ -56,25 +56,27 @@ function kategoriakra(jelvenyek: Jelveny[]) {
  * "a feliratokat/ jelvénycímeket egyszerűsítsük") */
 function rovidCim(j: Jelveny): string {
   const [elotag, szam] = [j.id.replace(/-[^-]*$/, ''), j.id.split('-').pop() ?? '']
+  // feliratok Marci javítása szerint (2026.12.07.)
   switch (elotag) {
     case 'tiszta':
-      return `napi ${szam}×`
+      return `${szam}/24`
     case 'sorozat':
       return `${szam} nap`
     case 'hero':
+      return szam === '1' ? 'hero' : `${szam}× hero`
     case 'king':
-      return szam === '1' ? `első ${elotag}` : `${szam}× ${elotag}`
+      return szam === '1' ? 'első king' : `${szam}× king`
     case 'legend':
-      return j.koronas ? 'minden szint' : `${szam} szint`
+      return j.koronas ? `legend × ${szam}` : szam === '1' ? 'legend' : `${szam}. legend`
     case 'szint':
       return `${szam}. szint`
     case 'int':
     case 'ido':
       return `−${szam}%`
     case 'keljfel':
-      return `${szam}. alkalom`
+      return 'keljfeljancsi'
     case 'tm':
-      return j.koronas ? 'tünetem elmúlt' : szam === '1' ? 'első nap' : `${szam} nap`
+      return j.koronas ? 'tünetem elmúlt' : szam === '1' ? '1. tünetmentes' : `${szam} nap`
   }
   if (j.id === 'program') return 'a cél'
   return j.cim
