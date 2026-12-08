@@ -8,7 +8,7 @@ import aszfMd from '../../ÁSZF/FixYourBack_ASZF_2026.md?raw'
 import adatkezelesMd from '../../ÁSZF/FixYourBack_Adatkezelesi_tajekoztato_2026.md?raw'
 import { useEffect, useState } from 'react'
 
-export const LEGAL_VERSION = '2026-11-25'
+export const LEGAL_VERSION = '2026-12-08'
 export { aszfMd, adatkezelesMd }
 
 /** a cookie-oldal az Adatkezelési tájékoztató 5. pontja (sütik) */
@@ -31,7 +31,7 @@ export function recordLegalAcceptance() {
 
 // --- sütihozzájárulás ---------------------------------------------------
 export type CookieConsent = {
-  /** harmadik féltől beágyazott tartalom: Calendly, YouTube */
+  /** harmadik féltől beágyazott tartalom: YouTube (a Calendly 2026.12.08-tól a jogi szövegekből is kikerült) */
   functional: boolean
   /** lejátszásmérés (Mux Data) */
   measurement: boolean

@@ -422,7 +422,7 @@ export default function BookingWidget() {
                 <input id="booking-field-consent" className={`form-check-input ${errors.consent ? 'is-invalid' : ''}`} type="checkbox" checked={form.consent} onChange={(e) => setField('consent', e.target.checked)} />
                 <label className="form-check-label small" htmlFor="booking-field-consent">
                   Hozzájárulok, hogy a panaszaimra vonatkozó (egészségügyi) válaszaimat a konzultáció elbírálásához és
-                  lebonyolításához kezeljétek. Részletek: <Link to="/adatvedelem#4-8-idopontfoglalas-az-ingyenes-konzultaciora-calendly">Adatkezelési tájékoztató 4.8. pont</Link>. *
+                  lebonyolításához kezeljétek. Részletek: <Link to="/adatvedelem#4-8-idopontfoglalas-az-ingyenes-konzultaciora">Adatkezelési tájékoztató 4.8. pont</Link>. *
                 </label>
               </div>
               {errors.consent && <div className="invalid-feedback d-block">{errors.consent}</div>}

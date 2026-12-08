@@ -2,7 +2,7 @@
 
 **fixyourback.hu**
 
-**Hatályos: 2026. 11. 25-től**
+**Hatályos: 2026. 12. 08-tól**
 
 
 ---
@@ -86,7 +86,7 @@
 
 7.1. A Konzultációval a Szolgáltató és a Résztvevő között megbízási szerződés jön létre, amely alapján a Szolgáltató vállalja, hogy a rendelkezésére bocsátott adatok alapján a Konzultációt elvégzi. A Konzultációt a Szolgáltató **ingyenesen** végzi. A megbízás elfogadása – online időpontfoglalás esetén is – a Konzultáció megkezdésével történik meg a Szolgáltató részéről.
 
-7.2. **Időpontfoglalás.** A Konzultáció időpontját a Résztvevő a Weboldal időpontfoglalás oldalán, a beágyazott Calendly-foglalóval, vagy Messenger-üzenetben foglalhatja le. Az időpont lefoglalása nem automatikus: a Szolgáltató a foglaláskor feltett kérdésekre adott válaszok alapján dönti el, hogy sor kerül-e a Konzultációra.
+7.2. **Időpontfoglalás.** A Konzultáció időpontját a Résztvevő a Weboldal időpontfoglalás oldalán, a Szolgáltató saját időpontfoglalójával, vagy Messenger-üzenetben foglalhatja le. A foglaló a Szolgáltató által meghirdetett szabad időpontokat mutatja. Az időpont lefoglalása nem automatikus: a Szolgáltató a foglaláskor feltett kérdésekre adott válaszok alapján dönti el, hogy sor kerül-e a Konzultációra.
 
 7.3. **Lebonyolítás.** A Konzultáció minden esetben telefonon történik; a Szolgáltató hívja fel a Résztvevőt a megadott telefonszámon.
 
@@ -134,7 +134,11 @@ e) **Oktatóanyag** (videós leckék tudáspróbával) és **munkafüzet** a min
 
 f) **Írásos kérdések:** a 10 hetes együttműködési szakaszban a Résztvevő a Fiókban kérdést tehet fel a Gyógytornásznak (egyszerre legfeljebb 2 megválaszolatlan kérdés), amelyre a Gyógytornász írásban válaszol. A kérdezés nem élő chat és nem sürgősségi csatorna.
 
-g) **Eredmények és jelvények:** a felület a checklist adataiból pontszámot, dicséreteket és jelvényeket számít. Ha a felületen összesített ranglista működik, azon a Résztvevő csak külön hozzájárulása esetén szerepel.
+g) **Motivációs játék (eredmények, jelvények, verseny):** a felület a checklist adataiból motivációs játékot működtet, amely két, egymástól független területtel foglalkozik:
+- **a tünetek alakulása:** a tünetek javulásáért járó jelvények; ezeket kizárólag a Résztvevő és a hozzá rendelt Gyógytornász látja;
+- **a program végzése:** a teljesítmény pontozása (a rendszeres mozgásprogram végzése, az életmód optimalizálása), pontokkal, jelvényekkel és dicséretekkel; ez a terület egészségügyi információt nem tartalmaz.
+
+A **verseny** kizárólag a program végzéséből épül fel: a heti pontgyűjtés alapján kialakuló heti sorrend, valamint a teljesítmény-rekordok (pl. leghosszabb edzés-sorozat, legjobb heti pontszám) örök ranglistája. A versenyen csak az vesz részt, aki szeretne, és egy általa kitalált fantázianévvel nevez rá; aki nem nevez, a ranglistákon nem szerepel. A versenyből a Résztvevő a Fiókban bármikor kiléphet.
 
 8.2.4. **14 hetes utánkövetési szakasz.** A 10 hetes szakasz lezárását követően a Gyógytornász a Résztvevőt utánkövetésbe helyezi. Ebben a szakaszban
 

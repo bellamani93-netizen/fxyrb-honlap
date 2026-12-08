@@ -3236,3 +3236,40 @@ Marci kérése: „a díjak elnevezését kell finomhangolni. tedd ki listába i
 - GYT-ként Rácz Gergelynél a jelvénysorok minden felirata és teljes neve a javítás szerint jelenik meg.
 - Mobilon (375×812) egyik felirat sem lóg ki; az „1. tünetmentes” két sorba törik.
 - `npm run build` hibamentes, a tesztadatokat töröltem a böngészőből.
+
+## 2026.12.08. — ÁSZF és adatkezelési tájékoztató: saját időpontfoglaló (Calendly ki), motivációs játék és verseny
+
+Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azokat a részeit, amik a naptárra vonatkoznak (Calendly kikerül). A másik a játék rész: itt hangsúlyozzuk, hogy a motivációs játék 2 egymástól független területtel foglalkozik. Az egyik a tünetek alakulása: csak az ügyfél, és a saját gyógytornásza látja ezeket. A másik terület: a program végzése- ez nem tartalmaz egészségügyi információkat, csak teljesítményt pontoz (életmód optimalizálás, rendszeres mozgásprogram végzése). Utóbbiból épül fel a verseny: heti szinten pontok gyűjtésével heti sorrend. A verseny feltétele, hogy valaki szeretné, és egy maga kitalálta fantázianévvel nevez rá.”
+
+**Marci döntései:**
+- A foglalóhoz továbbra is adatfeldolgozó a Vercel és Neon, a Google (naptár), a ListaMester és a Cloudflare.
+- Az örök ranglistát is említsük.
+- A verseny jogalapja csak a GDPR 6. cikk (1) a) (a 9. cikkes hivatkozás kikerül).
+- A korábbi változatot előbb PDF-be archiváljuk, utána jön az új hatálydátum.
+
+**Archiválás:** a 2026.11.25-i változat (ÁSZF, adatkezelési tájékoztató, cookie-tájékoztató) PDF-ben: `ÁSZF/archív 2026.11.25/`. A repóba nem kerül, mint a többi PDF.
+
+**Változások** (hatályos 2026. 12. 08-tól, `LEGAL_VERSION = '2026-12-08'`):
+- **ÁSZF 7.2:** a Calendly-foglaló helyett „a Szolgáltató saját időpontfoglalójával”; a foglaló a meghirdetett szabad időpontokat mutatja.
+- **ÁSZF 8.2 g):** „Motivációs játék (eredmények, jelvények, verseny)”.
+  - A két független terület: a tünetek alakulása (csak a Résztvevő és a Gyógytornásza látja) és a program végzése (teljesítmény, egészségügyi információ nélkül).
+  - A verseny csak a program végzéséből épül fel: heti sorrend és a teljesítmény-rekordok örök ranglistája.
+  - Önkéntes, saját fantázianévvel lehet nevezni, és bármikor ki lehet lépni.
+- **Adatkezelési tájékoztató:**
+  - **3. áttekintés:** a 4.7 sor „Motivációs játék és verseny” lett, a 4.8 sorból kikerült a „(Calendly)”.
+  - **4.7:** új cím. Benne a két terület leírása, a saját eredmények (jogalap változatlan) és a verseny: heti sorrend, örök ranglista, fantázianév. A ranglistán valódi név és tünetadat nem jelenik meg. Jogalap: GDPR 6. cikk (1) a), a nevezéssel; a nevezés visszavonható.
+  - **4.8:** a címből kikerült a „(Calendly)”. Új sor: saját foglaló, harmadik féltől beágyazott foglaló nélkül. Adatfeldolgozók: Vercel és Neon, Google (naptár), Cloudflare (botvédelem a foglalási felületen), ListaMester.
+  - **5. sütik:** kikerült a Calendly-sor.
+  - **Adatfeldolgozók táblázata:** kikerült a Calendly, LLC. A Cloudflare feladata: „a belépési felület (Clerk) és az időpontfoglaló biztonsági és visszaélésvédelmi funkciói”.
+  - **Hozzáférések, Résztvevő:** „a versenyre nevezettek fantázianevét, pontszámát és teljesítmény-rekordjait látja”.
+- **Weboldal:** a 4.8 pontra mutató linkek (`Idopontfoglalas.tsx`, `BookingWidget.tsx`) az új horgonyra mutatnak.
+- **Új PDF-ek:** `ÁSZF/ÁSZF 2026.12.08/`. A .docx-ek nem frissültek.
+
+**Tesztelve böngészőben:**
+- **/adatvedelem:**
+  - fejléc: „Hatályos: 2026. 12. 08-tól”;
+  - a 4.7 és 4.8 pont az új szöveggel jelenik meg, a foglaló linkje a 4.8 pontra ugrik;
+  - az oldalon nincs „Calendly”.
+- **/aszf:** a 7.2 és a g) pont az új szöveggel jelenik meg, nincs „Calendly”.
+- **/cookie:** a táblázatban már nincs Calendly-sor.
+- `npm run build` hibamentes.

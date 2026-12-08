@@ -2,7 +2,7 @@
 
 **fixyourback.hu**
 
-**Hatályos: 2026. 11. 25-től**
+**Hatályos: 2026. 12. 08-tól**
 
 
 ---
@@ -47,8 +47,8 @@ A tájékoztatóban nem szabályozott kérdésekben a GDPR, az Infotv. és az E�
 | 4.4 | Ügyfélfiók | belépési adatok, szerepkör | szerződés | a fiók megszüntetéséig |
 | 4.5 | Oktatóanyag, munkafüzet, kérdések | előrehaladás, válaszok, kérdések | szerződés; egészségügyi ellátás | a fiók megszüntetéséig |
 | 4.6 | Csoportos utánkövetés | név, jelentkezési szöveg, kép/hang | szerződés; kifejezett hozzájárulás | a fiók megszüntetéséig |
-| 4.7 | Ranglista | megjelenítési név, pontszám | hozzájárulás | visszavonásig |
-| 4.8 | Időpontfoglalás (Calendly) | név, e-mail, telefon, válaszok | hozzájárulás | visszavonásig |
+| 4.7 | Motivációs játék és verseny | pontszám, jelvények; a versenyben fantázianév és pontszám | szerződés; a versenyben hozzájárulás | a verseny: a nevezés visszavonásáig |
+| 4.8 | Időpontfoglalás | név, e-mail, telefon, válaszok | hozzájárulás | visszavonásig |
 | 4.9 | Gyorsítósáv | e-mail, haladás, kommentek | szerződés; hozzájárulás | törlési kérelemig / visszavonásig |
 | 4.10 | Hírlevél, marketing | név, e-mail, telefon | hozzájárulás | visszavonásig |
 | 4.11 | Reklámajándék | név, e-mail, (szállítási cím) | szerződés | teljesítésig |
@@ -134,20 +134,26 @@ Az Adatkezelő az NNGYK nyilvántartásába vett, működési engedéllyel rende
 - **Adatfeldolgozó:** Google (Meet, naptár). A hívást nem rögzítjük.
 - **Időtartam:** a fiók megszüntetéséig, illetve a hozzájárulás visszavonásáig.
 
-### 4.7. Eredmények és ranglista
+### 4.7. Motivációs játék: eredmények, jelvények és verseny
+
+A motivációs játék két, egymástól független területtel foglalkozik:
+- **A tünetek alakulása:** a checklist tünetadataiból (a tünetek időtartama és intenzitása) számított, a javulásért járó jelvények. Ezeket **kizárólag az érintett és a hozzá rendelt gyógytornász látja**; a versenyben nem jelennek meg.
+- **A program végzése:** a teljesítmény pontozása (a rendszeres mozgásprogram végzése, az életmód optimalizálása), pontokkal, jelvényekkel és dicséretekkel. Ez a terület **egészségügyi információt nem tartalmaz**.
 
 - **Saját eredmények, jelvények:** a checklist adataiból számított pontszám, dicséretek, jelvények a szerződés teljesítésének részei [GDPR 6. cikk (1) b), 9. cikk (2) h)]; csak az érintett és a gyógytornásza látja.
-- **Ranglista:** az érintett csak kifejezett hozzájárulása esetén szerepel rajta [GDPR 6. cikk (1) a), 9. cikk (2) a)], az általa választott megjelenítési névvel és a pontszámmal; egészségügyi adat (tünet időtartama, intenzitása) nem jelenik meg. A hozzájárulás a Fiókban bármikor visszavonható.
-- **Időtartam:** a hozzájárulás visszavonásáig.
+- **Verseny:** kizárólag a program végzéséből épül fel: a heti pontgyűjtés alapján kialakuló heti sorrend, valamint a teljesítmény-rekordok (pl. leghosszabb edzés-sorozat, legjobb heti pontszám, összes pont) örök ranglistája. A versenyen csak az vesz részt, aki szeretne, és egy általa kitalált fantázianévvel nevez rá; aki nem nevez, a ranglistákon nem szerepel. A ranglistákon csak a fantázianév, a pontszám és a teljesítmény-rekordok jelennek meg; a valódi név és tünetadat nem.
+- **Jogalap (verseny):** az érintett hozzájárulása [GDPR 6. cikk (1) a)], amelyet a nevezéssel ad meg. A nevezés a Fiókban bármikor visszavonható (kilépés a versenyből).
+- **Időtartam (verseny):** a nevezés visszavonásáig.
 
-### 4.8. Időpontfoglalás az ingyenes konzultációra (Calendly)
+### 4.8. Időpontfoglalás az ingyenes konzultációra
 
 - **Cél:** online időpontfoglalás biztosítása, a jelentkezések elbírálása, a telefonos konzultáció lebonyolítása.
 - **Érintettek:** az Adatkezelő szolgáltatásaira időpontot foglaló természetes személyek.
 - **Adatok:** a foglalás során megadott adatok, különösen név, e-mail-cím, telefonszám, a választott időpont, a feltett kérdésekre adott válaszok (pl. panaszok, célok); a hívás kimenetele és a munkatárs jegyzete.
 - **Jogalap:** az érintett hozzájárulása [GDPR 6. cikk (1) a)]; a válaszokban szereplő egészségügyi adatok tekintetében kifejezett hozzájárulása [GDPR 9. cikk (2) a)], amelyet a foglalóban ad meg.
 - **Döntés:** a jelentkezés elbírálásáról munkatársunk dönt, nem automatizált döntéshozatallal.
-- **Adatfeldolgozók:** Calendly, Google (naptár), Cloudflare (a Calendly biztonsági szűrője), Vercel és Neon (a foglalások ügyfélkezelő felületre töltése), ListaMester (értesítő e-mailek).
+- **Hogyan történik:** a foglalás a Weboldal saját időpontfoglalóján történik, harmadik féltől beágyazott foglaló nélkül.
+- **Adatfeldolgozók:** Vercel és Neon (a foglalások tárolása és az ügyfélkezelő felület), Google (naptár), Cloudflare (botvédelem a foglalási felületen), ListaMester (értesítő e-mailek).
 - **Kinek látható:** az értékesítő munkatársnak, a hozzárendelést követően a kijelölt gyógytornásznak.
 - **Időtartam:** a hozzájárulás visszavonásáig.
 - **Az adatszolgáltatás elmaradásának következménye:** az időpont nem foglalható le.
@@ -263,7 +269,6 @@ A sütik és a böngésző helyi tárolója (localStorage, IndexedDB) kis adatá
 | Szükséges | Clerk | `__session`, `__client_uat`, `__client` | belépés fenntartása, munkamenet biztonsága | nem kell |
 | Szükséges | Cloudflare | `__cf_bm`, `cf_clearance` | botvédelem a belépési és foglalási felületen | nem kell |
 | Szükséges | FixYourBack | localStorage: megjelenési beállítás, gyorsítósáv haladása, sütibeállítás | felületi beállítások, haladás megjegyzése | nem kell |
-| Funkcionális (harmadik fél) | Calendly | Calendly munkamenet- és beállítási sütik | az időpontfoglaló beágyazása | igen |
 | Funkcionális (harmadik fél) | YouTube (Google) | lejátszáskor beállított sütik | videós vélemények lejátszása | igen |
 | Mérés | Mux | nézőazonosító, munkamenet-azonosító | lejátszásminőség mérése | igen |
 
@@ -281,10 +286,9 @@ Adatfeldolgozóink az adatokat kizárólag a mi utasításaink szerint, adatfeld
 | **Neon, LLC** (anyavállalata: Databricks, Inc.) | Databricks, Inc., 160 Spear Street, Suite 1300, San Francisco, CA 94105, USA; privacy@databricks.com | adatbázis: felhasználói, ügyfélkezelési és szakmai adatok tárolása | USA – DPF, általános szerződési feltételek (SCC) |
 | **Clerk, Inc.** | 660 King Street, Unit 345, San Francisco, CA 94107, USA; privacy@clerk.dev | regisztráció, belépés, fiókkezelés | USA – SCC (Clerk adatfeldolgozói szerződés) |
 | **Mux, Inc.** | 88 Stevenson Street, San Francisco, CA 94105, USA; privacy@mux.com | videótárolás, -lejátszás, lejátszásmérés | USA – DPF |
-| **Calendly, LLC** | 115 E Main St., Ste A1B, Buford, GA 30518, USA; privacy@calendly.com | konzultációfoglalás, jelentkezési válaszok | USA – DPF, SCC |
 | **Bithuszárok Számítástechnikai és Szolgáltató Bt.** (ListaMester) | 2051 Biatorbágy, Damjanich utca 8.; Cg. 13-06-065996; adószám: 21158218-2-13 | értesítő e-mailek és hírlevelek küldése | a ListaMester saját tárhely-szolgáltatóin keresztül, tájékoztatója szerint |
 | **Google Ireland Limited** | Gordon House, Barrow Street, Dublin 4, D04 E5W5, Írország | Google-belépés, naptár, Meet-hívások, e-mail, YouTube | a Google LLC (USA) felé – DPF, SCC |
-| **Cloudflare, Inc.** | 101 Townsend St, San Francisco, CA 94107, USA; privacyquestions@cloudflare.com | a Clerk és a Calendly biztonsági és visszaélésvédelmi funkciói | USA – DPF, SCC |
+| **Cloudflare, Inc.** | 101 Townsend St, San Francisco, CA 94107, USA; privacyquestions@cloudflare.com | a belépési felület (Clerk) és az időpontfoglaló biztonsági és visszaélésvédelmi funkciói | USA – DPF, SCC |
 | **Ábrahám-Tomán Rebeka** (könyvelő) | 6223 Soltszentimre, Rákóczi utca 3/b; adószám: 56764835-1-40 | könyvelés | nincs |
 | **KBOSS.hu Kft.** (Számlázz.hu) | 1031 Budapest, Záhony utca 7.; Cg. 01-09-303201; adószám: 13421739-2-41 | számlakiállítás és -tárolás | nincs |
 
@@ -298,7 +302,7 @@ Személyes adatot harmadik személynek – az adatfeldolgozás és a jogszabály
 
 | Szerepkör | Hozzáférés |
 |---|---|
-| **Résztvevő** | csak a saját adataihoz; más ügyfélről csak a csoportos utánkövetés jelentkezőinek nevét és szövegét, a gyorsítósáv kommentjeinek rövidített szerzőjét, illetve – ha működik – a ranglista megjelenítési neveit látja |
+| **Résztvevő** | csak a saját adataihoz; más ügyfélről csak a csoportos utánkövetés jelentkezőinek nevét és szövegét, a gyorsítósáv kommentjeinek rövidített szerzőjét, illetve a versenyre nevezettek fantázianevét, pontszámát és teljesítmény-rekordjait látja |
 | **Gyógytornász** | kizárólag a hozzá rendelt ügyfelek adataihoz: állapotfelmérő, checklist (csak olvasás), munkafüzet (csak olvasás), dokumentáció, kérdések, saját naptár; más gyógytornász ügyfeleit nem látja |
 | **Értékesítő** | a konzultációfoglalások, az ügyfél neve, e-mail-címe, telefonszáma, a hozzárendelés, a befizetés ténye, a gyógytornászok szabad időpontjai; **egészségügyi adatokhoz nem fér hozzá** |
 | **Adminisztrátor** | a rendszer üzemeltetéséhez, a tartalmak és munkatársak kezeléséhez szükséges adatok; a munkatárs nevében való belépést csak hibaelhárításhoz és ellenőrzéshez használja, és minden ilyen belépést naplózunk |

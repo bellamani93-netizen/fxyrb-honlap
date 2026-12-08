@@ -74,7 +74,7 @@ export default function Idopontfoglalas() {
           <p className="small mb-4" style={{ color: 'var(--color-text-muted)', maxWidth: 760 }}>
             A foglaláskor megadott adataidat (köztük a panaszaidra vonatkozó válaszaidat) a konzultáció elbírálásához
             és lebonyolításához kezeljük; az egészségügyi válaszaid kezeléséhez a foglalóban kifejezett hozzájárulásodat
-            kérjük. Részletek: <Link to="/adatvedelem#4-8-idopontfoglalas-az-ingyenes-konzultaciora-calendly">Adatkezelési tájékoztató 4.8. pont</Link>.
+            kérjük. Részletek: <Link to="/adatvedelem#4-8-idopontfoglalas-az-ingyenes-konzultaciora">Adatkezelési tájékoztató 4.8. pont</Link>.
           </p>
           {/* saját időpontfoglaló a Calendly-beágyazás helyett (2026.12.04.,
              Marci kérésére) — első féltől származó, ezért nem kell hozzá
