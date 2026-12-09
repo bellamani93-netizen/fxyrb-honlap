@@ -30,7 +30,13 @@ import { AssessmentSection } from './GytDokumentacio'
 // a minta, mint a munkafüzet/dokumentáció "Rögzítés" → "✓ rögzítve" +
 // "szerkesztés" ciklusa.
 
-const trashBtnStyle: React.CSSProperties = { background: 'none', border: 'none', cursor: 'pointer', padding: 0, lineHeight: 1 }
+const trashBtnStyle: React.CSSProperties = {
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
+  padding: 0,
+  lineHeight: 1,
+}
 
 function SectionCard({
   section,
@@ -148,7 +154,7 @@ function SectionCard({
 // mentett sablont. A struktúra változásakor (mező átnevezve/törölve/
 // hozzáadva) frissül, de a MÁR MEGLÉVŐ mezőkbe beírt kipróbálás-szöveg —
 // id szerint — megmarad.
-function TemplatePreview({ template }: { template: AssessmentSectionDef[] }) {
+function TemplatePreview({ template, followup }: { template: AssessmentSectionDef[]; followup: boolean }) {
   const [preview, setPreview] = useState<AssessmentSectionSnapshot[]>(() => buildAssessmentDraft(template))
 
   useEffect(() => {
@@ -157,14 +163,25 @@ function TemplatePreview({ template }: { template: AssessmentSectionDef[] }) {
       return template.map((section) => ({
         id: section.id,
         title: section.title,
-        fields: section.fields.map((field) => ({ id: field.id, label: field.label, value: valueByFieldId.get(field.id) ?? '' })),
+        fields: section.fields.map((field) => ({
+          id: field.id,
+          label: field.label,
+          value: valueByFieldId.get(field.id) ?? '',
+        })),
       }))
     })
   }, [template])
 
   function handleChange(sectionId: string, fieldId: string, value: string) {
     setPreview((prev) =>
-      prev.map((s) => (s.id === sectionId ? { ...s, fields: s.fields.map((f) => (f.id === fieldId ? { ...f, value } : f)) } : s))
+      prev.map((s) =>
+        s.id === sectionId
+          ? {
+              ...s,
+              fields: s.fields.map((f) => (f.id === fieldId ? { ...f, value } : f)),
+            }
+          : s,
+      ),
     )
   }
 
@@ -172,21 +189,37 @@ function TemplatePreview({ template }: { template: AssessmentSectionDef[] }) {
     <div className="card-fyb mb-4">
       <h2 className="h6 mb-1">előnézet</h2>
       <p className="small mb-3" style={{ color: 'var(--color-text-muted)' }}>
-        Így fog kinézni az 1. alkalom dokumentációjánál — nyugodtan írj bele, kipróbálásképp, ez nem kerül elmentésre.
+        Így fog kinézni {followup ? 'a 2–6. alkalom' : 'az 1. alkalom'} dokumentációjánál — nyugodtan írj bele,
+        kipróbálásképp, ez nem kerül elmentésre.
       </p>
       {preview.length > 0 ? (
-        <AssessmentSection sections={preview} editable onChange={handleChange} />
+        <AssessmentSection sections={preview} editable onChange={handleChange} title={followup ? null : undefined} />
       ) : (
         <p className="small mb-0" style={{ color: 'var(--color-text-muted)' }}>
-          még nincs egyetlen szakasz sem — vegyél fel legalább egyet lent.
+          {followup
+            ? 'még nincs egyetlen szakasz sem — ilyenkor a 2–6. alkalomnál csak a szabad szöveges mező és a gyorsgombok jelennek meg.'
+            : 'még nincs egyetlen szakasz sem — vegyél fel legalább egyet lent.'}
         </p>
       )}
     </div>
   )
 }
 
-export default function GytDokumentacioBeallitasok() {
-  const { assessmentTemplate, replaceAssessmentTemplate } = useDokumentacio()
+// Egy sablon szerkesztője (2026.12.09.-től kettő van: az 1. alkalomé és a
+// 2–6. alkalomé, ld. DokumentacioContext.tsx `followupTemplate`). Mindkettő
+// saját piszkozattal, saját "módosítások mentése"/"mégse" gombbal és saját
+// előnézettel dolgozik; a kapcsoló váltásakor mindkettő mountolva marad
+// (`hidden`), így a másik fülön félbehagyott, még nem mentett módosítás nem
+// vész el.
+function TemplateEditor({
+  assessmentTemplate,
+  replaceAssessmentTemplate,
+  followup,
+}: {
+  assessmentTemplate: AssessmentSectionDef[]
+  replaceAssessmentTemplate: (template: AssessmentSectionDef[]) => void
+  followup: boolean
+}) {
   const [mode, setMode] = useState<'editing' | 'saved'>('editing')
   const [draft, setDraft] = useState<AssessmentSectionDef[]>(assessmentTemplate)
   const [newSectionTitle, setNewSectionTitle] = useState('')
@@ -201,20 +234,27 @@ export default function GytDokumentacioBeallitasok() {
 
   function addField(sectionId: string, label: string) {
     setDraft((prev) =>
-      prev.map((s) => (s.id === sectionId ? { ...s, fields: [...s.fields, { id: `mezo-${Date.now()}`, label }] } : s))
+      prev.map((s) => (s.id === sectionId ? { ...s, fields: [...s.fields, { id: `mezo-${Date.now()}`, label }] } : s)),
     )
   }
 
   function renameField(sectionId: string, fieldId: string, label: string) {
     setDraft((prev) =>
       prev.map((s) =>
-        s.id === sectionId ? { ...s, fields: s.fields.map((f) => (f.id === fieldId ? { ...f, label } : f)) } : s
-      )
+        s.id === sectionId
+          ? {
+              ...s,
+              fields: s.fields.map((f) => (f.id === fieldId ? { ...f, label } : f)),
+            }
+          : s,
+      ),
     )
   }
 
   function removeField(sectionId: string, fieldId: string) {
-    setDraft((prev) => prev.map((s) => (s.id === sectionId ? { ...s, fields: s.fields.filter((f) => f.id !== fieldId) } : s)))
+    setDraft((prev) =>
+      prev.map((s) => (s.id === sectionId ? { ...s, fields: s.fields.filter((f) => f.id !== fieldId) } : s)),
+    )
   }
 
   function handleAddSection(e: React.FormEvent) {
@@ -250,77 +290,129 @@ export default function GytDokumentacioBeallitasok() {
   const editing = mode === 'editing'
 
   return (
+    <>
+      <p className="mb-4" style={{ color: 'var(--color-text-muted)' }}>
+        {followup
+          ? 'Itt szerkesztheted a 2–6. alkalom dokumentációjának szakaszait és mezőit — egységesen mind az öt alkalomra. Ezek a szabad szöveges mező és a gyorsgombok fölött jelennek meg.'
+          : 'Itt szerkesztheted az 1. alkalom "állapotfelmérés folytatása" szakaszait és mezőit.'}{' '}
+        A módosítás minden ÚJ, még nem rögzített alkalomnál lesz az alapértelmezett — a már korábban rögzített
+        dokumentációkra nem hat visszamenőleg.
+      </p>
+
+      {draft.map((section) => (
+        <SectionCard
+          key={section.id}
+          section={section}
+          editing={editing}
+          onRenameSection={(title) => renameSection(section.id, title)}
+          onRemoveSection={() => removeSection(section.id)}
+          onAddField={(label) => addField(section.id, label)}
+          onRenameField={(fieldId, label) => renameField(section.id, fieldId, label)}
+          onRemoveField={(fieldId) => removeField(section.id, fieldId)}
+        />
+      ))}
+
+      {editing && (
+        <div className="card-fyb mb-4">
+          <h2 className="h6 mb-3">+ új szakasz</h2>
+          <form onSubmit={handleAddSection} className="d-flex gap-2 flex-wrap">
+            <input
+              type="text"
+              aria-label="új szakasz neve"
+              className="form-control form-control-sm"
+              style={{ maxWidth: 260 }}
+              placeholder="szakasz neve"
+              value={newSectionTitle}
+              onChange={(e) => setNewSectionTitle(e.target.value)}
+            />
+            <button type="submit" className="btn-fyb btn-fyb-outline btn-fyb-sm" disabled={!newSectionTitle.trim()}>
+              + szakasz
+            </button>
+          </form>
+        </div>
+      )}
+
+      <div className="d-flex align-items-center flex-wrap gap-3 mb-4">
+        {editing ? (
+          <>
+            <button
+              type="button"
+              className="btn-fyb btn-fyb-primary"
+              onClick={handleSaveChanges}
+              disabled={hasBlankLabel}
+            >
+              módosítások mentése
+            </button>
+            <button type="button" className="btn-fyb btn-fyb-outline" onClick={handleCancel}>
+              mégse
+            </button>
+            {hasBlankLabel && (
+              <span className="small" style={{ color: 'var(--color-text-muted)' }}>
+                minden szakasznak és mezőnek legyen neve a mentéshez
+              </span>
+            )}
+          </>
+        ) : (
+          <>
+            <span className="badge-fyb">✓ mentve</span>
+            <button type="button" className="btn-fyb btn-fyb-outline btn-fyb-sm" onClick={handleEdit}>
+              szerkesztés
+            </button>
+          </>
+        )}
+      </div>
+
+      <TemplatePreview template={draft} followup={followup} />
+    </>
+  )
+}
+
+export default function GytDokumentacioBeallitasok() {
+  const { assessmentTemplate, replaceAssessmentTemplate, followupTemplate, replaceFollowupTemplate } = useDokumentacio()
+  const [tab, setTab] = useState<'elso' | 'tobbi'>('elso')
+
+  return (
     <section className="py-3 py-lg-5">
       <div className="container-fluid" style={{ maxWidth: 900 }}>
         <div className="app-page-header mb-3 mobile-sticky-header">
           <h1 className="app-page-title mb-0">dokumentáció beállításai</h1>
         </div>
 
-        <p className="mb-4" style={{ color: 'var(--color-text-muted)' }}>
-          Itt szerkesztheted az 1. alkalom "állapotfelmérés folytatása" szakaszait és mezőit. A módosítás minden ÚJ, még nem
-          rögzített ügyfél-dokumentációnál lesz az alapértelmezett — a már korábban rögzített dokumentációkra nem hat
-          visszamenőleg.
-        </p>
-
-        {draft.map((section) => (
-          <SectionCard
-            key={section.id}
-            section={section}
-            editing={editing}
-            onRenameSection={(title) => renameSection(section.id, title)}
-            onRemoveSection={() => removeSection(section.id)}
-            onAddField={(label) => addField(section.id, label)}
-            onRenameField={(fieldId, label) => renameField(section.id, fieldId, label)}
-            onRemoveField={(fieldId) => removeField(section.id, fieldId)}
-          />
-        ))}
-
-        {editing && (
-          <div className="card-fyb mb-4">
-            <h2 className="h6 mb-3">+ új szakasz</h2>
-            <form onSubmit={handleAddSection} className="d-flex gap-2 flex-wrap">
-              <input
-                type="text"
-                aria-label="új szakasz neve"
-                className="form-control form-control-sm"
-                style={{ maxWidth: 260 }}
-                placeholder="szakasz neve"
-                value={newSectionTitle}
-                onChange={(e) => setNewSectionTitle(e.target.value)}
-              />
-              <button type="submit" className="btn-fyb btn-fyb-outline btn-fyb-sm" disabled={!newSectionTitle.trim()}>
-                + szakasz
-              </button>
-            </form>
-          </div>
-        )}
-
-        <div className="d-flex align-items-center flex-wrap gap-3 mb-4">
-          {editing ? (
-            <>
-              <button type="button" className="btn-fyb btn-fyb-primary" onClick={handleSaveChanges} disabled={hasBlankLabel}>
-                módosítások mentése
-              </button>
-              <button type="button" className="btn-fyb btn-fyb-outline" onClick={handleCancel}>
-                mégse
-              </button>
-              {hasBlankLabel && (
-                <span className="small" style={{ color: 'var(--color-text-muted)' }}>
-                  minden szakasznak és mezőnek legyen neve a mentéshez
-                </span>
-              )}
-            </>
-          ) : (
-            <>
-              <span className="badge-fyb">✓ mentve</span>
-              <button type="button" className="btn-fyb btn-fyb-outline btn-fyb-sm" onClick={handleEdit}>
-                szerkesztés
-              </button>
-            </>
-          )}
+        <div className="auth-tabs dokumentacio-alkalom-tabs mb-3" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'elso'}
+            className={`auth-tab ${tab === 'elso' ? 'active' : ''}`}
+            onClick={() => setTab('elso')}
+          >
+            1. alkalom
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'tobbi'}
+            className={`auth-tab ${tab === 'tobbi' ? 'active' : ''}`}
+            onClick={() => setTab('tobbi')}
+          >
+            2–6. alkalom
+          </button>
         </div>
 
-        <TemplatePreview template={draft} />
+        <div hidden={tab !== 'elso'}>
+          <TemplateEditor
+            assessmentTemplate={assessmentTemplate}
+            replaceAssessmentTemplate={replaceAssessmentTemplate}
+            followup={false}
+          />
+        </div>
+        <div hidden={tab !== 'tobbi'}>
+          <TemplateEditor
+            assessmentTemplate={followupTemplate}
+            replaceAssessmentTemplate={replaceFollowupTemplate}
+            followup
+          />
+        </div>
       </div>
     </section>
   )

@@ -32,18 +32,24 @@ function editableUntil(savedAtISO: string) {
 // későbbi módosítása nem hat visszamenőleg a már rögzített dokumentációra.
 // Szerkeszthető és csak-olvasható (zárolt/nyomtatási) nézetben is ugyanaz a
 // komponens.
+// A 2–6. alkalom saját sablonjának szakaszai is ezzel a komponenssel
+// jelennek meg (2026.12.09.) — ott nincs közös fejléc (`title={null}`), a
+// szakaszok saját címe elég.
 export function AssessmentSection({
   sections,
   editable,
   onChange,
+  title = 'állapotfelmérés folytatása',
 }: {
   sections: AssessmentSectionSnapshot[]
   editable: boolean
   onChange?: (sectionId: string, fieldId: string, value: string) => void
+  title?: string | null
 }) {
+  if (sections.length === 0) return null
   return (
     <div className="mb-4">
-      <h3 className="h6 mb-3">állapotfelmérés folytatása</h3>
+      {title && <h3 className="h6 mb-3">{title}</h3>}
       {sections.map((section) => {
         // ha a szakasznak egyetlen, a cím-mel megegyező nevű mezője van
         // (Történet, Tünetek, Rizikó), a mező-címke felesleges duplikáció
@@ -148,20 +154,21 @@ function QuickButtons({ onInsert }: { onInsert: (text: string) => void }) {
 // szerkesztés mintáját követi (ld. Munkafuzet.tsx), kiegészítve az
 // időkorlátos szerkeszthetőséggel (ld. DokumentacioContext.tsx).
 function EntryEditor({ clientId, entry }: { clientId: string; entry: DokumentacioEntry }) {
-  const { saveEntry, isEntryEditable, isArchived, isPreviousAlkalomSaved, assessmentTemplate } = useDokumentacio()
+  const { saveEntry, isEntryEditable, isArchived, isPreviousAlkalomSaved, templateFor } = useDokumentacio()
   const editableNow = isEntryEditable(clientId, entry)
   const [draft, setDraft] = useState(entry.text)
-  // az 1. alkalomnál: ha már van saját, lefagyasztott szerkezet (legalább
-  // egyszer rögzítve volt), AZT szerkesztjük tovább — egyébként a sablon
-  // ÉPPEN AKTUÁLIS másolatát, üres értékekkel (ld. modul-tető komment).
-  const [assessmentDraft, setAssessmentDraft] = useState<AssessmentSectionSnapshot[] | null>(
-    entry.alkalom === 1 ? (entry.assessmentSnapshot ?? buildAssessmentDraft(assessmentTemplate)) : null
+  // ha már van saját, lefagyasztott szerkezet (legalább egyszer rögzítve
+  // volt), AZT szerkesztjük tovább — egyébként az alkalomhoz tartozó sablon
+  // (1.: `assessmentTemplate`, 2–6.: `followupTemplate`) ÉPPEN AKTUÁLIS
+  // másolatát, üres értékekkel (ld. modul-tető komment).
+  const [assessmentDraft, setAssessmentDraft] = useState<AssessmentSectionSnapshot[]>(
+    entry.assessmentSnapshot ?? buildAssessmentDraft(templateFor(entry.alkalom))
   )
   const [editing, setEditing] = useState(!entry.savedAt)
 
   useEffect(() => {
     setDraft(entry.text)
-    setAssessmentDraft(entry.alkalom === 1 ? (entry.assessmentSnapshot ?? buildAssessmentDraft(assessmentTemplate)) : null)
+    setAssessmentDraft(entry.assessmentSnapshot ?? buildAssessmentDraft(templateFor(entry.alkalom)))
     setEditing(!entry.savedAt)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entry.alkalom, entry.text, entry.assessmentSnapshot, entry.savedAt])
@@ -172,11 +179,9 @@ function EntryEditor({ clientId, entry }: { clientId: string; entry: Dokumentaci
 
   function handleAssessmentChange(sectionId: string, fieldId: string, value: string) {
     setAssessmentDraft((prev) =>
-      prev
-        ? prev.map((s) =>
-            s.id === sectionId ? { ...s, fields: s.fields.map((f) => (f.id === fieldId ? { ...f, value } : f)) } : s
-          )
-        : prev
+      prev.map((s) =>
+        s.id === sectionId ? { ...s, fields: s.fields.map((f) => (f.id === fieldId ? { ...f, value } : f)) } : s
+      )
     )
   }
 
@@ -199,13 +204,12 @@ function EntryEditor({ clientId, entry }: { clientId: string; entry: Dokumentaci
 
   return (
     <div>
-      {assessmentDraft && (
-        <AssessmentSection
-          sections={assessmentDraft}
-          editable={showEditor}
-          onChange={handleAssessmentChange}
-        />
-      )}
+      <AssessmentSection
+        sections={assessmentDraft}
+        editable={showEditor}
+        onChange={handleAssessmentChange}
+        title={entry.alkalom === 1 ? undefined : null}
+      />
 
       {showEditor ? (
         <>
@@ -423,7 +427,9 @@ export default function GytDokumentacio() {
           {entries.map((e) => (
             <div className="card-fyb mb-4" key={e.alkalom}>
               <h2 className="h6 mb-3">{e.alkalom}. alkalom dokumentációja</h2>
-              {e.assessmentSnapshot && <AssessmentSection sections={e.assessmentSnapshot} editable={false} />}
+              {e.assessmentSnapshot && (
+                <AssessmentSection sections={e.assessmentSnapshot} editable={false} title={e.alkalom === 1 ? undefined : null} />
+              )}
               <p className="mb-0" style={{ whiteSpace: 'pre-wrap' }}>
                 {e.text || 'még nincs dokumentáció rögzítve.'}
               </p>

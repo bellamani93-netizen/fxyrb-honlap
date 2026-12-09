@@ -3273,3 +3273,34 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
 - **/aszf:** a 7.2 és a g) pont az új szöveggel jelenik meg, nincs „Calendly”.
 - **/cookie:** a táblázatban már nincs Calendly-sor.
 - `npm run build` hibamentes.
+
+## 2026.12.09. – Bugfix-kör: a 2–6. alkalom dokumentációja is személyre szabható
+
+**Marci kérése:** „gyt. fiók dokumentáció beállításai: legyen egy új funkció, vagyis lehessen a további (2-6. alkalmakat) is személyre szabni egységesen. Tehát egy személyre szabás marad az 1. alkalomhoz, egy másik személyre szabás pedig a többi alkalomhoz."
+
+**Egyeztetés:**
+- A 2–6. alkalom sablonja üresen indul. Amíg a gyt nem vesz fel szakaszt, ezek az alkalmak ugyanúgy néznek ki, mint eddig: szabad szöveg és gyorsgombok.
+- A beállítások oldal tetején kapcsoló („1. alkalom” / „2–6. alkalom”) vált a két sablon között.
+
+**Változások:**
+- **`DokumentacioContext.tsx`:** új, közös `followupTemplate` (alapból üres) és `replaceFollowupTemplate`. A `templateFor(alkalom)` adja az alkalomhoz tartozó sablont.
+- **Nem visszamenőleges, mint az 1. alkalomnál:** a 2–6. alkalom is az első rögzítéskor lefényképezi a sablon szerkezetét (`assessmentSnapshot`), és attól kezdve azt őrzi, szerkesztéskor is.
+- **`GytDokumentacioBeallitasok.tsx`:**
+  - a szerkesztő külön `TemplateEditor` komponens lett;
+  - mindkét fülnek saját piszkozata, mentés/mégse gombja és előnézete van;
+  - fülváltáskor a másik fül nem mentett módosítása megmarad.
+- **`GytDokumentacio.tsx`:** a 2–6. alkalomnál a sablon szakaszai a szabad szöveges mező fölött jelennek meg, közös „állapotfelmérés folytatása” fejléc nélkül. A nyomtatási (PDF) nézetben is megjelennek.
+
+**Tesztelve böngészőben:**
+- **Beállítások, 2–6. alkalom fül:**
+  - üresen indul, magyarázó szöveggel;
+  - felvettem a „heti tapasztalatok” szakaszt „panaszok a héten” mezővel; mentés után az előnézet mutatja.
+- **Dokumentáció:**
+  - az 1. alkalom változatlan;
+  - a 2. alkalomnál megjelent az új mező, kitöltve rögzíthető (szabad szöveg nélkül is).
+- **Nem visszamenőleges:**
+  - a sablonhoz hozzáadtam a „következő lépés” mezőt;
+  - a már rögzített 2. alkalom megjelenítéskor és szerkesztéskor is csak a régi mezőt mutatja;
+  - a 3. alkalom már mindkét mezőt.
+- **Megjelenés:** világos módban asztali nézetben, sötét módban mobilon (375×812) rendben.
+- `npm run build` hibamentes.

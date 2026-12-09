@@ -49,6 +49,16 @@ export const EDIT_WINDOW_WEEKS = 3
 // az ELSŐ rögzítéskor "lefényképezett" szakasz/mező-szerkezetet (ld.
 // `DokumentacioEntry.assessmentSnapshot`) őrzi meg attól kezdve VÉGLEG,
 // akkor is, ha a sablont a GYT később átnevezi/bővíti/mezőt töröl belőle.
+// A 2–6. alkalom KÜLÖN, szintén közös sablonja (2026.12.09., Marci kérésére):
+// "lehessen a további (2-6. alkalmakat) is személyre szabni egységesen. Tehát
+// egy személyre szabás marad az 1. alkalomhoz, egy másik személyre szabás
+// pedig a többi alkalomhoz." Egyeztetés után: ÜRESEN indul (amíg a GYT nem
+// vesz fel szakaszt, a 2–6. alkalom ugyanúgy csak szabad szöveg +
+// gyorsgombok), és ugyanaz a "nem visszamenőleges" szabály érvényes rá: egy
+// alkalom az ELSŐ rögzítésekor lefényképezi a sablon szerkezetét (üres
+// sablonnál egy üres listát), és attól kezdve azt őrzi.
+export const DEFAULT_FOLLOWUP_TEMPLATE: AssessmentSectionDef[] = []
+
 export type AssessmentFieldDef = { id: string; label: string }
 export type AssessmentSectionDef = { id: string; title: string; fields: AssessmentFieldDef[] }
 
@@ -102,7 +112,8 @@ export type DokumentacioEntry = {
   alkalom: number
   text: string
   savedAt: string | null
-  /** csak az 1. alkalomnál kerül be, és csak az ELSŐ rögzítés UTÁN — attól
+  /** az ELSŐ rögzítéskor kerül be (1. alkalomnál az `assessmentTemplate`,
+   * 2–6. alkalomnál a `followupTemplate` akkori szerkezetével) — attól
    * kezdve a szerkezete fix, a sablon későbbi módosításai nem hatnak rá. */
   assessmentSnapshot: AssessmentSectionSnapshot[] | null
 }
@@ -144,6 +155,11 @@ type DokumentacioContextValue = {
    * hozzáadás, törlés is), és csak a "módosítások mentése" gombra cseréli
    * le EGYBEN a közös sablont erre — ld. 162. pont, Marci kérésére. */
   replaceAssessmentTemplate: (template: AssessmentSectionDef[]) => void
+  /** a 2–6. alkalom KÖZÖS, GYT által szerkeszthető sablonja (alapból üres). */
+  followupTemplate: AssessmentSectionDef[]
+  replaceFollowupTemplate: (template: AssessmentSectionDef[]) => void
+  /** az adott alkalomhoz tartozó, ÉPPEN AKTUÁLIS sablon. */
+  templateFor: (alkalom: number) => AssessmentSectionDef[]
   /** a 6. (záró) alkalom rögzítése (archiválás) UTÁN elérhető "további
    * jegyzetek" — Marci kérésére (2026.09.22., 165. pont): "mentés után
    * rögzül. Kibővíthető, de a korábban rögzített rész nem szerkeszthető
@@ -166,6 +182,7 @@ export function DokumentacioProvider({ children }: { children: ReactNode }) {
   const [entriesByClient, setEntriesByClient] = useState<Record<string, DokumentacioEntry[]>>({})
   const [quickButtons, setQuickButtons] = useState<QuickButton[]>([])
   const [assessmentTemplate, setAssessmentTemplate] = useState<AssessmentSectionDef[]>(DEFAULT_ASSESSMENT_TEMPLATE)
+  const [followupTemplate, setFollowupTemplate] = useState<AssessmentSectionDef[]>(DEFAULT_FOLLOWUP_TEMPLATE)
   const [additionalNotesByClient, setAdditionalNotesByClient] = useState<Record<string, AdditionalNote[]>>({})
 
   function getEntries(clientId: string): DokumentacioEntry[] {
@@ -224,6 +241,10 @@ export function DokumentacioProvider({ children }: { children: ReactNode }) {
     setAssessmentTemplate(template)
   }
 
+  function templateFor(alkalom: number): AssessmentSectionDef[] {
+    return alkalom === 1 ? assessmentTemplate : followupTemplate
+  }
+
   function getAdditionalNotes(clientId: string): AdditionalNote[] {
     return additionalNotesByClient[clientId] ?? []
   }
@@ -248,6 +269,9 @@ export function DokumentacioProvider({ children }: { children: ReactNode }) {
         isPreviousAlkalomSaved,
         assessmentTemplate,
         replaceAssessmentTemplate,
+        followupTemplate,
+        replaceFollowupTemplate: setFollowupTemplate,
+        templateFor,
         getAdditionalNotes,
         addAdditionalNote,
       }}
