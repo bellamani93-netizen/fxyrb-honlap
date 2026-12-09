@@ -7,6 +7,7 @@ Kattintható UI terv (React + TSX + Bootstrap) a Fix Your Back honlap és együt
 - [`Projket specifikáció.md`](./Projket%20specifikáció.md) — eredeti követelmény-specifikáció
 - [`Design jegyzet.md`](./Design%20jegyzet.md) — a lezárt design rendszer (színek, tipográfia, komponensek)
 - [`Fejlesztési napló.md`](./Fejlesztési%20napló.md) — a fejlesztés menete, döntések időrendben
+- [`Fejlesztői jegyzetek/`](./Fejlesztői%20jegyzetek) — rövid, fejlesztőnek szóló összefoglalók egy-egy változtatási körről
 - [`Design elemek/`](./Design%20elemek) — ikonkészlet és korábbi látványtervek
 
 ## Futtatás

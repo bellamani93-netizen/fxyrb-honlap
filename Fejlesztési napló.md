@@ -3383,3 +3383,11 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
   - az alapértelmezett korongra kattintva a szabad visszaállt szürkére.
 - **Megjelenés:** a panel sötét módban asztalon jól olvasható, a sorok egymás alá igazodnak; mobilon a korongok két sorba tördelődnek.
 - `npm run build` hibamentes.
+
+## 2026.12.09. — Bugfix-kör lezárása, fejlesztői jegyzet
+
+**Marci kérése:** „kész, lezárjuk, írj róla a fejlesztőnek egy rövid jegyzetet, mit változtattunk és pusholhatod"
+
+**Változás:**
+- Új mappa: `Fejlesztői jegyzetek/`, benne a `2026.12.09. – bugfix-kör.md`. Ez rövid, fejlesztőnek szóló összefoglaló a négy változásról (2–6. alkalom sablonja, szövegszerkesztés és gyorsgomb, lime „rögzítés” gomb, naptáram sorszám és színek), a backendnél figyelendő pontokkal.
+- A README dokumentációs listája hivatkozik a mappára.
