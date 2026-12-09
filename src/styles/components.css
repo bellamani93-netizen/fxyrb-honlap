@@ -5377,3 +5377,58 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 @media (max-width: 575.98px) {
   .eredmeny-fulek .auth-tab { padding: 0.5rem 0.5rem; font-size: 0.8rem; flex: 1 1 auto; }
 }
+
+/* ── Alap szövegszerkesztő a GYT-dokumentációban (2026.12.09., Marci
+   kérésére): félkövér, felsorolás, számozott lista — ld.
+   components/RichTextEditor.tsx. Az eszközsor a mező fölött, a mező maga a
+   meglévő `.form-control` megjelenését viszi tovább. ── */
+.rich-text-toolbar {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.rich-text-tool {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-radius: 0.4rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.rich-text-tool:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.rich-text-input {
+  height: auto;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.rich-text-input:empty::before {
+  content: attr(data-placeholder);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.rich-text ul,
+.rich-text ol {
+  margin: 0.25rem 0;
+  padding-left: 1.4rem;
+}
+.rich-text p {
+  margin: 0;
+}
+.rich-text-editor {
+  position: relative;
+}
+.rich-text-editor--compact .rich-text-toolbar {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 0.25rem;
+  visibility: hidden;
+}
+.rich-text-editor--compact:focus-within .rich-text-toolbar {
+  visibility: visible;
+}

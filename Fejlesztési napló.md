@@ -3274,7 +3274,7 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
 - **/cookie:** a táblázatban már nincs Calendly-sor.
 - `npm run build` hibamentes.
 
-## 2026.12.09. – Bugfix-kör: a 2–6. alkalom dokumentációja is személyre szabható
+## 2026.12.09. — Bugfix-kör: a 2–6. alkalom dokumentációja is személyre szabható
 
 **Marci kérése:** „gyt. fiók dokumentáció beállításai: legyen egy új funkció, vagyis lehessen a további (2-6. alkalmakat) is személyre szabni egységesen. Tehát egy személyre szabás marad az 1. alkalomhoz, egy másik személyre szabás pedig a többi alkalomhoz."
 
@@ -3302,5 +3302,37 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
   - a sablonhoz hozzáadtam a „következő lépés” mezőt;
   - a már rögzített 2. alkalom megjelenítéskor és szerkesztéskor is csak a régi mezőt mutatja;
   - a 3. alkalom már mindkét mezőt.
+- **Megjelenés:** világos módban asztali nézetben, sötét módban mobilon (375×812) rendben.
+- `npm run build` hibamentes.
+
+## 2026.12.09. — Bugfix-kör: alap szövegszerkesztés a dokumentációban, gyorsgomb a kurzorhoz
+
+**Marci kérése:** „gyt fiók, dokumentáció: alap szövegszerkesztési tudás: félkövér, felsorolás folytatása. A gyorsgombbal betett szöveget ne új sorba tegye, hanem oda, ahol épp a kurzor van."
+
+**Egyeztetés:**
+- Word-szerű szerkesztő legyen, ahol a félkövér azonnal félkövérnek látszik; ne jelölőkarakterek.
+- A dokumentáció minden mezőjében legyen: az alkalmak szabad szöveges mezőjében, a sablonmezőkben (1. és 2–6. alkalom) és a „további jegyzetek”-ben.
+
+**Változások:**
+- **Új `src/components/RichTextEditor.tsx`:**
+  - `contentEditable` mező, fölötte eszközsor: **B**, „• lista”, „1. lista”; Cmd/Ctrl+B is működik;
+  - felsorolásban az Enter új pontot kezd, üres ponton kilép a listából;
+  - ha egy sor „- ”, „* ” vagy „• ” jellel kezdődik, automatikusan felsorolás lesz belőle, „1. ” jellel számozott lista;
+  - beillesztéskor csak a sima szöveg kerül be;
+  - az érték HTML, de csak b/strong/ul/ol/li/br/div/p maradhat benne, attribútumok nélkül (`sanitizeRichText`);
+  - a régi, sima szöveges értékeket sortörésekkel együtt jól jeleníti meg.
+- **Kis mezők:** a sablonmezőknél (`compact`) az eszközsor csak akkor látszik, ha a mezőben van a kurzor, a címke sorának jobb szélén, így nem zsúfolja tele az oldalt.
+- **`RichTextView`:** a rögzített, zárolt és nyomtatási nézet formázva jeleníti meg a szöveget.
+- **Gyorsgomb:** a szöveget oda szúrja be, ahol a kurzor utoljára állt a szabad szöveges mezőben (ha még nem állt ott, a végére). Ha a kurzor közvetlenül egy szó után áll, egy szóközt tesz elé. A gombra kattintás nem veszi el a fókuszt a mezőtől.
+- **Üresség-ellenőrzés:** a „Rögzítés” és a jegyzet „mentés” gomb a formázás nélküli szöveget nézi (`isRichTextEmpty`).
+
+**Tesztelve böngészőben:**
+- **Formázás:**
+  - Cmd+B-vel és a B gombbal (kijelölt szóra) is félkövér lesz a szöveg;
+  - „- ” után automatikusan felsorolás indul; az Enter új pontot kezd, üres ponton kétszeri Enter kilép;
+  - a „• lista” gomb is működik.
+- **Gyorsgomb:** a kurzort az „Első” szó után tettem, a gyorsgomb oda szúrta be: „Első GYORS sor vége”.
+- **Sablonmező:** gépeléskor a címke sorának jobb szélén megjelenik az eszközsor.
+- **Rögzítés után:** a félkövér cím és a felsorolás formázva jelenik meg; szerkesztéskor a formázás visszatöltődik.
 - **Megjelenés:** világos módban asztali nézetben, sötét módban mobilon (375×812) rendben.
 - `npm run build` hibamentes.

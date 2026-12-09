@@ -13,6 +13,7 @@ import {
 } from '../context/DokumentacioContext'
 import Eredmenyeim from './Eredmenyeim'
 import Icon from '../components/Icon'
+import RichTextEditor, { RichTextView, isRichTextEmpty, type RichTextEditorHandle } from '../components/RichTextEditor'
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('hu-HU')
@@ -71,17 +72,15 @@ export function AssessmentSection({
                   {singleTrivialField ? section.title : field.label}
                 </label>
                 {editable ? (
-                  <textarea
-                    aria-label={field.label || section.title}
-                    className="form-control"
+                  <RichTextEditor
+                    ariaLabel={field.label || section.title}
+                    compact
                     rows={2}
                     value={field.value}
-                    onChange={(e) => onChange?.(section.id, field.id, e.target.value)}
+                    onChange={(html) => onChange?.(section.id, field.id, html)}
                   />
                 ) : (
-                  <p className="mb-0" style={{ whiteSpace: 'pre-wrap' }}>
-                    {field.value || <span style={{ color: 'var(--color-text-muted)' }}>—</span>}
-                  </p>
+                  <RichTextView value={field.value} empty={<span style={{ color: 'var(--color-text-muted)' }}>—</span>} />
                 )}
               </div>
             ))}
@@ -94,8 +93,10 @@ export function AssessmentSection({
 
 // gyorsgombok kezelése + beszúrása (2026.09.21., Marci kérésére) — a GYT
 // saját, KÖZÖS (nem ügyfelenkénti) listája tipikus/ismétlődő
-// megfogalmazásokhoz. Kattintásra a szöveg a mező VÉGÉHEZ fűződik (nem a
-// kurzorpozícióhoz — session-szintű prototípusban elegendő egyszerűsítés).
+// megfogalmazásokhoz. Kattintásra a szöveg oda kerül, ahol a kurzor
+// utoljára állt a szabad szöveges mezőben (2026.12.09.-től, Marci kérésére:
+// "ne új sorba tegye, hanem oda, ahol épp a kurzor van"); ha még nem volt
+// benne kurzor, a végére.
 function QuickButtons({ onInsert }: { onInsert: (text: string) => void }) {
   const { quickButtons, addQuickButton, removeQuickButton } = useDokumentacio()
   const [newText, setNewText] = useState('')
@@ -118,6 +119,7 @@ function QuickButtons({ onInsert }: { onInsert: (text: string) => void }) {
               <button
                 type="button"
                 className="btn-fyb btn-fyb-outline btn-fyb-sm"
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => onInsert(b.text)}
               >
                 {b.text}
@@ -165,6 +167,7 @@ function EntryEditor({ clientId, entry }: { clientId: string; entry: Dokumentaci
     entry.assessmentSnapshot ?? buildAssessmentDraft(templateFor(entry.alkalom))
   )
   const [editing, setEditing] = useState(!entry.savedAt)
+  const textEditorRef = useRef<RichTextEditorHandle>(null)
 
   useEffect(() => {
     setDraft(entry.text)
@@ -174,7 +177,7 @@ function EntryEditor({ clientId, entry }: { clientId: string; entry: Dokumentaci
   }, [entry.alkalom, entry.text, entry.assessmentSnapshot, entry.savedAt])
 
   function handleInsert(text: string) {
-    setDraft((d) => (d.trim() ? `${d}\n${text}` : text))
+    textEditorRef.current?.insertText(text)
   }
 
   function handleAssessmentChange(sectionId: string, fieldId: string, value: string) {
@@ -191,7 +194,7 @@ function EntryEditor({ clientId, entry }: { clientId: string; entry: Dokumentaci
   }
 
   const showEditor = editing && editableNow
-  const hasAnyContent = draft.trim() || hasAssessmentContent(assessmentDraft)
+  const hasAnyContent = !isRichTextEmpty(draft) || hasAssessmentContent(assessmentDraft)
   // Marci kérésére (2026.09.23., 168. pont): "csak akkor lehet a következő
   // dokumentációt szerkeszteni, ha az előző már ki lett töltve, mentve
   // lett" — a zárolás 3 különböző okból fakadhat, itt derül ki, melyikből,
@@ -213,20 +216,23 @@ function EntryEditor({ clientId, entry }: { clientId: string; entry: Dokumentaci
 
       {showEditor ? (
         <>
-          <textarea
-            aria-label="dokumentáció szövege"
-            className="form-control mb-3"
+          <RichTextEditor
+            ref={textEditorRef}
+            ariaLabel="dokumentáció szövege"
+            className="mb-3"
             rows={6}
             placeholder="dokumentáció szövege…"
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={setDraft}
           />
           <QuickButtons onInsert={handleInsert} />
         </>
       ) : (
-        <p className="mb-3" style={{ whiteSpace: 'pre-wrap' }}>
-          {entry.text || <span style={{ color: 'var(--color-text-muted)' }}>még nincs dokumentáció rögzítve.</span>}
-        </p>
+        <RichTextView
+          className="mb-3"
+          value={entry.text}
+          empty={<span style={{ color: 'var(--color-text-muted)' }}>még nincs dokumentáció rögzítve.</span>}
+        />
       )}
 
       <div className="d-flex align-items-center flex-wrap gap-3 no-print">
@@ -273,7 +279,7 @@ function AdditionalNotesEditor({ clientId }: { clientId: string }) {
   const [draft, setDraft] = useState('')
 
   function handleSave() {
-    if (!draft.trim()) return
+    if (isRichTextEmpty(draft)) return
     addAdditionalNote(clientId, draft)
     setDraft('')
   }
@@ -284,9 +290,7 @@ function AdditionalNotesEditor({ clientId }: { clientId: string }) {
         <div className="mb-4 d-flex flex-column gap-3">
           {notes.map((note) => (
             <div key={note.id}>
-              <p className="mb-1" style={{ whiteSpace: 'pre-wrap' }}>
-                {note.text}
-              </p>
+              <RichTextView className="mb-1" value={note.text} />
               <span className="small" style={{ color: 'var(--color-text-muted)' }}>
                 rögzítve: {formatDate(note.savedAt)}
               </span>
@@ -295,15 +299,15 @@ function AdditionalNotesEditor({ clientId }: { clientId: string }) {
         </div>
       )}
 
-      <textarea
-        aria-label="új jegyzet"
-        className="form-control mb-2"
+      <RichTextEditor
+        ariaLabel="új jegyzet"
+        className="mb-2"
         rows={5}
         placeholder="új jegyzet…"
         value={draft}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={setDraft}
       />
-      <button type="button" className="btn-fyb btn-fyb-primary" onClick={handleSave} disabled={!draft.trim()}>
+      <button type="button" className="btn-fyb btn-fyb-primary" onClick={handleSave} disabled={isRichTextEmpty(draft)}>
         mentés
       </button>
     </div>
@@ -430,9 +434,7 @@ export default function GytDokumentacio() {
               {e.assessmentSnapshot && (
                 <AssessmentSection sections={e.assessmentSnapshot} editable={false} title={e.alkalom === 1 ? undefined : null} />
               )}
-              <p className="mb-0" style={{ whiteSpace: 'pre-wrap' }}>
-                {e.text || 'még nincs dokumentáció rögzítve.'}
-              </p>
+              <RichTextView value={e.text} empty="még nincs dokumentáció rögzítve." />
             </div>
           ))}
           {archived && (
@@ -442,9 +444,7 @@ export default function GytDokumentacio() {
                 <div className="d-flex flex-column gap-3">
                   {additionalNotes.map((note) => (
                     <div key={note.id}>
-                      <p className="mb-1" style={{ whiteSpace: 'pre-wrap' }}>
-                        {note.text}
-                      </p>
+                      <RichTextView className="mb-1" value={note.text} />
                       <span className="small" style={{ color: 'var(--color-text-muted)' }}>
                         rögzítve: {formatDate(note.savedAt)}
                       </span>

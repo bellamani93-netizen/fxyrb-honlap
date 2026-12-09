@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
+import { isRichTextEmpty } from '../components/RichTextEditor'
 
 // GYT-oldali "dokumentáció" (2026.09.21., Marci kérésére, 4. fázis — a
 // Projekt specifikáció "Dokumentáció" építőeleme alapján, egyeztetés után):
@@ -105,7 +106,7 @@ export function buildAssessmentDraft(template: AssessmentSectionDef[]): Assessme
 }
 
 export function hasAssessmentContent(snapshot: AssessmentSectionSnapshot[] | null): boolean {
-  return !!snapshot?.some((section) => section.fields.some((field) => field.value.trim()))
+  return !!snapshot?.some((section) => section.fields.some((field) => !isRichTextEmpty(field.value)))
 }
 
 export type DokumentacioEntry = {
