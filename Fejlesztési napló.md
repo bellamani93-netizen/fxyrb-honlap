@@ -3336,3 +3336,11 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
 - **Rögzítés után:** a félkövér cím és a felsorolás formázva jelenik meg; szerkesztéskor a formázás visszatöltődik.
 - **Megjelenés:** világos módban asztali nézetben, sötét módban mobilon (375×812) rendben.
 - `npm run build` hibamentes.
+
+## 2026.12.09. — Bugfix-kör: lime „rögzítés” gomb a dokumentációban
+
+**Marci kérése:** „dokumentáció "rögzítés" gomb legyen lime színű"
+
+**Változás:** a gyt dokumentációjában az alkalmak „rögzítés” gombja a meglévő lime gombstílust kapta (`btn-fyb-highlight`, sötétkék felirattal) a teal (`btn-fyb-primary`) helyett.
+
+**Tesztelve böngészőben:** a gomb háttere lime (rgb(215, 232, 52)), a felirata sötétkék, világos és sötét módban is. Kitöltés előtt továbbra is inaktív. `npm run build` hibamentes.

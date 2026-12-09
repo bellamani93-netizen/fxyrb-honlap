@@ -237,7 +237,7 @@ function EntryEditor({ clientId, entry }: { clientId: string; entry: Dokumentaci
 
       <div className="d-flex align-items-center flex-wrap gap-3 no-print">
         {showEditor ? (
-          <button type="button" className="btn-fyb btn-fyb-primary" onClick={handleSave} disabled={!hasAnyContent}>
+          <button type="button" className="btn-fyb btn-fyb-highlight" onClick={handleSave} disabled={!hasAnyContent}>
             Rögzítés
           </button>
         ) : entry.savedAt ? (
