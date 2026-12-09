@@ -1933,6 +1933,20 @@ html[data-theme='dark'] .sales-delete-icon {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* "Név 3." — a név rövidül, az alkalom-sorszám sosem vágódik le
+   (2026.12.09., GYT naptáram) */
+.gyt-cal-slot-label--split {
+  display: flex;
+  gap: 0.25em;
+}
+.gyt-cal-slot-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gyt-cal-slot-num {
+  flex-shrink: 0;
+}
 /* --- SALES: GYT-időpont foglaló modal (2026.08.28., naptár-integráció) --- */
 .gyt-booking-modal {
   max-width: 32rem;
@@ -5431,4 +5445,47 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
 }
 .rich-text-editor--compact:focus-within .rich-text-toolbar {
   visibility: visible;
+}
+
+/* ── GYT naptáram: személyre szabható időpont-színek (2026.12.09.) ── */
+.naptar-szin-panel {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+.naptar-szin-sor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.naptar-szin-nev {
+  flex: 0 0 15rem;
+}
+.naptar-szin-korongok {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.naptar-szin-korong {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.45);
+  padding: 0;
+  cursor: pointer;
+}
+.naptar-szin-korong.is-active {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.naptar-szin-elvalaszto {
+  width: 1px;
+  height: 1.1rem;
+  background: var(--color-border);
+  margin: 0 0.2rem;
 }

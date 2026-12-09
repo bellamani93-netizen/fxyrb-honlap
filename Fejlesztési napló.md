@@ -3344,3 +3344,42 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
 **Változás:** a gyt dokumentációjában az alkalmak „rögzítés” gombja a meglévő lime gombstílust kapta (`btn-fyb-highlight`, sötétkék felirattal) a teal (`btn-fyb-primary`) helyett.
 
 **Tesztelve böngészőben:** a gomb háttere lime (rgb(215, 232, 52)), a felirata sötétkék, világos és sötét módban is. Kitöltés előtt továbbra is inaktív. `npm run build` hibamentes.
+
+## 2026.12.09. — Bugfix-kör: GYT naptáram – alkalom-sorszám és személyre szabható színek
+
+**Marci kérése:** „gyt fiók naptár/naptáram: az alkalmaknál a név után álljon egy szám is, hogy hányadik alkalom. A naptári időpontok színe (szabad, terv, konzultáció, utánkövetés) legyen személyre szabható, ehhez a standard google naptár színekből lehessen választani."
+
+**Előzmény:** asztali nézetben a szám már ott volt („Kovács Gábor 3”), mobilon viszont a névvel együtt levágódott („Kovác…”).
+
+**Egyeztetés:**
+- A felirat „Kovács Gábor 3.” formájú, és a szám mindig látszik; szűk helyen csak a név rövidül.
+- A színeket a „naptáram” nézetben lehet beállítani.
+- Öt típus van: a konzultáció 1. alkalma külön színt kap.
+- Az alapértelmezés a mostani FixYourBack-színkód marad.
+
+**Változások:**
+- **`GytWeeklyCalendar.tsx`:**
+  - új `alkalomSorszam` prop: a „Név 3” feliratból „Név 3.” lesz, a név és a szám külön elem;
+  - a név ellipszissel rövidül, a szám sosem vágódik le;
+  - csak a GYT naptáramban kapcsoltam be, a SALES-naptárak változatlanok.
+- **Új `src/data/naptarSzinek.ts`:**
+  - az öt típus: szabad, terv, konzultáció – 1. alkalom, konzultáció – további alkalmak, utánkövetés;
+  - alapértelmezett színek: szürke, halvány menta, lime, menta, sötétkék;
+  - a Google Naptár 11 eseményszíne: Paradicsom, Flamingó, Mandarin, Banán, Zsálya, Bazsalikom, Páva, Áfonya, Levendula, Szőlő, Grafit;
+  - a felirat színe (fehér vagy sötétkék) a jobban olvashatót követi;
+  - a választás a böngészőben megmarad (`fyb-gyt-naptar-szinek`).
+- **`GytNaptar.tsx`:**
+  - a „naptáram” fülön új „színek” gomb nyitja az „időpontok színe” panelt;
+  - típusonként egy sor van: az első korong az alapértelmezett szín, utána jön a 11 Google-szín;
+  - a választás azonnal látszik a naptárban.
+
+**Tesztelve böngészőben:**
+- **Felirat:**
+  - mobilon (375×812) a szűk sávokban „Kov… 3.”, „Varg… 1.”, a sorszám mindig látszik;
+  - asztalon a teljes felirat látszik: „Kovács Gábor 3.”.
+- **Színek:**
+  - a további alkalmakat Áfonyára állítottam (fehér felirat), az 1. alkalmat Banánra (sötétkék felirat), a szabadot Grafitra;
+  - a naptár azonnal átszíneződött, és a beállítás a localStorage-ba került;
+  - az alapértelmezett korongra kattintva a szabad visszaállt szürkére.
+- **Megjelenés:** a panel sötét módban asztalon jól olvasható, a sorok egymás alá igazodnak; mobilon a korongok két sorba tördelődnek.
+- `npm run build` hibamentes.

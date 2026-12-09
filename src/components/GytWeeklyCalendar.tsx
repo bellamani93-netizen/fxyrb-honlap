@@ -27,6 +27,24 @@ type GytWeeklyCalendarProps = {
   // a szín a hívás kimenetétől és attól függ, hogy múltbeli vagy jövőbeli
   // időpontról van-e szó) — ha nincs átadva, a megszokott kolléga-szín marad
   getSlotColor?: (gytId: string, dateISO: string, hour: number, slot: TimeSlot) => { solid: string; tint: string; textSolid?: string; textTint?: string }
+  // opcionális: a "Név 3" felirat végén álló alkalom-számot sorszámként
+  // ("Név 3.") és KÜLÖN, sosem levágott elemként jeleníti meg — szűk sávban
+  // csak a név rövidül ("Kovác… 3."). A GYT saját naptárában használt
+  // (2026.12.09., Marci kérésére: "az alkalmaknál a név után álljon egy szám
+  // is, hogy hányadik alkalom" — korábban mobilon a szám a névvel együtt
+  // levágódott).
+  alkalomSorszam?: boolean
+}
+
+function SlotLabel({ label, alkalomSorszam }: { label: string; alkalomSorszam?: boolean }) {
+  const m = alkalomSorszam ? label.match(/^(.*?)\s+(\d+)$/) : null
+  if (!m) return <span className="gyt-cal-slot-label">{label}</span>
+  return (
+    <span className="gyt-cal-slot-label gyt-cal-slot-label--split">
+      <span className="gyt-cal-slot-name">{m[1]}</span>
+      <span className="gyt-cal-slot-num">{m[2]}.</span>
+    </span>
+  )
 }
 
 // ha egy sáv NEM kerek egész órakor kezdődik (pl. 9:30), a felirat elé
@@ -63,7 +81,9 @@ function SlotBlock({
   onClick,
   onEmptyClick,
   horizontalStyle,
+  alkalomSorszam,
 }: {
+  alkalomSorszam?: boolean
   status: TimeSlot['status']
   label?: string
   minute?: number
@@ -122,14 +142,14 @@ function SlotBlock({
         color: isFree ? (color.textSolid ?? 'var(--offwhite)') : (color.textTint ?? 'var(--color-text)'),
         cursor: onClick ? 'pointer' : 'default',
       }}
-      title={label ?? (isFree ? 'szabad' : 'foglalt')}
+      title={label ? (alkalomSorszam ? label.replace(/\s+(\d+)$/, ' $1.') : label) : isFree ? 'szabad' : 'foglalt'}
     >
-      {!isFree && label ? <span className="gyt-cal-slot-label">{label}</span> : null}
+      {!isFree && label ? <SlotLabel label={label} alkalomSorszam={alkalomSorszam} /> : null}
     </button>
   )
 }
 
-export default function GytWeeklyCalendar({ weekStart, today, gytList, selectedGytId, getSlot, onFreeSlotClick, onBookedSlotClick, onEmptySlotClick, getSlotColor }: GytWeeklyCalendarProps) {
+export default function GytWeeklyCalendar({ weekStart, today, gytList, selectedGytId, getSlot, onFreeSlotClick, onBookedSlotClick, onEmptySlotClick, getSlotColor, alkalomSorszam }: GytWeeklyCalendarProps) {
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
   const todayISO = formatISODate(today)
   const singleGyt = selectedGytId ? gytList.find((g) => g.id === selectedGytId) : null
@@ -175,6 +195,7 @@ export default function GytWeeklyCalendar({ weekStart, today, gytList, selectedG
                             : undefined
                       }
                       onEmptyClick={onEmptySlotClick ? () => onEmptySlotClick(selectedGytId, singleGyt?.name ?? '', dateISO, hour) : undefined}
+                      alkalomSorszam={alkalomSorszam}
                     />
                   </div>
                 )
@@ -218,6 +239,7 @@ export default function GytWeeklyCalendar({ weekStart, today, gytList, selectedG
                               : undefined
                         }
                         horizontalStyle={laneStyle}
+                        alkalomSorszam={alkalomSorszam}
                       />
                     )
                   })}

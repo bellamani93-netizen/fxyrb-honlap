@@ -11,6 +11,65 @@ import GytAppointmentModal, {
   type GytConflictInfo,
 } from '../components/GytAppointmentModal'
 import Icon from '../components/Icon'
+import { ALAP_SZINEK, GOOGLE_SZINEK, NAPTAR_TIPUSOK, slotSzin, useNaptarSzinek, type NaptarSzinBeallitas, type NaptarTipus } from '../data/naptarSzinek'
+
+// "színek" panel (2026.12.09., Marci kérésére) — típusonként egy sor: az
+// első korong az alapértelmezett (FixYourBack-) szín, utána a Google Naptár
+// 11 szabványos színe. A választás azonnal látszik a naptárban.
+function SzinPanel({
+  beallitas,
+  valaszt,
+  onClose,
+}: {
+  beallitas: NaptarSzinBeallitas
+  valaszt: (tipus: NaptarTipus, googleId: string | null) => void
+  onClose: () => void
+}) {
+  return (
+    <div className="naptar-szin-panel mb-3">
+      <div className="d-flex align-items-center justify-content-between mb-2">
+        <span className="fw-bold">időpontok színe</span>
+        <button type="button" className="btn-fyb btn-fyb-ghost btn-fyb-sm" onClick={onClose}>
+          kész
+        </button>
+      </div>
+      {NAPTAR_TIPUSOK.map((t) => {
+        const valasztott = beallitas[t.id] ?? null
+        return (
+          <div key={t.id} className="naptar-szin-sor">
+            <span className="naptar-szin-nev small">{t.label}</span>
+            <div className="naptar-szin-korongok" role="radiogroup" aria-label={`${t.label} színe`}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={valasztott === null}
+                className={`naptar-szin-korong ${valasztott === null ? 'is-active' : ''}`}
+                style={{ background: ALAP_SZINEK[t.id].solid }}
+                title="alapértelmezett"
+                aria-label="alapértelmezett"
+                onClick={() => valaszt(t.id, null)}
+              />
+              <span className="naptar-szin-elvalaszto" aria-hidden="true" />
+              {GOOGLE_SZINEK.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={valasztott === g.id}
+                  className={`naptar-szin-korong ${valasztott === g.id ? 'is-active' : ''}`}
+                  style={{ background: g.hex }}
+                  title={g.nev}
+                  aria-label={g.nev}
+                  onClick={() => valaszt(t.id, g.id)}
+                />
+              ))}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 
 // A demóban a bejelentkezett GYT mindig "Kollé Gábor" (kollega@kollega.hu) —
 // ugyanaz az azonosító, amit a SALES oldal "gyt naptárak" nézete is használ.
@@ -36,6 +95,8 @@ export default function GytNaptar() {
   } = useCalendar()
   const { clients } = useClients()
   const [view, setView] = useState<SubView>('mai')
+  const { beallitas: szinBeallitas, valaszt: szinValaszt } = useNaptarSzinek()
+  const [szinPanel, setSzinPanel] = useState(false)
   // eredetileg csak 0/1 (ez a hét / következő hét) volt megengedve — a mobil
   // naptárfejléc nyilai viszont tetszőleges hetet léptethetnek (2026.09.02.,
   // Marci kérésére: "több hetet is lehessen léptetni, ne csak egyet"); a
@@ -202,6 +263,16 @@ export default function GytNaptar() {
           >
             <Icon src="/icons/ikon_plusz.svg" />
           </button>
+          {view === 'naptar' && (
+            <button
+              type="button"
+              className="btn-fyb btn-fyb-outline btn-fyb-sm ms-auto"
+              aria-expanded={szinPanel}
+              onClick={() => setSzinPanel((v) => !v)}
+            >
+              színek
+            </button>
+          )}
         </div>
 
         {view === 'mai' && (
@@ -265,6 +336,7 @@ export default function GytNaptar() {
 
         {view === 'naptar' && (
           <div className="card-fyb gyt-cal-card-mobile">
+            {szinPanel && <SzinPanel beallitas={szinBeallitas} valaszt={szinValaszt} onClose={() => setSzinPanel(false)} />}
             <WeekNavHeader weekOffset={weekOffset} setWeekOffset={setWeekOffset} weekStart={weekStart} />
 
             <GytWeeklyCalendar
@@ -273,32 +345,27 @@ export default function GytNaptar() {
               gytList={OWN_LIST}
               selectedGytId={OWN_ID}
               getSlot={(_id, dateISO, hour) => getEffectiveSlot(OWN_ID, dateISO, hour)}
+              alkalomSorszam
               getSlotColor={(_id, dateISO, hour) => {
-                // saját naptár-színkód (2026.08.31., Marci kérésére) — MINDEN gyt
-                // ugyanígy látja a sajátját, függetlenül a SALES-oldali kolléga-
-                // színétől: szabad szürke (2026.09.17., Marci kérésére — korábban
-                // halvány narancssárga volt), tervezett (terv) MINDIG világos
-                // menta (a típus dönt, nem az alkalom-szám — 2026.09.01., Marci
-                // hibajelzésére: korábban egy lime, 1. alkalmú bejegyzés terv-re
-                // váltva is lime maradt, mert az alkalom===1 ellenőrzés
-                // megelőzte a "terv"-ellenőrzést), lefoglalt (konzultáció) 1.
-                // alkalma lime, minden más konzultáció mentett menta.
+                // saját naptár-színkód (2026.08.31., Marci kérésére) — a típus
+                // dönt (szabad / terv / konzultáció 1. alkalma / további
+                // konzultáció / utánkövetés). 2026.12.09.-től személyre
+                // szabható: az alapértelmezett a korábbi FixYourBack-színkód
+                // (szabad szürke, terv világos menta, 1. alkalom lime, többi
+                // konzultáció menta, utánkövetés sötétkék), mellette a Google
+                // Naptár 11 színe választható — ld. data/naptarSzinek.ts.
                 const meta = getBookingMeta(OWN_ID, dateISO, hour)
-                if (meta.kind === 'szabad') {
-                  return { solid: 'var(--pale-gray)', tint: 'var(--pale-gray)', textSolid: 'var(--navy)', textTint: 'var(--navy)' }
-                }
-                if (meta.kind === 'utankovetes') {
-                  return { solid: 'var(--navy)', tint: 'var(--navy)', textSolid: '#fff', textTint: '#fff' }
-                }
-                if (meta.kind === 'terv') {
-                  const c = 'rgba(var(--mint-rgb), 0.35)'
-                  return { solid: c, tint: c, textSolid: 'var(--navy)', textTint: 'var(--navy)' }
-                }
-                if (meta.alkalom === 1) {
-                  return { solid: 'var(--lime)', tint: 'var(--lime)', textSolid: 'var(--navy)', textTint: 'var(--navy)' }
-                }
-                const mint = 'var(--mint)'
-                return { solid: mint, tint: mint, textSolid: 'var(--navy)', textTint: 'var(--navy)' }
+                const tipus: NaptarTipus =
+                  meta.kind === 'szabad'
+                    ? 'szabad'
+                    : meta.kind === 'utankovetes'
+                      ? 'utankovetes'
+                      : meta.kind === 'terv'
+                        ? 'terv'
+                        : meta.alkalom === 1
+                          ? 'elso'
+                          : 'konzultacio'
+                return slotSzin(szinBeallitas, tipus)
               }}
               onFreeSlotClick={(_gytId, _gytName, dateISO, hour) => handleSlotClick(dateISO, hour)}
               onBookedSlotClick={(_gytId, dateISO, hour) => handleSlotClick(dateISO, hour)}
