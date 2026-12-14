@@ -3391,3 +3391,35 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
 **Változás:**
 - Új mappa: `Fejlesztői jegyzetek/`, benne a `2026.12.09. – bugfix-kör.md`. Ez rövid, fejlesztőnek szóló összefoglaló a négy változásról (2–6. alkalom sablonja, szövegszerkesztés és gyorsgomb, lime „rögzítés” gomb, naptáram sorszám és színek), a backendnél figyelendő pontokkal.
 - A README dokumentációs listája hivatkozik a mappára.
+
+## 2026.12.14. — SALES hívásaim/naptár: átfoglalás
+
+**Marci kérése:** „sales fiók: a hívásaim/ naptár fülön, amikor a naptárba belekattintva új időpontot hozok létre, akkor a felugró menüben legyen egy olyan lehetőség, hogy "átfoglalás". Ez egy kapcsoló legyen felül. Ha bekapcsolom, akkor a "név" űrlapmező egy legördülő menüvé válik, amiben megjelennek a mai hívásokhoz tartozó emberek. A nevet kiválasztva automatikusan hozzárakja a tel.számot és emailt, és a megjegyzésbe bekerül: újrafoglalt hívás. A naptárba pedig úgy kerül be, hogy a név mellé bekerül egy szám: 2. Ha annál a hívásnál is továbbfoglalunk, akkor ugyanez a menetrend, akkor 3-as szám kerül a név mellé."
+
+**Egyeztetés:**
+- A felirat „Kiss Anna 2.” formájú, mint a gyt naptárában. A szám mindig látszik, a „mai hívások” listában is.
+- Az eredeti hívás változatlan marad.
+
+**Változások:**
+- **`AppointmentEditorModal.tsx`:**
+  - új `rebookOptions` prop; ha meg van adva, felül megjelenik az „átfoglalás” kapcsoló (`ToggleSwitch`);
+  - bekapcsolva a „név” mező legördülővé válik („09:00 – Hajdú Zsófia”);
+  - a választás kitölti az e-mailt és a telefonszámot, a megjegyzés elejére pedig bekerül: „újrafoglalt hívás”;
+  - kikapcsolva a mezők kiürülnek, a megjegyzésből kikerül ez a sor;
+  - a mentés csak választott névvel lehetséges, az eredményben megjelenik a `rebookOfId`.
+- **`SalesHivasaim.tsx`:**
+  - **a legördülő tartalma:** a mai hívások, személyenként (e-mail + név) csak a legutóbbi foglalással;
+  - **sorszám:** az új hívás `foglalasSorszam`-a az adott személy eddigi legnagyobb sorszáma + 1 (az eredeti 1-nek számít), így ugyanannak a hívásnak a kétszeri átfoglalása sem ad két 2-est;
+  - **megjelenítés:** a naptár az `alkalomSorszam` móddal „Név 2.”-t mutat, a szám sosem vágódik le; a „mai hívások” listában, az előnézetben és a hívás részletein (`CallDetailModal`) is a sorszámos név látszik (`hivasNev`).
+- **`calendarData.ts`:** a `SalesCall` új mezői: `foglalasSorszam`, `atfoglaltHivasId`. Új segédfüggvény: `hivasNev()`.
+- **Hatókör:** a „hozzárendelések” oldal foglaló ablakában (booking mód) nincs kapcsoló.
+
+**Tesztelve böngészőben:**
+- **Kapcsoló:** a naptárban egy üres sávra kattintva megjelent az „átfoglalás” kapcsoló; bekapcsolva a legördülőben a mai hívások voltak (Hajdú Zsófia, Molnár Tamás, Farkas Milán).
+- **Kitöltés:** Molnár Tamást választva kitöltődött az e-mail, a telefonszám és a „újrafoglalt hívás” megjegyzés.
+- **Láncolás:**
+  - mára 17:00-ra átfoglalva „Molnár Tamás 2.” lett;
+  - a következő átfoglalásnál a legördülő már a „17:00 – Molnár Tamás 2.” sort kínálta, belőle „Molnár Tamás 3.” lett;
+  - a „mai hívások” listában és a naptárban is így látszik, az eredeti 15:00-ás hívás változatlan.
+- **Megjelenés:** asztali világos és mobil sötét módban rendben.
+- `npm run build` hibamentes.

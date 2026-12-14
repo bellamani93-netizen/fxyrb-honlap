@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Icon from './Icon'
 import { useSalesData } from '../context/SalesDataContext'
-import { formatCallScheduleParts, type SalesCall } from '../data/calendarData'
+import { formatCallScheduleParts, hivasNev, type SalesCall } from '../data/calendarData'
 
 function formatStart(value: string) {
   if (!value) return '—'
@@ -155,7 +155,7 @@ export default function CallDetailModal({ call, onClose, onSetOutcome, onReject,
         <div className="call-detail-modal-grid">
           <div>
             <div className="gyt-booking-preview mb-3">
-              <span className="fw-bold">{call.name}</span>
+              <span className="fw-bold">{hivasNev(call)}</span>
               <span className="small" style={{ color: 'var(--color-text-muted)' }}>{formatStart(call.callTime)}</span>
               <span className="small" style={{ color: 'var(--color-text-muted)' }}>{call.email}</span>
               <span className="small" style={{ color: 'var(--color-text-muted)' }}>{call.phone}</span>

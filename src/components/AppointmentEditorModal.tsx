@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BUSINESS_HOURS, formatHour } from '../data/calendarData'
+import ToggleSwitch from './ToggleSwitch'
 
 export type AppointmentEditorMode = 'call' | 'booking'
 
@@ -23,7 +24,14 @@ export type AppointmentEditorResult = {
   phone: string
   note: string
   gytId: string | null
+  /** "átfoglalás" esetén az eredeti hívás azonosítója. */
+  rebookOfId?: string
 }
+
+/** egy átfoglalható (mai) hívás a "név" legördülőben. */
+export type RebookOption = { id: string; label: string; name: string; email: string; phone: string }
+
+export const REBOOK_NOTE = 'újrafoglalt hívás'
 
 export type ConflictInfo = { name: string; hour: number }
 
@@ -45,6 +53,12 @@ type AppointmentEditorModalProps = {
   onSave: (data: AppointmentEditorResult) => void
   onDelete?: () => void
   onClose: () => void
+  /** ha meg van adva, felül megjelenik az "átfoglalás" kapcsoló (2026.12.14.,
+   * Marci kérésére, SALES "hívásaim/naptár"): bekapcsolva a "név" mező
+   * legördülővé válik a mai hívások embereivel; a kiválasztott név a
+   * telefonszámot és az e-mailt is kitölti, a megjegyzésbe pedig bekerül:
+   * "újrafoglalt hívás". */
+  rebookOptions?: RebookOption[]
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -55,7 +69,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 // "hozzárendelések/gyt naptárak" (mode="booking", a gyt-választóval eldönthető,
 // kinek a naptárába kerüljön az ÜF, csak egész órás sávokkal — a GYT-rács
 // maga is 1 órás sávokban gondolkodik). 2026.08.28., 6-7. kör, Marci kérésére.
-export default function AppointmentEditorModal({ mode, initial, gytOptions = [], isEditing, checkConflict, onSave, onDelete, onClose }: AppointmentEditorModalProps) {
+export default function AppointmentEditorModal({ mode, initial, gytOptions = [], isEditing, checkConflict, onSave, onDelete, onClose, rebookOptions }: AppointmentEditorModalProps) {
   const [dateISO, setDateISO] = useState(initial.dateISO)
   const [hour, setHour] = useState(initial.hour)
   const [minute, setMinute] = useState(initial.minute ?? 0)
@@ -66,8 +80,40 @@ export default function AppointmentEditorModal({ mode, initial, gytOptions = [],
   const [gytId, setGytId] = useState<string | null>(initial.gytId ?? null)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [conflict, setConflict] = useState<ConflictInfo | null>(null)
+  const [rebook, setRebook] = useState(false)
+  const [rebookOfId, setRebookOfId] = useState('')
 
-  const valid = Boolean(dateISO && name.trim() && email.trim() && phone.trim() && (mode === 'call' || gytId))
+  function withoutRebookNote(text: string) {
+    return text
+      .split('\n')
+      .filter((line) => line.trim() !== REBOOK_NOTE)
+      .join('\n')
+      .trim()
+  }
+
+  function handleRebookToggle(on: boolean) {
+    setRebook(on)
+    setRebookOfId('')
+    setName('')
+    setEmail('')
+    setPhone('')
+    setNote((prev) => withoutRebookNote(prev))
+  }
+
+  function handleRebookPick(id: string) {
+    setRebookOfId(id)
+    const picked = rebookOptions?.find((o) => o.id === id)
+    if (!picked) return
+    setName(picked.name)
+    setEmail(picked.email)
+    setPhone(picked.phone)
+    setNote((prev) => {
+      const rest = withoutRebookNote(prev)
+      return rest ? `${REBOOK_NOTE}\n${rest}` : REBOOK_NOTE
+    })
+  }
+
+  const valid = Boolean(dateISO && name.trim() && email.trim() && phone.trim() && (mode === 'call' || gytId) && (!rebook || rebookOfId))
   // "booking" módban egy ütközés VALÓDI blokk (nem lehet két ÜF-et egyszerre
   // ugyanahhoz a gyt-hez rendelni ugyanarra az időpontra) — "call" módban
   // (saját naptár) csak figyelmeztetés, felülbírálható
@@ -78,7 +124,7 @@ export default function AppointmentEditorModal({ mode, initial, gytOptions = [],
   }
 
   function doSave() {
-    onSave({ dateISO, hour, minute, name: name.trim(), email: email.trim(), phone: phone.trim(), note: note.trim(), gytId: mode === 'booking' ? gytId : null })
+    onSave({ dateISO, hour, minute, name: name.trim(), email: email.trim(), phone: phone.trim(), note: note.trim(), gytId: mode === 'booking' ? gytId : null, rebookOfId: rebook && rebookOfId ? rebookOfId : undefined })
   }
 
   function handleSaveClick() {
@@ -109,6 +155,13 @@ export default function AppointmentEditorModal({ mode, initial, gytOptions = [],
     <div className="modal-backdrop-fyb" onClick={onClose}>
       <div className="modal-fyb card-fyb gyt-booking-modal" onClick={(e) => e.stopPropagation()}>
         <h2 className="h6 mb-3">{isEditing ? 'időpont szerkesztése' : 'új időpont létrehozása'}</h2>
+
+        {rebookOptions && (
+          <div className="d-flex align-items-center gap-2 mb-3">
+            <ToggleSwitch checked={rebook} onChange={handleRebookToggle} label="átfoglalás" />
+            <span className="small fw-bold">átfoglalás</span>
+          </div>
+        )}
 
         <div className="row g-3 mb-3">
           <div className="col-12 col-sm-6">
@@ -157,7 +210,20 @@ export default function AppointmentEditorModal({ mode, initial, gytOptions = [],
           </div>
           <div className="col-12">
             <label className="form-label small fw-bold" htmlFor="appt-name">név</label>
-            <input id="appt-name" type="text" className="form-control" value={name} onChange={(e) => setName(e.target.value)} />
+            {rebook ? (
+              <select id="appt-name" className="form-control" value={rebookOfId} onChange={(e) => handleRebookPick(e.target.value)}>
+                <option value="" disabled>
+                  {rebookOptions && rebookOptions.length > 0 ? 'válassz a mai hívások közül…' : 'ma nincs hívás'}
+                </option>
+                {rebookOptions?.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input id="appt-name" type="text" className="form-control" value={name} onChange={(e) => setName(e.target.value)} />
+            )}
           </div>
           <div className="col-12 col-md-6">
             <label className="form-label small fw-bold" htmlFor="appt-email">e-mail</label>

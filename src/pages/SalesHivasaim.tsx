@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { addDays, formatISODate, getMondayOf, gytColorVar, type SalesCall, type SalesCallOutcome, type TimeSlot } from '../data/calendarData'
+import { addDays, formatISODate, getMondayOf, gytColorVar, hivasNev, type SalesCall, type SalesCallOutcome, type TimeSlot } from '../data/calendarData'
 import GytWeeklyCalendar from '../components/GytWeeklyCalendar'
 import WeekNavHeader from '../components/WeekNavHeader'
 import CallDetailModal from '../components/CallDetailModal'
-import AppointmentEditorModal, { type AppointmentEditorResult, type ConflictInfo } from '../components/AppointmentEditorModal'
+import AppointmentEditorModal, { type AppointmentEditorResult, type ConflictInfo, type RebookOption } from '../components/AppointmentEditorModal'
 import Icon from '../components/Icon'
 import { useSalesData } from '../context/SalesDataContext'
 
@@ -60,6 +60,27 @@ export default function SalesHivasaim() {
   const todayISO = formatISODate(today)
   const todaysCalls = salesCalls.filter((c) => c.callTime.startsWith(todayISO))
 
+  // "átfoglalás" (2026.12.14., Marci kérésére): a "név" legördülőben a mai
+  // hívások emberei — személyenként (e-mail + név) csak a LEGUTÓBBI
+  // foglalásuk, hogy egy már egyszer átfoglalt ügyfél a helyes (következő)
+  // sorszámot kapja, és ne szerepeljen kétszer.
+  const rebookOptions: RebookOption[] = Object.values(
+    todaysCalls.reduce<Record<string, SalesCall>>((acc, call) => {
+      const key = `${call.email.toLowerCase()}|${call.name}`
+      const prev = acc[key]
+      if (!prev || (call.foglalasSorszam ?? 1) > (prev.foglalasSorszam ?? 1)) acc[key] = call
+      return acc
+    }, {})
+  )
+    .sort((a, b) => a.callTime.localeCompare(b.callTime))
+    .map((call) => ({
+      id: call.id,
+      label: `${formatTime(call.callTime)} – ${hivasNev(call)}`,
+      name: call.name,
+      email: call.email,
+      phone: call.phone,
+    }))
+
   function findCallAt(dateISO: string, hour: number) {
     return salesCalls.find((c) => c.callTime.startsWith(`${dateISO}T${String(hour).padStart(2, '0')}`))
   }
@@ -77,7 +98,9 @@ export default function SalesHivasaim() {
     const match = findCallAt(dateISO, hour)
     if (!match) return { hour }
     const minute = Number(match.callTime.split(':')[1])
-    return { hour, status: 'foglalt', label: match.name, minute }
+    // a "Név 2" formát a naptár `alkalomSorszam` módja "Név 2."-ként, külön,
+    // sosem levágott sorszámmal jeleníti meg.
+    return { hour, status: 'foglalt', label: match.foglalasSorszam ? `${match.name} ${match.foglalasSorszam}` : match.name, minute }
   }
 
   // színkód a saját naptárban (2026.08.28., Marci kérésére): sárga, ha a
@@ -115,8 +138,20 @@ export default function SalesHivasaim() {
     return { solid: future, tint: future, textSolid: 'var(--color-primary-contrast)', textTint: 'var(--color-primary-contrast)' }
   }
 
+  // a következő átfoglalási sorszám: az adott személy (e-mail + név) eddigi
+  // legnagyobb sorszáma + 1 (az eredeti hívás 1-nek számít) — így akkor is
+  // helyes, ha ugyanazt az eredeti hívást kétszer foglalják át.
+  function kovetkezoSorszam(eredeti: SalesCall) {
+    const kulcs = `${eredeti.email.toLowerCase()}|${eredeti.name}`
+    const max = salesCalls
+      .filter((c) => `${c.email.toLowerCase()}|${c.name}` === kulcs)
+      .reduce((m, c) => Math.max(m, c.foglalasSorszam ?? 1), 1)
+    return max + 1
+  }
+
   function handleCreateCall(data: AppointmentEditorResult) {
     const id = `${Date.now()}`
+    const eredeti = data.rebookOfId ? salesCalls.find((c) => c.id === data.rebookOfId) : undefined
     setSalesCalls((prev) => [
       ...prev,
       {
@@ -127,6 +162,7 @@ export default function SalesHivasaim() {
         note: data.note || undefined,
         callTime: `${data.dateISO}T${String(data.hour).padStart(2, '0')}:${String(data.minute).padStart(2, '0')}`,
         status: 'var_gyt_re',
+        ...(eredeti ? { foglalasSorszam: kovetkezoSorszam(eredeti), atfoglaltHivasId: eredeti.id } : {}),
       },
     ])
     setCreatingAt(null)
@@ -239,6 +275,7 @@ export default function SalesHivasaim() {
               selectedGytId={OWN_ID}
               getSlot={getOwnSlot}
               getSlotColor={getOwnSlotColor}
+              alkalomSorszam
               onBookedSlotClick={(_gytId, dateISO, hour) => {
                 const match = findCallAt(dateISO, hour)
                 if (match) setPreviewCall(match)
@@ -252,7 +289,7 @@ export default function SalesHivasaim() {
           <div className="modal-backdrop-fyb" onClick={() => setPreviewCall(null)}>
             <div className="modal-fyb card-fyb" onClick={(e) => e.stopPropagation()}>
               <h2 className="h6 mb-3">{formatTime(previewCall.callTime)}</h2>
-              <p className="fw-bold mb-1">{previewCall.name}</p>
+              <p className="fw-bold mb-1">{hivasNev(previewCall)}</p>
               <p className="small mb-3" style={{ color: 'var(--color-text-muted)' }}>{previewCall.phone}</p>
               <div className="d-flex justify-content-between align-items-center">
                 <button type="button" className="btn-fyb btn-fyb-ghost" onClick={() => setPreviewCall(null)}>bezár</button>
@@ -286,6 +323,7 @@ export default function SalesHivasaim() {
             checkConflict={checkOwnConflict}
             onSave={handleCreateCall}
             onClose={() => setCreatingAt(null)}
+            rebookOptions={rebookOptions}
           />
         )}
       </div>
@@ -306,7 +344,7 @@ function CallRow({ call, onModify }: { call: SalesCall; onModify: () => void }) 
           {formatTime(call.callTime)}
         </button>
         <span className="fw-bold d-flex align-items-center gap-2">
-          {call.name}
+          {hivasNev(call)}
           {call.isNew && <span className="new-client-badge">új</span>}
         </span>
         <span className="small" style={{ color: 'var(--color-text-muted)' }}>{call.email}</span>
@@ -332,7 +370,7 @@ function CallRow({ call, onModify }: { call: SalesCall; onModify: () => void }) 
           <GearButton onClick={onModify} />
         </div>
         <span className="fw-bold d-flex align-items-center gap-2">
-          {call.name}
+          {hivasNev(call)}
           {call.isNew && <span className="new-client-badge">új</span>}
         </span>
         <span className="small d-block" style={{ color: 'var(--color-text-muted)' }}>{call.email}</span>

@@ -210,6 +210,19 @@ export type SalesCall = {
    * Viktória demó-rekordja), ami sosem volt `isNew`, tehát a gomb állapotát
    * NEM lehetne pusztán az `isNew` hiányából levezetni. */
   positiveSent?: boolean
+  /** átfoglalási sorszám (2026.12.14., Marci kérésére): ha a hívást a
+   * "hívásaim/naptár" létrehozó ablakában az "átfoglalás" kapcsolóval egy
+   * mai hívásból foglaltuk újra, ez 2; ha azt is továbbfoglaljuk, 3 stb.
+   * Az eredeti hívás változatlan marad. */
+  foglalasSorszam?: number
+  /** melyik hívásból foglaltuk át (az eredeti hívás `id`-ja). */
+  atfoglaltHivasId?: string
+}
+
+/** a hívás neve az átfoglalási sorszámmal ("Kiss Anna 2.") — sorszám nélkül
+ * csak a név. */
+export function hivasNev(call: Pick<SalesCall, 'name' | 'foglalasSorszam'>): string {
+  return call.foglalasSorszam ? `${call.name} ${call.foglalasSorszam}.` : call.name
 }
 
 // a Calendly-ből (placeholder-adatként) érkező sales-hívások — ezek MÉG NEM
