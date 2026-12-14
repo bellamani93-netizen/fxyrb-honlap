@@ -5489,3 +5489,37 @@ html:not([data-theme='dark']) .is-minusz { color: #A3402F; }
   background: var(--color-border);
   margin: 0 0.2rem;
 }
+
+/* ── Derekas Levelek doboz sötét módban (2026.12.14., Marci kérésére: "a
+   derekas levelek box legyen eltérő (világosszürke színű), mint a háttér,
+   mert így most beleolvad") — sötét módban a doboz és az oldal háttere is
+   navy volt. Világos módban változatlan (navy doboz a világos háttéren). A
+   világosszürkén a szöveg navy; a linkek/ikon sötét teal (#005C5C, 4,8:1),
+   mert a sima teal/menta ezen a szürkén nem elég kontrasztos. ── */
+html[data-theme='dark'] .newsletter-fyb--derekas {
+  background-color: var(--pale-gray);
+  color: var(--navy);
+}
+html[data-theme='dark'] .newsletter-fyb--derekas h2 {
+  color: var(--navy);
+}
+html[data-theme='dark'] .newsletter-fyb--derekas .text-white-50 {
+  color: rgba(26, 38, 52, 0.8) !important;
+}
+html[data-theme='dark'] .newsletter-fyb--derekas .consent-check-fyb .form-check-label {
+  color: rgba(26, 38, 52, 0.8);
+}
+html[data-theme='dark'] .newsletter-fyb--derekas .consent-check-fyb a,
+html[data-theme='dark'] .newsletter-fyb--derekas [role='status'] {
+  color: #005c5c !important;
+}
+html[data-theme='dark'] .newsletter-fyb--derekas .icon-fyb {
+  color: #005c5c;
+}
+html[data-theme='dark'] .newsletter-fyb--derekas .newsletter-icon-badge {
+  background-color: rgba(26, 38, 52, 0.08);
+}
+html[data-theme='dark'] .newsletter-fyb--derekas .form-control {
+  background-color: #fff;
+  color: var(--navy);
+}

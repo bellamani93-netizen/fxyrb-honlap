@@ -171,7 +171,7 @@ export default function Home() {
       {/* HÍRLEVÉL */}
       <section className="py-5">
         <div className="container">
-          <div className="newsletter-fyb">
+          <div className="newsletter-fyb newsletter-fyb--derekas">
             <div className="row align-items-center gy-4">
               <div className="col-lg-8">
                 <h2 className="h3 mb-3">iratkozz fel a <span className="text-nowrap">Derekas Levelekre</span></h2>

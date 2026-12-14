@@ -3423,3 +3423,21 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
   - a „mai hívások” listában és a naptárban is így látszik, az eredeti 15:00-ás hívás változatlan.
 - **Megjelenés:** asztali világos és mobil sötét módban rendben.
 - `npm run build` hibamentes.
+
+## 2026.12.14. — Főoldal: a Derekas Levelek doboza sötét módban világosszürke
+
+**Marci kérése:** „a honlap főoldal részénél: a derekas levelek box legyen eltérő (világosszürke színű), mint a háttér, mert így most beleolvad."
+
+**Előzmény:** sötét módban az oldal háttere és a doboz is navy (#1A2634) volt, ezért a doboz beleolvadt. Világos módban a navy doboz jól elvált a világos háttértől.
+
+**Egyeztetés:** sötét módban valódi világosszürke legyen a doboz, sötét szöveggel.
+
+**Változás:**
+- **Hatókör:** a főoldali doboz új módosító osztályt kapott (`newsletter-fyb--derekas`); a sötét módú szabályok csak erre vonatkoznak. A Gyorsítósáv regisztrációs panelje ugyanezt az alapstílust használja, az nem változott.
+- **Sötét mód:**
+  - háttér `--pale-gray` (#C7CBCF), a cím és a szöveg navy, a leírás és a hozzájárulás szövege 80%-os navy;
+  - a link, az ikon és a „köszi a feliratkozást” üzenet sötét teal (#005C5C, 4,8:1);
+  - az ikon körüli kör halvány navy, az e-mail mező fehér.
+- **Világos mód:** változatlan, navy doboz.
+
+**Tesztelve böngészőben:** sötét módban mobilon (375×812) és asztalon a doboz világosszürke (rgb(199, 203, 207)), jól elválik a navy háttértől, a szöveg navy és jól olvasható. Világos módban a doboz továbbra is navy. `npm run build` hibamentes.
