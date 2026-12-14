@@ -3476,3 +3476,9 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
 - **Kiválasztás:** sorra kattintva a videókiosztás nyílik, a kiválasztott ügyféllel.
 - **Megjelenés:** mobilon (375×812) sötét módban a táblázat vízszintes görgetés nélkül elfér, a hosszú nevek tördelődnek.
 - `npm run build` hibamentes.
+
+## 2026.12.14. — Bugfix-kör lezárása
+
+**Marci kérése:** „ok, mentsük a a bugfix-et"
+
+**Változás:** a `Fejlesztői jegyzetek/2026.12.14. – bugfix-kör.md` véglegesítve. Kikerült a „folyamatban” jelölés, a három pont mellé bekerültek a commitok: 8eec91d átfoglalás, 41b7af5 Derekas Levelek doboz, 36c9990 ügyfél-táblázat.
