@@ -5,47 +5,50 @@ import { useClients } from '../context/ClientsContext'
 import { getSelectedClientId, setSelectedClientId, type Client } from '../data/initialClients'
 import { LOGGED_IN_GYT_ID } from '../data/colleagues'
 import { useCalendar } from '../context/CalendarContext'
-import { formatISODate } from '../data/calendarData'
+import { BUSINESS_HOURS, formatISODate } from '../data/calendarData'
 import CapacityTimeline from '../components/CapacityTimeline'
 import { useCapacityRows } from '../hooks/useCapacityRows'
 
-const WEEKDAY_NAMES = ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat']
+// Ügyfél-táblázat (2026.12.14., Marci kérésére): "a "kivel dolgozunk"
+// kiemelés kerüljön közvetlenül a váltókapcsoló alá. Alatta az ügyfelek
+// listában jelenjenek meg. A lista oszlopcímei: Név, alkalom (ez a következő
+// alkalom száma), státusz (mai, aktív, utánkövetésben, lezárt), kezdés (ez a
+// kezdési dátum). Az oszlopcímek mellett kis háromszög, amivel az adott
+// oszlop szerint lehet rendezni sorba a táblázatot." Egyeztetés után a
+// kereső, a "szűrés" legördülő és a magyarázó szöveg kikerült (a státusz
+// szerinti rendezés váltja ki a szűrést); alapból státusz szerint rendez,
+// a mai ügyfelekkel kezdve, azon belül név szerint.
+type Statusz = 'mai' | 'aktiv' | 'utankovetes' | 'lezart'
+const STATUSZ_CIMKE: Record<Statusz, string> = { mai: 'mai', aktiv: 'aktív', utankovetes: 'utánkövetésben', lezart: 'lezárt' }
+const STATUSZ_SORREND: Record<Statusz, number> = { mai: 0, aktiv: 1, utankovetes: 2, lezart: 3 }
 
-type PhaseFilter = 'mai' | 'osszes' | 'utankovetes' | 'archivalt'
-
-const PHASE_FILTER_OPTIONS: { value: PhaseFilter; label: string }[] = [
-  { value: 'osszes', label: 'összes ügyfél' },
-  { value: 'mai', label: 'mai ügyfelek' },
-  { value: 'utankovetes', label: '14 hetes utánkövetés' },
-  { value: 'archivalt', label: 'archivált ügyfelek' },
+type Oszlop = 'nev' | 'alkalom' | 'statusz' | 'kezdes'
+const OSZLOPOK: { key: Oszlop; label: string }[] = [
+  { key: 'nev', label: 'név' },
+  { key: 'alkalom', label: 'alkalom' },
+  { key: 'statusz', label: 'státusz' },
+  { key: 'kezdes', label: 'kezdés' },
 ]
 
-// az ügyfél kezdő napja/dátuma a listában (2026.09.01., Marci kérésére) —
-// a "startTime" datetime-local string dátum-részéből számolt hétköznap-név
-// + a dátum, pl. "kedd, 2026.06.30."
-function formatStartDay(startTime: string | undefined) {
+type Sor = { client: Client; alkalom: number | null; statusz: Statusz; kezdes: string | null }
+
+// a kezdési dátum a "startTime" datetime-local string dátum-részéből,
+// pl. "2026.06.30."
+function formatStartDate(startTime: string | undefined) {
   if (!startTime) return null
   const [datePart] = startTime.split('T')
   const [y, m, d] = datePart.split('-').map(Number)
   if (!y || !m || !d) return null
-  const weekday = WEEKDAY_NAMES[new Date(y, m - 1, d).getDay()]
   const pad = (n: number) => String(n).padStart(2, '0')
-  return `${weekday}, ${y}.${pad(m)}.${pad(d)}.`
+  return `${y}.${pad(m)}.${pad(d)}.`
 }
 
 export default function GytUgyfelek() {
   const navigate = useNavigate()
   const location = useLocation()
   const { clients } = useClients()
-  const { getClientConsultations, today } = useCalendar()
-  const [search, setSearch] = useState('')
-  // "Szűrés" legördülő (2026.09.21., Marci kérésére) — alapértelmezetten
-  // "mai ügyfelek", a Marci kérése szerint. A "14 hetes utánkövetés"/
-  // "archivált ügyfelek" a `Client.programPhase` mezőre épül, amit egyelőre
-  // SEMMI nem állít be (a lezáró funkció még nem létezik, ld.
-  // initialClients.ts jegyzete) — ez a 2 kategória emiatt most mindig
-  // üres listát ad, ez szándékos, nem hiba.
-  const [phaseFilter, setPhaseFilter] = useState<PhaseFilter>('mai')
+  const { getClientConsultations, getBookingMeta, nextAlkalomForClient, today } = useCalendar()
+  const [rendezes, setRendezes] = useState<{ oszlop: Oszlop; irany: 'asc' | 'desc' }>({ oszlop: 'statusz', irany: 'asc' })
   // felső váltókapcsoló (2026.12.04., Marci kérésére): "ügyfeleim" lista vagy
   // "párhuzamos kapacitás" idővonal — a GYT csak a saját ügyfeleit látja
   const [view, setView] = useState<'lista' | 'kapacitas'>('lista')
@@ -55,17 +58,62 @@ export default function GytUgyfelek() {
   // ügyfél-nyilvántartások összevonása, ld. Design jegyzet 49. pont)
   const ownClients = clients.filter((c) => c.assignedGytId === LOGGED_IN_GYT_ID)
   const todayISO = formatISODate(today)
-  // "mai ügyfelek" — akiknek VAN ténylegesen rögzített (nem "terv") mai
-  // konzultációja a naptárban (ld. CalendarContext.tsx getClientConsultations)
-  // — a demo-generált, vizuális kitöltő időpontokat figyelmen kívül hagyja.
+  // "mai" ügyfél (2026.12.14.-től): akinek mára van konzultációja (vagy
+  // tervezett időpontja) a GYT naptárában — UGYANAZ a forrás, mint a naptár
+  // "mai konzultációk" listája (getBookingMeta), kiegészítve a ténylegesen
+  // rögzített konzultációkkal (getClientConsultations). Korábban csak az
+  // utóbbit nézte, ezért a naptárban mára látszó demo-időpontok ügyfelei
+  // nem számítottak "mai"-nak.
+  const maiNevek = new Set(
+    BUSINESS_HOURS.map((hour) => getBookingMeta(LOGGED_IN_GYT_ID, todayISO, hour))
+      .filter((m) => (m.kind === 'terv' || m.kind === 'konzultacio') && m.name)
+      .map((m) => m.name as string)
+  )
   function isTodayClient(client: Client): boolean {
-    return getClientConsultations(client.id).some((c) => c.dateISO === todayISO)
+    return maiNevek.has(client.name) || getClientConsultations(client.id).some((c) => c.dateISO === todayISO)
   }
-  const phaseFilteredClients = ownClients.filter((c) => {
-    if (phaseFilter === 'osszes') return true
-    if (phaseFilter === 'mai') return isTodayClient(c)
-    return c.programPhase === phaseFilter
+  // státusz: a lezárt/utánkövetés a `programPhase`-ből jön (ld.
+  // initialClients.ts), a többi aktív — ezen belül "mai", akinek van mára
+  // ténylegesen rögzített konzultációja.
+  function statuszOf(client: Client): Statusz {
+    if (client.programPhase === 'archivalt') return 'lezart'
+    if (client.programPhase === 'utankovetes') return 'utankovetes'
+    return isTodayClient(client) ? 'mai' : 'aktiv'
+  }
+  const sorok: Sor[] = ownClients.map((client) => {
+    const statusz = statuszOf(client)
+    return {
+      client,
+      statusz,
+      // a következő alkalom száma — csak az aktív együttműködésben van értelme
+      alkalom: statusz === 'mai' || statusz === 'aktiv' ? nextAlkalomForClient(LOGGED_IN_GYT_ID, client.name) : null,
+      kezdes: client.startTime ?? null,
+    }
   })
+  const nevSzerint = (a: Sor, b: Sor) => a.client.name.localeCompare(b.client.name, 'hu')
+  function osszevet(a: Sor, b: Sor): number {
+    switch (rendezes.oszlop) {
+      case 'nev':
+        return nevSzerint(a, b)
+      case 'alkalom':
+        return (a.alkalom ?? Infinity) - (b.alkalom ?? Infinity)
+      case 'statusz':
+        return STATUSZ_SORREND[a.statusz] - STATUSZ_SORREND[b.statusz]
+      case 'kezdes':
+        return (a.kezdes ?? '').localeCompare(b.kezdes ?? '')
+    }
+  }
+  const rendezett = [...sorok].sort((a, b) => {
+    // hiányzó érték (nincs alkalom / kezdés) mindig a lista végére kerül
+    const hianyA = rendezes.oszlop === 'alkalom' ? a.alkalom === null : rendezes.oszlop === 'kezdes' ? !a.kezdes : false
+    const hianyB = rendezes.oszlop === 'alkalom' ? b.alkalom === null : rendezes.oszlop === 'kezdes' ? !b.kezdes : false
+    if (hianyA !== hianyB) return hianyA ? 1 : -1
+    const d = osszevet(a, b) * (rendezes.irany === 'asc' ? 1 : -1)
+    return d !== 0 ? d : nevSzerint(a, b)
+  })
+  function rendez(oszlop: Oszlop) {
+    setRendezes((prev) => (prev.oszlop === oszlop ? { oszlop, irany: prev.irany === 'asc' ? 'desc' : 'asc' } : { oszlop, irany: 'asc' }))
+  }
   // ha nincs kiválasztott ügyfél (első belépés, vagy egy másik almenüről
   // idekerülve, mert még nem volt kiválasztás), erre hívjuk fel a figyelmet —
   // ez a jelzés csak az induló állapotot mutatja, egy választás után eltűnik.
@@ -91,8 +139,6 @@ export default function GytUgyfelek() {
     navigate(from ?? '/gyt/videokiosztas')
   }
 
-  const filtered = phaseFilteredClients.filter((c) => c.name.toLowerCase().includes(search.trim().toLowerCase()))
-
   return (
     <section className="py-3 py-lg-5">
       {/* a párhuzamos kapacitás nézet a teljes szélességet kapja (mint a SALES
@@ -115,17 +161,6 @@ export default function GytUgyfelek() {
               párhuzamos kapacitás
             </button>
           </div>
-          {view === 'lista' && (
-          <input
-            type="search"
-            aria-label="keresés név szerint"
-            className="form-control mb-3"
-            style={{ maxWidth: '16rem' }}
-            placeholder="keresés név szerint…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          )}
         </div>
 
         {view === 'kapacitas' && (
@@ -143,54 +178,50 @@ export default function GytUgyfelek() {
           </div>
         )}
 
-        <p className="mb-3" style={{ color: 'var(--color-text-muted)' }}>
-          válaszd ki, melyik ügyféllel szeretnél most dolgozni — a további almenük (videókiosztás, dokumentáció stb.) innentől erre az ügyfélre vonatkoznak.
-        </p>
-
-        <div className="d-flex align-items-center gap-2 mb-3">
-          <label htmlFor="phase-filter" className="small fw-bold mb-0" style={{ whiteSpace: 'nowrap' }}>
-            Szűrés:
-          </label>
-          <select
-            id="phase-filter"
-            className="form-select form-select-sm"
-            style={{ maxWidth: '14rem' }}
-            value={phaseFilter}
-            onChange={(e) => setPhaseFilter(e.target.value as PhaseFilter)}
-          >
-            {PHASE_FILTER_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="card-fyb">
-          {filtered.length === 0 ? (
-            <p className="mb-0 text-center" style={{ color: 'var(--color-text-muted)' }}>nincs találat</p>
+        <div className="card-fyb ugyfel-tabla-card">
+          {rendezett.length === 0 ? (
+            <p className="mb-0 text-center" style={{ color: 'var(--color-text-muted)' }}>még nincs ügyfeled.</p>
           ) : (
-            filtered.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className="module-item d-flex align-items-center w-100 text-start"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text)' }}
-                onClick={() => choose(c.id)}
-              >
-                <span className="module-index">{c.name.charAt(0)}</span>
-                <span className="flex-grow-1" style={{ minWidth: 0 }}>
-                  <span className="fw-bold d-flex align-items-center gap-2">
-                    {c.name}
-                    {c.isNew && <span className="new-client-badge">új</span>}
-                  </span>
-                  {formatStartDay(c.startTime) && (
-                    <span className="small d-block" style={{ color: 'var(--color-text-muted)' }}>
-                      kezdés: {formatStartDay(c.startTime)}
-                    </span>
-                  )}
-                </span>
-                <span style={{ color: 'var(--color-text-muted)' }}>›</span>
-              </button>
-            ))
+            <table className="ugyfel-tabla">
+              <thead>
+                <tr>
+                  {OSZLOPOK.map((o) => {
+                    const aktiv = rendezes.oszlop === o.key
+                    return (
+                      <th
+                        key={o.key}
+                        scope="col"
+                        aria-sort={aktiv ? (rendezes.irany === 'asc' ? 'ascending' : 'descending') : 'none'}
+                      >
+                        <button type="button" className={`ugyfel-tabla-rendez ${aktiv ? 'is-active' : ''}`} onClick={() => rendez(o.key)}>
+                          {o.label}
+                          <span className="ugyfel-tabla-nyil" aria-hidden="true">
+                            {aktiv && rendezes.irany === 'desc' ? '▼' : '▲'}
+                          </span>
+                        </button>
+                      </th>
+                    )
+                  })}
+                </tr>
+              </thead>
+              <tbody>
+                {rendezett.map(({ client: c, alkalom, statusz, kezdes }) => (
+                  <tr key={c.id} onClick={() => choose(c.id)}>
+                    <td>
+                      <button type="button" className="ugyfel-tabla-nev" onClick={(e) => { e.stopPropagation(); choose(c.id) }}>
+                        {c.name}
+                        {c.isNew && <span className="new-client-badge">új</span>}
+                      </button>
+                    </td>
+                    <td>{alkalom !== null ? `${alkalom}.` : '—'}</td>
+                    <td>
+                      <span className={`ugyfel-statusz ugyfel-statusz--${statusz}`}>{STATUSZ_CIMKE[statusz]}</span>
+                    </td>
+                    <td className="text-nowrap">{formatStartDate(kezdes ?? undefined) ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
         </div>
         </>

@@ -3441,3 +3441,38 @@ Marci kérése: „alakítsuk át az ászf/ adatvédelmi tájékoztatónak azoka
 - **Világos mód:** változatlan, navy doboz.
 
 **Tesztelve böngészőben:** sötét módban mobilon (375×812) és asztalon a doboz világosszürke (rgb(199, 203, 207)), jól elválik a navy háttértől, a szöveg navy és jól olvasható. Világos módban a doboz továbbra is navy. `npm run build` hibamentes.
+
+## 2026.12.14. — GYT ügyfeleim: rendezhető ügyfél-táblázat
+
+**Marci kérése:** „gyt fiók ügyfeleim: a "kivel dolgozunk"kiemelés kerüljön közvetlenül a váltókapcsoló alá. Alatta az ügyfelek listában jelenjenek meg. A lista oszlopcímei: Név, alkalom (ez a következő alkalom száma), státusz (mai, aktív, utánkövetésben, lezárt), kezdés (ez a kezdési dátum). Az oszlopcímek mellett kis háromszög, amivel az adott oszlop szerint lehet rendezni sorba a táblázatot."
+
+**Egyeztetés:**
+- Nem marad sem a kereső, sem a „szűrés” legördülő.
+- A magyarázó szöveg is kikerül, mert a lista közvetlenül a kiemelés alá kerül.
+- Alapból státusz szerint rendezünk, a mai ügyfelekkel kezdve.
+
+**Változások (`GytUgyfelek.tsx`):**
+- **Sorrend:** váltókapcsoló → „kivel dolgozunk?” kiemelés (amíg nincs kiválasztott ügyfél) → táblázat.
+- **Oszlopok:**
+  - **név**, az „új” jelvénnyel;
+  - **alkalom:** a következő alkalom száma (`nextAlkalomForClient`), „3.” formában; utánkövetésben és lezárt ügyfélnél „—”;
+  - **státusz:** színes címke. Lezárt / utánkövetésben a `programPhase` alapján, egyébként mai vagy aktív;
+  - **kezdés:** kezdési dátum, „2026.06.30.”.
+- **„Mai” ügyfél:** akinek mára konzultációja vagy tervezett időpontja van a gyt naptárában. Ez ugyanaz a forrás, mint a naptár „mai konzultációk” listája, kiegészítve a ténylegesen rögzített konzultációkkal. Korábban csak az utóbbit nézte, ezért a naptárban mára látszó ügyfelek nem számítottak „mai”-nak.
+- **Rendezés:**
+  - minden oszlopcím mellett kis háromszög; a cím ismételt kattintása megfordítja az irányt (▲ növekvő, ▼ csökkenő);
+  - az aktív oszlop háromszöge teal, a többi halvány; `aria-sort` jelzi az állapotot;
+  - hiányzó érték mindig a lista végére kerül, azonos értéknél név szerint rendez.
+- **Kiválasztás:** egy sorra kattintva kiválasztódik az ügyfél, ugyanúgy, mint eddig.
+- **Dokumentáció:** a `Fiókok és hozzáférések.md` és a `Design jegyzet.md` frissítve.
+
+**Tesztelve böngészőben:**
+- **Alaprendezés:** Kovács Gábor, Péter és Varga Dániel „mai” (az alkalom-szám 3., 5., 1.), utánuk jönnek az aktív ügyfelek, a végén a lezárt Lakatos Márk („—”).
+- **Rendezés oszloponként:**
+  - kezdés ▲: a legkorábbi elöl, ▼: a legújabb elöl;
+  - alkalom szerint a „—” a végén;
+  - név szerint ábécérendben;
+  - az `aria-sort` helyes.
+- **Kiválasztás:** sorra kattintva a videókiosztás nyílik, a kiválasztott ügyféllel.
+- **Megjelenés:** mobilon (375×812) sötét módban a táblázat vízszintes görgetés nélkül elfér, a hosszú nevek tördelődnek.
+- `npm run build` hibamentes.

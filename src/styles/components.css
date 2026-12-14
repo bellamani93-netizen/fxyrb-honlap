@@ -5523,3 +5523,85 @@ html[data-theme='dark'] .newsletter-fyb--derekas .form-control {
   background-color: #fff;
   color: var(--navy);
 }
+
+/* ── GYT ügyfeleim táblázat (2026.12.14.) — rendezhető oszlopok ── */
+.ugyfel-tabla-card {
+  padding: 0.5rem 1rem;
+  overflow-x: auto;
+}
+.ugyfel-tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ugyfel-tabla th,
+.ugyfel-tabla td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+.ugyfel-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+.ugyfel-tabla tbody tr {
+  cursor: pointer;
+}
+.ugyfel-tabla tbody tr:hover td {
+  background-color: var(--color-bg-alt);
+}
+.ugyfel-tabla-rendez {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ugyfel-tabla-rendez:hover,
+.ugyfel-tabla-rendez.is-active {
+  color: var(--color-text);
+}
+.ugyfel-tabla-nyil {
+  font-size: 0.6rem;
+  opacity: 0.35;
+}
+.ugyfel-tabla-rendez.is-active .ugyfel-tabla-nyil {
+  opacity: 1;
+  color: var(--color-primary);
+}
+.ugyfel-tabla-nev {
+  background: none;
+  border: none;
+  padding: 0;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.ugyfel-statusz {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.ugyfel-statusz--mai { background-color: var(--lime); color: var(--navy); }
+.ugyfel-statusz--aktiv { background-color: rgba(var(--mint-rgb), 0.35); color: var(--color-text); }
+.ugyfel-statusz--utankovetes { background-color: var(--color-bg-alt); color: var(--color-text); }
+.ugyfel-statusz--lezart { background-color: transparent; color: var(--color-text-muted); border: 1px solid var(--color-border); }
+@media (max-width: 575.98px) {
+  .ugyfel-tabla-card { padding: 0.25rem 0.5rem; }
+  .ugyfel-tabla th,
+  .ugyfel-tabla td { padding: 0.5rem 0.3rem; font-size: 0.85rem; }
+  .ugyfel-tabla-rendez { font-size: 0.7rem; }
+  .ugyfel-statusz { font-size: 0.72rem; padding: 0.1rem 0.45rem; }
+}
